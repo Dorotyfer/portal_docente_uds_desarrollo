@@ -1,0 +1,152 @@
+	<html>
+	<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<meta name="theme-color" content="#000" />
+	<meta name="msapplicaction-navbutton-color" content="#000" />
+	<meta  name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimun-scalable=1,maximun-scalable=1" />
+	<meta name="description" content="¡Hola estudiantes!
+	Nos complace presentarles la plataforma definitiva para gestionar todas tus consultas académicas y administrativas en un solo lugar. Eestá diseñada para simplificar tu vida estudiantil y ayudarte a concentrarte en lo que más importa: tu educación." />
+	<title>PORTAL - UDS</title>
+	<link rel="shortcut icon" href="../es/src/logoaed.jpeg" type="image/jpeg">
+	<link rel="stylesheet" href="info.css" />
+	<link id='css_link' rel="stylesheet" href="../es/css/loginwhite.css?x=1706" />
+	<!--jquery.js !-->
+    <!--scrips!-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+	
+   	<script src="../es/js/jquery.js"></script>  
+  	<script src="../es/js/login.js?x=1459"></script>  
+	 	<script src="../es/js/js_gs.js?x=0831"></script>  
+	</head>
+	<body >
+    <form enctype="multipart/form-data">
+	<div  class='divPresentacionlogin' style='background-image:url("../es/src/fondo_login_alumnos.jpg")' ></div>
+	<div class='principal'>
+	
+	<div class='principalMenu'>
+	
+	<div class='divVentanaLogin' >
+	<center>
+	<img class='imglogin1' src="../es/src/logouds.jpeg"  />
+	<p class='PtituloLogin1' >Acceder Como Alumno</p>
+	<table style='width:85%'>
+	<tr>
+	<td>
+	<p class='PtituloLogin2'   >Usuario :</p>
+	<table  class='tableinputlogin'><tr>
+	<td style='width:1%;'><img src='../es/src/user_login.png' class='imglogin2' /></td>
+	<td  style='width:99%;'><input type='text' placeholder='Ingrese su usuario...' class='inputlogin1' id='inpt_user'  /></td>
+	</tr></table>
+	</td>
+	</tr>
+	</table>
+	<br>
+	<table style='width:85%'>
+	<tr>
+	<td>
+	<p class='PtituloLogin2'  >Contraseña :</p>
+	<table  class='tableinputlogin'><tr>
+	<td style='width:1%;'><img src='../es/src/pass_login.png' class='imglogin2' /></td>
+	<td  style='width:99%;'><input type='password'  placeholder='Ingrese su contraseña...' class='inputlogin1' id='inpt_pass' /></td>
+	<td  style='width:1%;'><input type='button' value='Mostrar' class='btnlogin2' onclick='mostrarocultarcontrasenha(this)' style='width:80px'   /></td>
+	</tr></table>
+	</td>
+	</tr>
+	</table>
+	<table style='width:85%'>
+	<tr>
+	<td>
+	<p class='PtituloLogin3' onclick='ver_cerrar_recuperar_cuenta(1)' >Me olvide mi contraseña</p>
+	</td>
+	</tr>
+	</table>	
+	<input type='button' value='Ingresar' class='btnlogin1' onclick='verificardatos()'  />
+	</center>
+	</div>
+	
+	</div>
+	
+	</form>
+			
+	<div id='divRecuperacionDeCuenta' class='divVentanaPrincipal'  style='display:none;' >
+	<div class='divSubVentana1' style='width:500px'>
+	<table class='tabletituloformulario'>
+	<tr>
+	<td style='width:100%'> 
+	<p class='pTituloVentana1'>Recuperación de Cuenta</p>
+	</td>
+	<td style='width:1%;background-color: #f44336;'>
+	<img src='../es/src/cerrar_ventana.png' class='imgCerrarVentanas1' onclick='ver_cerrar_recuperar_cuenta(2)'/> 
+	</td>
+	</tr>	
+	</table>
+	<div class='divForm1'>
+	<center>
+	<br>
+	<div id='divPaso1RecuperacionCuenta'>
+	<table style='width:95%;'>
+	<tr>
+	<td style='width:100%;'>
+	<p class='pTituloVentana2' >Ingrese su Nro de Documento</p>
+	<input class='inputTextOs_1' type='text'  id='inptDocumentoRecuperacionCuenta'style='width:100%' />
+	</td>
+	</tr>
+	</table>
+	<br>
+	<table style='width:95%;'>
+	<tr>
+	<td style='width:100%;'></td>
+	<td>
+	<input value='Buscar Correo' class='btnDatosOs_1' type='button'  style='width:120px' onclick='buscar_correo_()'/>
+	</td>
+	</tr>
+	</table>
+	</div>
+	<div id='divPaso2RecuperacionCuenta' style='display:none'>
+	<table style='width:95%;'>
+	<tr>
+	<td style='width:100%;'>
+	<p class='pTituloVentana2' >Correo de Recuperación de Cuenta</p>
+	<input class='inputTextOs_1' type='text'  id='inptCodigoDeVerifacionRecuperacionCuenta'style='width:100%' disabled />
+	</td>
+	</tr>
+	</table>
+	<table style='width:95%;'>
+	<tr>
+	<td style='width:100%;'></td>
+	<td>
+	<input value='Volver Atras' class='btnDatosOs_2' type='button'  style='width:120px' onclick='ver_opciones_de_ventana_de_recuperacion("1")'/>
+	</td>
+	<td>
+	<input value='Recuperar Cuenta' class='btnDatosOs_1' type='button'  style='width:135px' onclick='enviar_correo()'/>
+	</td>
+	</tr>
+	</table>
+	</div>
+	<br>
+	</center>
+	</div>
+	</div>
+	</div>
+	
+
+	<div class='divload' id='div_principal_info_carga' style='display:none;z-index:10;'  >
+	<div>
+	<img src='../es/src/cargando.gif' class='imgload' />
+	<p id='lbltitulomensaje_b' class='PtituloLoad'>Cargando..</p>
+	</div>
+	</div>
+	
+	<div class='divprincipalalert1'  id='capa_informativa' style='display:none'  onclick='ocultarmensaje()'  >
+	<div class='divprincipalalert'>
+	<div>
+	<p id='ptituloinformativo' class='PtituloAlert2'>Titulo de la alerta</p>
+	<input class='btnAlert1' type='button' value='Cerrar'  onclick='ocultarmensaje()'/>
+	</div>
+	</div>
+	</div>
+		
+	</body>
+	</html>

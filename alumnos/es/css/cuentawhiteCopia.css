@@ -1,0 +1,1103 @@
+  
+ .principal {
+	background-color: rgb(255 255 255 / 21%);
+	width:100%;
+	height:100%;
+	top:0px;
+	left:0px;
+	position:absolute;
+	overflow:auto;
+	background-repeat:no-repeat;
+	background-attachment: ;
+	background-position:center;
+	background-size:cover;
+	overflow: hidden;
+	} 
+	.principalMenu {
+	background-color: rgb(255 255 255 / 15%);
+	width: 100%;
+	height:100%;
+	top:0px;
+	left:0px;
+	position:absolute;
+	overflow: hidden;
+	} 
+	.divVentanaInfo {
+	width: 405px;
+	height: 100%;
+	background-color: #fffffff0;
+	box-shadow: 0 0 15px 5px #00000047;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	border-right: solid 5px #0c7bd2;
+	/* backdrop-filter: blur(5px); */
+	}
+	.divVentanaFondo {
+	width: 405px;
+	height: 100%;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	background-repeat:no-repeat;
+	background-attachment: ;
+	background-position:center;
+	background-size:cover;
+	}
+	.divPresentacionceunta{
+	width:100%;
+	height:100%;
+   top:0px;
+   left:0px;
+	background-repeat: no-repeat;
+	background-attachment: ;
+	background-position: center;
+	background-size: cover;
+	position: absolute;
+}
+	
+	.PtituloPerfil1{
+    font-size: 21px;
+    color: #0031c9;
+    margin:0px;
+    text-align: center;
+    font-weight: 900;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin-top: 30px;
+ }
+ 	
+	.divseparadorcuenta1{
+	width:100px;
+	height: 3px;
+	background-color: #0031c9;
+	margin-bottom: 40px;
+	}
+	
+		
+	.imgfotoperfil{
+	width: 50px;
+	border-radius: 80px;
+	margin-top: -24px;
+	border: solid 1px #cccccc;
+	padding: 12px;
+	background-color: #fff;
+	}
+	
+	.imgfotomenubottom{
+	width: 250px;
+	background-color: #fff;
+	}
+	.imgmenucuenta1{
+		height: 30px;
+	}
+	.divMenuCuenta1{
+		width: 87%;
+		height: 48px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 5px;
+		background-color: #0031c9;
+		border-left: solid 5px #ffff01;
+		cursor:pointer;
+		margin-top: 10px;
+	}
+	.divMenuCuenta1:hover {
+	border-left: solid 5px #ffffff;
+    box-shadow: 0 0 6px #000000;
+	}
+	.divMenuCuenta2{
+		width: 15%;
+		display: flex;
+		height: 40px;
+		align-items: center;
+		justify-content: center;
+	}
+	.divMenuCuenta3{
+		width: 85%;
+		height: 40px;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		font-size: 13px;
+		color: #fff;
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+		padding-left: 5px;
+		font-weight: 400;
+	}
+	.divOpcionesMenu1{
+		width: 100%;
+		position: absolute;
+		height: 100%;
+		left: 430px;
+		top: 0px;
+		background-color: #0000;
+	}
+	
+	.divOpcionesMenu2{
+	width: 230px;
+	float: left;
+	height: 110px;
+	background-color: #ffffffb5;
+	border-radius: 10px;
+	border-left: solid 5px #0031c9;
+	border-right: solid 5px #0031c9;
+	text-align: center;
+	margin-left: 20px;
+	margin-top: 35px;
+	cursor:pointer;
+	margin-bottom: 20px;
+	backdrop-filter: blur(5px);
+	box-shadow: 0 0 5px #00000059;
+	}
+	
+	.divOpcionesMenu2:hover {
+	border-left: solid 5px #000000;
+	border-right: solid 5px #040404;
+	box-shadow: 0 0 6px #000000;
+	background-color: #fdfe00;
+	}
+	
+	 .pTituloOpcioneMenu1{
+    font-size: 14px;
+    color: #000000;
+    margin:0px;
+    text-align: center;
+    font-weight: 400;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ }
+ .pTituloOpcioneMenu2{
+    font-size: 18px;
+    color: #ffffff;
+    margin:0px;
+    text-align: left;
+    font-weight: 900;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin-top: 25px;
+    margin-left: 22px;
+    background-color: #0031c9;
+    height: 50px;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    /* width: 315px; */
+    padding-left: 7px;
+ }
+	.imgOpcionesMenu1{
+		    height: 45px;
+		    margin: 7px;
+		    margin-top: 14px;
+	}
+	.divVentanaPrincipal{
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #ffffffa8;
+	/* display: none; */
+	backdrop-filter: blur(5px);
+	}
+	.divSubVentana1{
+		width:90%;
+		height: auto;
+		background-color: #ffffff;
+		border-radius: 0px 0px 10px 10px;
+		box-shadow: 0 0 16px #00000091;
+		position: relative;
+		border-bottom: solid 7px #ffff01;
+	}
+	.pTituloVentana1{
+    font-size: 18px;
+    color: #ffffff;
+    margin:0px;
+    text-align: left;
+    font-weight: 400;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    height: 50px;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    padding-left: 25px;
+    background-color: #0031c9;
+ }
+ .pTituloVentana2{
+    font-size: 13px;
+    color: #000000;
+    margin:0px;
+    text-align: left;
+    font-weight: 400;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin-bottom: 5px;
+ }
+ .pTituloVentana3{
+    font-size: 10px;
+    color: #ffffff;
+    margin:0px;
+    text-align: left;
+    font-weight: 600;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin-bottom: 5px;
+    width: 94%;
+    height: 30px;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    background-color: #4CAF50;
+ }
+ .pTituloVentana4{
+    font-size: 13px;
+    color: #000000;
+    margin:0px;
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin-bottom: 5px;
+    border: solid 1px #FFEB3B;
+    padding: 6px;
+    background-color: #FFF59D;
+    text-align: right;
+ }
+ .inputSelectOs_1 {
+	font-size: 12px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	height: 32px;
+	text-align: left;
+	width: 100%;
+	border: 1px solid rgb(235, 235, 235);
+	outline: none;
+	background-color: rgb(255, 255, 255);
+	border-radius: 2px;
+	color: rgb(0, 0, 0);
+	padding-left: 14px;
+	font-weight: 400;
+	}
+	
+.inputSelectOs_1:focus {
+	border: 2px solid rgb(17, 93, 154); 
+	}
+		.inputTextOsDisable_1 {
+	font-size: 11px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 95%;
+	border: 1px solid rgb(212 212 212);
+	outline: none;
+	background-color: rgb(243 243 243);
+	border-radius: 4px;
+	height: 32px;
+	color: rgb(0, 0, 0);
+	text-align: left;
+	padding: 8px;
+	font-weight: 400;
+	}
+	.inputTextOs_1 {
+	font-size: 11px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 95%;
+	border: 1px solid rgb(212 212 212);
+	outline: none;
+	background-color: rgb(255, 255, 255);
+	border-radius: 4px;
+	height: 32px;
+	color: rgb(0, 0, 0);
+	text-align: left;
+	padding: 8px;
+	font-weight: 400;
+	}
+.inputTextOs_1:focus {
+	border: 2px solid rgb(17, 93, 154); 
+	}
+	.inputTextOs_2 {
+	font-size: 13px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 95%;
+	border: 1px solid rgb(33 150 243);
+	outline: none;
+	background-color: rgb(33 150 243);
+	border-radius: 4px;
+	height: 32px;
+	color: rgb(255 255 255);
+	text-align: center;
+	padding: 8px;
+	font-weight: 800;
+	}
+	
+	.textareaOS_1 {
+	    padding-left: 12px;
+    padding-top: 5px;
+    font-size: 11px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    height: 94px;
+    text-align: left;
+    width: 100%;
+    border: 1px solid rgb(235 235 235);
+    outline: none;
+    color: rgb(0, 0, 0);
+    border-radius: 4px;
+    resize: none;
+    background-color: rgb(255, 255, 255);
+	}
+	.textareaOS_1:hover {
+		border: 2px solid rgb(17, 93, 154); 
+	}
+	.tablearancel1{
+	 width: 100%;
+	 height: 38px;
+	 background-color: #dfdfdf;
+	 cursor: pointer;
+	 border-bottom: solid 1px #ccc;
+	 color: #6f6f6f;
+	 text-align: left;
+	 font-weight: 400;
+	 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	 margin-bottom: 5px;
+	 border-radius: 0px 0px 15px 15px;
+	 margin-top: 5px;
+	}
+	.tablearancel1:hover{
+	background-color: #434343;
+	color: #fff;
+	}
+	.tablearancel3{
+	 background-color: #434343;
+	 border-bottom: solid 1px #ccc;
+	 width: 100%;
+	 height: 38px;
+	 cursor: pointer;
+	 color: #f9f9f9;
+	 text-align: left;
+	 font-weight: 400;
+	 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	 border-radius: 0px 0px 10px 10px;
+	}
+	.imgarancel1{
+		width:30px;
+		margin-left: 10px;
+		margin-right: 10px;
+	}
+	.pTituloArancel1{
+    font-size: 12px;
+    margin:0px;
+    text-align: left;
+    font-weight: 400;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ }
+.tablearancel2{
+	 width: 100%;
+	 height: 38px;
+	 background-color: #f6f6f6;
+	 cursor: pointer;
+	 border-bottom: dashed 1px #aeaeae;
+	} 
+	.pTituloArancel2{
+    font-size: 11px;
+    color: #000000;
+    margin:0px;
+    text-align: left;
+    font-weight: 400;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ }
+ .pTituloArancel3{
+    font-size: 12px;
+    color: #000000;
+    margin:0px;
+    text-align: leright;
+    font-weight: 400;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ }
+  .pTituloOs_1{
+    font-size: 11px;
+    color: #000000;
+    margin:0px;
+    text-align: center;
+    font-weight: 700;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 90%;
+    height: 25px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-right: 9px;
+ }
+ 
+.tableRegistroOs_1 {
+	width: 100%;
+	height: 30px;
+	background-color: rgb(67 67 67);
+}
+.tdRegistroOs_1 {
+	height: 100%;
+	font-size: 12px;
+	color: #fff;
+	padding: 5px;
+	text-align: left;
+	background-color: transparent;
+	font-weight: 500;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+	.divArancelesACobrar{
+		width: 94%;
+		height: 80%;
+		overflow: scroll;
+		overflow-x: hidden;
+		background-color: #f4f4f4;
+		border: solid 1px #e6e6e6;
+	}
+	.btnDatosOs_1 {
+	height: 30px;
+	width: 110px;
+	background-color: rgb(67 67 67);
+	cursor: pointer;
+	border: none;
+	font-size: 12px;
+	color: rgb(255 255 255);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #171717;
+	font-weight: 400;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnDatosOs_2 {
+	margin-right: 5px;
+	height: 30px;
+	width: 110px;
+	background-color: #0000006e;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(255 255 255);
+	border-radius: 5px;
+	padding: 5px;
+	border: solid 1px #00000070;
+	font-weight: 400;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+		.btnDatosOs_3 {
+	height: 35px;
+	width: 110px;
+	background-color: rgb(215 215 215);
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(185 185 185);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #c5c5c5;
+	font-weight: 400;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+		.btnDatosOs_4 {
+	height: 35px;
+	width: 110px;
+	background-color: #FF5722;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(255 255 255);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #ad2d04;
+	font-weight: bold;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+	.btnDatosOs_5 {
+	    height: 31px;
+    width: 110px;
+    background-color: rgb(227 227 227);
+    cursor: pointer;
+    border: none;
+    font-size: 11px;
+    color: rgb(99 99 99);
+    border-radius: 2px;
+    padding: 5px;
+    border: solid 1px #bfbfbf;
+    font-weight: 400;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+	.btnDatosOs_6 {
+	 height: 30px;
+	 background-color: rgb(67 67 67);
+	 cursor: pointer;
+	 border: none;
+	 font-size: 11px;
+	 color: rgb(255 255 255);
+	 border-radius: 2px;
+	 padding: 5px;
+	 border: solid 1px #585858;
+	 font-weight: 400;
+	 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+	.btnDatosOs_7 {
+	 height: 30px;
+	 background-color: rgb(227 227 227);
+	 cursor: pointer;
+	 border: none;
+	 font-size: 11px;
+	 color: rgb(141 141 141);
+	 border-radius: 3px;
+	 padding: 5px;
+	 border: solid 1px #d2d2d2;
+	 font-weight: 400;
+	 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+	
+	
+	.imgCerrarVentanas1{
+		width: 20px;
+		height: 20px;
+		background-color: #F44336;
+		position: absolute;
+		left: 98%;
+		top: -12px;
+		padding: 6px;
+		border-radius: 30px;
+		cursor:pointer;
+	}
+	
+	.divprincipalalert1{
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	display: flex;
+	justify-content: center;
+	background-color: #cdcdcd69;
+	backdrop-filter: blur(5px);
+	}
+	.divprincipalalert{
+	width: 554px;
+	height: 250px;
+	background-color: #ffffff;
+	box-shadow: 0 0 12px #525252;
+	border-radius: 5px;
+	margin-top: 50px;
+	position: relative;
+	}
+	.PtituloAlert1{
+   font-size: 20px;
+   color: #ffff01;
+   margin: 0px;
+   font-weight: 700;
+   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+   background-color: #0033cd;
+   height: 50px;
+   padding-left: 10px;
+   display: flex;
+   justify-content: left;
+   align-items: center;
+   border-bottom: solid 1px #f1f1f1;
+ }
+ .divseparadoralert1{
+	 width: 166px;
+	 height: 4px;
+	 background-color: #0f6cb7;
+	 margin-left: 15px;
+	}
+ .PtituloAlert2{
+   font-size: 12px;
+   color: #000000;
+   margin: 0px;
+   margin-top: 15px;
+   font-weight: 400;
+   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+   padding-left: 15px;
+   padding-right: 10px;
+ }
+ .btnAlert1 {
+	height: 35px;
+	width: 110px;
+	background-color: #000000;
+	cursor: pointer;
+	border: none;
+	font-size: 13px;
+	color: rgb(255 255 255);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #727272;
+	font-weight: bold;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	position: absolute;
+	bottom: 12px;
+	left: 77%;
+	border-radius: 3px;
+	}
+.divcuerpopago1{
+	    display: flex;
+    justify-content: center;
+    padding: 5px;
+    width: 95%;
+    gap: 5px;
+}
+.divcuerpopago2{
+	     width: 70%;
+    background-color: #f9f9f9;
+    padding-top: 12px;
+    border: solid 1px #e7e7e7;
+    padding-bottom: 20px;
+    min-height: 70vh;
+}
+.divcuerpopago3{
+	     width: 30%;
+    background-color: #f9f9f9;
+    padding-top: 12px;
+    border: solid 1px #e7e7e7;
+    padding-bottom: 20px;
+    min-height: 70vh;
+}
+
+
+.divprincipaltipopago{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width:100%;
+	height:100%;
+	top:0px;
+	left:0px;
+	position:absolute;
+	overflow:auto;
+	overflow: hidden;
+	background-color: #ffffffd9;
+	backdrop-filter: blur(3px);
+}
+
+.imgCabeceraTipoPago{
+	width: 120px;
+}
+
+.PtituloTipoPago1{
+    text-align: left;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: #020202;
+    margin: 0px;
+    margin-top: 10px;
+	    padding-left: 20px;
+}
+.divCuerpoTipoPago {
+	width: 515px;
+    text-align: left;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: #020202;
+    margin: 0px;
+    background-color: #fbfbfb;
+    margin-top: 10px;
+    border-bottom: solid 10px #ffff01;
+    border-top: solid 10px #0032cc;
+    box-shadow: 0 0 5px #d9d9d9;
+    padding: 10px;
+	border-radius:10px
+}
+ .bntTipoPago1 {
+	height: 35px;
+	background-color: #000000;
+	cursor: pointer;
+	border: none;
+	font-size: 13px;
+	color: rgb(255 255 255);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #727272;
+	font-weight: bold;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.tablecalendario{
+	 width: 100%;
+	 height: 38px;
+	 background-color: #ffffff;
+	 border: solid 1px #eee;
+	 margin-bottom: 1px;
+	 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		font-size:12px
+	} 
+	
+	.btnDatosIrAMoodle {
+	height: 30px;
+	width: 95%;
+	background-color: #4CAF50;
+	cursor: pointer;
+	border: none;
+	font-size: 12px;
+	color: rgb(255 255 255);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #016735;
+	font-weight: 400;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnDatosIrAMoodleDisable {
+	height: 30px;
+	width: 95%;
+	background-color: rgb(204 204 204);
+	cursor: pointer;
+	border: none;
+	font-size: 12px;
+	color: rgb(57 57 57);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #b7b7b7;
+	font-weight: 400;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+	.tablecalificaciones{
+	 width: 100%;
+	 height: 38px;
+	 background-color: #ffffff;
+	 cursor: pointer;
+	 border: solid 1px #eee;
+	 margin-bottom: 1px;
+	} 
+	.pTituloCalificaciones1{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 12px;
+	color:#000;
+	}
+	.pTituloCalificaciones2{
+	margin: 0px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 12px;
+	color: #fff;
+	background-color: #1283dd;
+	padding: 8.5px;
+	border-radius: 2px;
+	}
+	.pTituloCalificaciones3{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 12px;
+	color: #ffffff;
+	text-align: center;
+	margin: 0px;
+	background-color: #4CAF50;
+	padding: 5px;
+	border-radius: 3px;
+	}
+	.pTituloCalificaciones4{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 12px;
+	color: #000;
+	text-align: center;
+	margin: 0px;
+	margin-bottom: 5px;
+	background-color: #fff;
+	padding: 20px;
+	}
+	.pTituloCalificaciones5{
+	    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    color: #000;
+    text-align: center;
+    margin: 0px;
+    padding: 5px;
+    border-radius: 3px;
+    font-weight: 600;
+	}
+	.DivCalificaciones1{
+	text-align:left;
+	width:100%;
+	}
+	
+	/*
+	FORMATO TABLA
+	*/
+	.divTable1{
+	width:90%;
+	background-color: #434343;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	height: 35px;
+	border: solid 1px #ccc;
+	}
+	.divTable2{
+	height: 35px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	}
+	.divBorderTable{
+		border-right: solid 1px #d5d5d5;
+	}
+	.pTituloTable1{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 12px;
+	color: #fff;
+	text-align: center;
+	margin: 0px;
+	font-weight: 500;
+	}
+	/*
+	FORMATO TABLA REGISTROS
+	*/
+	.divRegistroTable1{
+	width: 100%;
+	background-color: #ffffff;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	height: 35px;
+	border: solid 1px #ccc;
+	}
+	.divRegistroTable2{
+	height: 35px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	}
+	.divBorderRegistroTable{
+		border-right: solid 1px #d5d5d5;
+	}
+	.pTituloRegistroTable1{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 12px;
+	color: #000;
+	text-align: left;
+	margin: 0px;
+	width: 95%;
+	font-weight: 400;
+	}
+	
+	
+	/*
+	FORMATO SUB-TITULOS
+	*/
+	.divFormatoTitulo1{
+	width:100%;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	height: 40px;
+	background-color: #2196F3;
+	cursor: pointer;
+	}
+	.divFormatoTitulo2{
+	width: 3%;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	}
+	.divFormatoTitulo3{
+	width: 98%;
+	display:flex;
+	justify-content: left;
+	align-items: center;
+	}
+	.pFormatoTitulo1{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 11px;
+	color: #fff;
+	text-align: left;
+	margin: 0px;
+	font-weight: 500;
+	}
+	.imgFormtoTitulo{
+	width: 20px;
+	}
+	
+	/*
+	FORMATO DE BUSCADORES
+	*/
+	.tableBuscador1{
+	width:94%;
+	}
+	.pTituloBuscador1{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 12px;
+	color: #000;
+	text-align: left;
+	margin: 0px;
+	background-color: #f2f2f2;
+	height: 30px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 115px;
+	font-weight: 500;
+	border: solid 1px #bfbfbf;
+	}
+	
+	
+	
+	/*
+	CSS CALENDARIO 
+	*/
+	
+	
+	
+	.divDetalleCalendario1{
+	width:90%;
+	background-color: #434343;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	height: 35px;
+	border: solid 1px #ccc;
+	}
+	.pTituloCalendario5{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 15px;
+	color: #393939;
+	text-align: center;
+	margin: 0px;
+	width:90%;
+	font-weight: 700;
+	/* background-color: #81C784; */
+	padding: 7px;
+	}
+	.pTituloCalendario6{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 13px;
+	color: #0a0a0a;
+	text-align: left;
+	margin: 0px;
+	width: 89%;
+	font-weight: 500;#eae7e7;
+	padding: 6px;
+	/* background-color: #434343; */
+	/* margin-bottom: 5px; */
+	/* border: solid 1px #eeeeee; */
+	}
+	.pTituloCalendario7{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 13px;
+	color: #ffffff;
+	text-align: left;
+	margin: 0px;
+	width: 89%;
+	font-weight: 400;#eae7e7;
+	padding: 6px;
+	background-color: #4CAF50;
+	/* margin-bottom: 5px; */
+	/* border: solid 1px #eeeeee; */
+	}
+	.pTituloCalendario8{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 13px;
+	color: #626262;
+	text-align: center;
+	margin: 0px;
+	width: 89%;
+	font-weight: 400;#eae7e7;
+	padding: 6px;
+	background-color: #bdbdbd;
+	/* margin-bottom: 5px; */
+	/* border: solid 1px #eeeeee; */
+	}
+	.divDetalleCalendario2{
+	width:50%;
+	height: 35px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-right: solid 1px #d5d5d5;
+	}
+	.divDetalleCalendario3{
+	width:25%;
+	height: 35px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-right: solid 1px #d5d5d5;
+	}
+	.divDetalleCalendario4{
+	width:25%;
+	height: 35px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	}
+	.divDetalleCalendario5{
+	width:90%;
+	background-color: #f5f5f5;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	height: 35px;
+	border: solid 1px #e8e8e8;
+	margin-top: 5px;
+	}
+	.divDetalleCalendario6{
+	width:90%;
+	background-color: #FFEB3B;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	height: 35px;
+	margin-top: 5px;
+	}
+	.divDetalleCalendario7{
+	width: 90%;
+	height: 35px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	}
+	.divDetalleCalendario8{
+	width: 30%;
+	height: 35px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	}
+	.pTituloDetalleCalendario1{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 15px;
+	color: #fff;
+	text-align: center;
+	margin: 0px;
+	}
+	.pTituloDetalleCalendario2{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 13px;
+	color: #000;
+	text-align: center;
+	margin: 0px;
+	}
+	.pTituloDetalleCalendario3{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 12px;
+	color: #000;
+	text-align: center;
+	margin: 0px;
+	}
+	.btnDetalleCalendario {
+	height: 35px;
+	width: 100%;
+	background-color: rgb(1 103 53);
+	cursor: pointer;
+	border: none;
+	font-size: 12px;
+	color: rgb(255 255 255);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #016735;
+	font-weight: 700;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnDetalleCalendarioDisable {
+	height: 35px;
+    width: 100%;
+    background-color: rgb(193 193 193);
+    cursor: pointer;
+    border: none;
+    font-size: 12px;
+    color: rgb(127 127 127);
+    border-radius: 2px;
+    padding: 5px;
+    border: solid 1px #9e9e9e;
+    font-weight: 700;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}

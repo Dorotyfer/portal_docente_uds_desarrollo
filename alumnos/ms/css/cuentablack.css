@@ -1,0 +1,2309 @@
+  
+	.principal {
+	background-color: rgb(0 0 0 / 69%);
+	width:100%;
+	height:100%;
+	top:0px;
+	left:0px;
+	position:absolute;
+	overflow:auto;
+	background-repeat:no-repeat;
+	background-attachment: ;
+	background-position:center;
+	background-size:cover;
+	} 
+	
+	.divPresentacionceunta{
+	width:100%;
+	height:100%;
+	top:0px;
+	left:0px;
+	background-repeat: no-repeat;
+	background-attachment: ;
+	background-position: center;
+	background-size: cover;
+	position: absolute;
+	}
+	
+	.divCabecera1{
+	width: 100%;
+	height: 100px;
+	background-color: #ffffff;
+	backdrop-filter: blur(5px);
+	border-bottom: solid 3px #adadad3b;
+	display: flex;
+	justify-content:center;
+	align-items: center;
+	box-shadow: 0 0 5px #0000005e;
+	position:fixed;
+	top:0px;
+	left:0px;
+	z-index:1;
+	}
+	.divCabeceracopiar1{
+	height: 99px;
+	margin-bottom: 70px;
+	}
+	.divCabecera2{
+	width: 770px;
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	}
+	.divCabecera3{
+	width: auto;
+	}	
+	.divCabecera4{
+	width: 100%;
+	}
+	.imglogo{
+	height: 40px;
+	border: solid 2px #282829;
+	border-radius: 8px;
+	}
+	.imgicon1{
+	width: 15px;
+	padding:5px;
+	border-radius: 6px;
+	background-color: #282829;
+	cursor:pointer;
+	margin-left: 5px;
+	border: solid 1px #c0c0c000;
+	}
+	.imgicon1:hover{
+	border: solid 1.5px #000;
+	}
+	.Ptitulo1{
+    font-size: 20px;
+    color: #000000;
+    margin:0px;
+    text-align: left;
+    font-weight: 500;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding-left: 10px;
+    border-left: solid 1px #555555;
+    margin-left: 10px;
+    line-height: 25px;
+ }
+	.divmenu1{
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	gap: 10px;
+	background-color: #1a1a1a;
+	padding: 8px;
+	}
+	
+	.divmenu2{
+	width: 50%;
+	height: 110px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #0808088a;
+	border-radius: 3px;
+	cursor: pointer;
+	border: solid 1px #0e0e0e;
+	}
+	.divmenu2:hover{
+	background-color: #f8fcff;
+	border: solid 1px #2196F3;
+	}
+	.divmenu3{
+	width: 90%;
+	background-color: #0000006e;
+	margin-top: 30px;
+	backdrop-filter: blur(5px);
+	padding: 10px;
+	border-radius: 10px;
+	box-shadow: 0 0 5px #00000073;
+	}
+	.divmenu4{
+	width: 90%;
+	background-color: #0000006e;
+	margin-top: 30px;
+	backdrop-filter: blur(5px);
+	padding: 10px;
+	border-radius: 10px;
+	box-shadow: 0 0 5px #00000073;
+	}
+	.divmenu5{
+	background-color: #353535;
+	padding: 8px;
+	border: solid 1px #373737;
+	margin-bottom: 10px;
+	}
+	.divmenu6{
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	gap: 10px;
+	background-color: #1a1a1a;
+	padding: 8px;
+	}
+	.imgmenu1{
+	width: 25px;
+	height: 25px;
+	background-color: #ffffff;
+	padding: 10px;
+	border-radius: 10px;
+	}
+	.PtituloMenu1{
+    font-size: 12px;
+    color: #838383;
+    margin:0px;
+    text-align: center;
+    font-weight: 400;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin-top: 10px;
+    width: 90%;
+ }	
+ .PtituloMenu2_1{
+    font-size: 13px;
+    color: #e5e5e5;
+    margin:0px;
+    text-align: left;
+    font-weight: 500;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #2d2d2d;
+    padding: 5px;
+    padding-left: 10px;
+ }	
+ .PtituloMenu2_2{
+    font-size: 14px;
+    color: #ffffff;
+    margin:0px;
+    text-align: left;
+    font-weight: 500;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #353535;
+    padding: 5px;
+    padding-left: 10px;
+ }	
+ 
+  .PtituloMenu3{
+    font-size: 14px;
+    color: #ffffff;
+    margin:0px;
+    text-align: left;
+    font-weight: 500;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #353535;
+    padding: 5px;
+    padding-left: 10px;
+ }	
+ .PtituloMenu4{
+    font-size: 14px;
+    color: #ffffff;
+    margin:0px;
+    text-align: left;
+    font-weight: 500;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #353535;
+    padding: 5px;
+    padding-left: 10px;
+ }	
+ .PtituloMenu5{
+    font-size: 14px;
+    color: #ffffff;
+    margin:0px;
+    text-align: left;
+    font-weight: 500;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #353535;
+    padding: 5px;
+    padding-left: 10px;
+ }	
+ .PtituloMenu6{
+    font-size: 10px;
+    color: #dddddd;
+    margin:0px;
+    text-align: left;
+    font-weight: 400;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 5px;
+    padding-left: 10px;
+ }	
+ .PtituloMenu7{
+    font-size: 10px;
+    color: #9b9b9b;
+    margin:0px;
+    text-align: left;
+    font-weight: 400;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 5px;
+    padding-left: 10px;
+    background-color: #93939329;
+    border-radius: 4px;
+ }	
+	.btnRecordatorio1 {
+	height: 30px;
+	background-color: #101010;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(155 155 155);
+	border-radius: 3px;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnRecordatorio1:hover {
+	background-color: #bfbfbf;
+	color: rgb(24 24 24);	
+	}
+	.btnRecordatorio2 {
+	height: 30px;
+	background-color: #000000;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(255 255 255);
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	border: solid 1px #2d2d2d;
+	}
+	.divrecordatorio1{
+	text-align:left;
+	background-color: #101010;
+	padding: 5px;
+	overflow: auto;
+	}
+	.btnMenuInicio2 {
+	height: 28px;
+	width: 100%;
+	background-color: #000000;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(205 205 205);
+	border-radius: 5px;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	margin-top: 4px;
+	}
+	
+	.tableMenuInicio2{
+	width: 100%;
+	background-color: #f9f9f9;
+	}
+	.divNotificaciones1{
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+	background-color: #272727d4;
+	border: solid 1px #1a1a1a;
+	}
+	.divNotificaciones2{
+    font-size: 9px;
+    color: #c1c1c1;
+    margin:0px;
+    text-align: left;
+    font-weight: 400;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    width: 100%;
+ }
+	.imgrecordatorio1{
+	width: 12px;
+	padding: 5px;
+	background-color: #f5f5f5;
+	border-right: solid 1px #dedede;
+	display: none;
+	}
+	.imgrecordatorio2{
+	width: 12px;
+	padding: 5px;
+	background-color: #353535;
+	cursor:pointer;
+	}
+	
+	.divPerfil1{
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	margin-bottom: 8px;
+	width: 91%;
+	background-color: #1a1a1a;
+	margin-top: 30px;
+	backdrop-filter: blur(5px);
+	padding: 10px;
+	border-radius: 10px;
+	box-shadow: 0 0 5px #00000073;
+	}
+	
+	.imgPerfil1{
+	width: 40px;
+	padding: 10px;
+	/* background-color: #2196F3; */
+	border-radius: 24px;
+	}
+	.PTituloPerfil1{
+    font-size: 14px;
+    color: #ffffff;
+    margin:0px;
+    text-align: center;
+    font-weight: 400;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 5px;
+    height: 19px;
+    overflow: auto;
+    overflow-y: hidden;
+ }
+	.divfootertitulo{
+    font-size: 11px;
+    color: #a7a7a7;
+    margin:0px;
+    text-align: center;
+    font-weight: 500;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 10px;
+    background-color: #060606;
+    border-top: solid 1px #595959;
+ }
+	
+	.divaccesorapido1{
+	width: 770px;
+	margin-top: 30px;
+	padding: 10px;
+	border-radius: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 5px;
+	}
+	.divaccesorapido2{
+	width: 94%;
+	background-color: #3a529e;
+	padding: 3px;
+	border-radius: 6px;
+	border: solid 3px #0000001c;
+	cursor:pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100px;
+	flex-direction: column;
+	}
+	.divaccesorapido2:hover {
+	border: solid 3px #000;	
+	}
+	.divaccesorapido2_color_1{
+	background-color: #101010;
+	}
+	.divaccesorapido2_color_2{
+	background-color: #101010;
+	}
+	.divaccesorapido2_color_3{
+	background-color: #101010;
+	}
+	.divaccesorapido2_color_4{
+	background-color: #101010;
+	}
+	.divaccesorapido2_color_5{
+	background-color: #101010;
+	}
+	.divaccesorapido2_color_6{
+	background-color: #101010;
+	}
+	.imgaccesorapido{
+	width: 25px;
+	background-color: #000000f0;
+	padding: 8px;
+	border-radius: 5px;
+	}
+	.PtituloAccesoRapido1{
+		 font-size: 12px;
+		 color: #959595;
+		 margin:0px;
+		 text-align: center;
+		 font-weight: 400;
+		 font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		 padding: 7px;
+	}
+	
+	/*
+	CSS LOAD
+	*/
+	.divload{
+	position:fixed;
+	width: 100%;
+	height:100%;
+	top:0px;
+	left:0px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	background-color: #ffffff85;
+	backdrop-filter: blur(7px);
+	z-index:10
+	}
+	.imgload{
+	width:30px;
+	padding:5px;
+	background-color:#fff;
+	border-radius:30px;
+	margin-bottom: 5px;
+	}
+	.PtituloLoad{
+	 font-size: 11px;
+	 color: #000000;
+	 margin:0px;
+	 text-align: center;
+	 font-weight: 400;
+	 font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	 width: 90%;
+	 padding: 5px;
+	 background-color: #fff;
+	 border-radius: 13px;
+	}
+	
+	/*
+	CSS VENTANA INFORMATIVA
+	*/
+	.divprincipalalert1{
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: #29292959;
+	backdrop-filter: blur(5px);
+	z-index: 2;
+	}
+	.divprincipalalert{
+	width: 90%;
+	height: 150px;
+	background-color: #2b2b2b;
+	box-shadow: 0 0 16px #000000;
+	border-radius: 10px;
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	border-top: solid 5px #0123da;
+	border-bottom: solid 5px #fffd07;
+	}
+	.PtituloAlert1{
+   font-size: 15px;
+   color: #ffff00;
+   margin: 0px;
+   font-weight: 700;
+   font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+   background-color: #012dd5;
+   height: 40px;
+   padding-left: 10px;
+   display: flex;
+   justify-content: left;
+   align-items: center;
+   border-bottom: solid 1px #f1f1f1;
+ }
+ .divseparadoralert1{
+	 width: 166px;
+	 height: 4px;
+	 background-color: #0f6cb7;
+	 margin-left: 15px;
+	}
+ .PtituloAlert2{
+   font-size: 11px;
+   color: #e5e5e5;
+   margin: 0px;
+   font-weight: 500;
+   font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+ }
+ .btnAlert1 {
+	height: 30px;
+	width: 110px;
+	background-color: #acacac;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(16 16 16);
+	padding: 5px;
+	border: solid 1px #aaaaaa;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	border-radius: 3px;
+	margin-top: 15px;
+	}
+/*
+CSS FORM
+*/
+.divForm1{
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	background-color: #494949;
+	z-index: 2;
+	overflow: auto;
+}
+.divForm2{
+	background-color: #494949;
+	border-radius: 5px;
+	padding: 5px;
+	width: 97%;
+}
+	.tablForm1{
+	width:100%;
+	background-color: #1a1a1a;
+	height: 45px;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	}
+	.tablForm4{
+	width:100%;
+	height: 45px;
+	}
+	
+	.tablForm2{
+	width:100%;
+	background-color: #141414;
+	height: 30px;
+	}
+	.tablForm3{
+	width:100%;
+	background-color: #2d2d2d;
+	height: 35px;
+	border-bottom: solid 1px #373737;
+	}
+	
+	.tdForm1{
+	font-size: 11px;
+	color: #8f8f8f;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding-left: 5px;
+	}
+	
+	.tdForm2{
+	font-size: 11px;
+	color: #9d9d9d;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	}
+	
+	.pTituloForm1{
+	font-size: 15px;
+	color: #ffffff;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 90%;
+	padding-left: 5px;
+	}
+	.pTituloForm2{
+	font-size: 11px;
+	color: #ffffff;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 90%;
+	padding: 5px;
+	}
+	.imgForm1{
+	width: 20px;
+	height: 20px;
+	background-color: #F44336;
+	padding: 6px;
+	border-radius: 30px;
+	cursor:pointer;
+	}
+	.inputSelectForm {
+	font-size: 11px;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	height: 35px;
+	text-align: left;
+	width: 100%;
+	border: 1px solid rgb(51 50 50);
+	outline: none;
+	background-color: rgb(137 134 134);
+	border-radius: 2px;
+	color: rgb(37 37 37);
+	padding-left: 14px;
+	font-weight: 400;
+	}
+	.inputSelectForm:focus {
+	border: 2px solid rgb(17, 93, 154); 
+	}
+	.btnForm1 {
+	height: 35px;
+	width: 110px;
+	background-color: #2d2d2d;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(252 252 252);
+	border-radius: 4px;
+	padding: 5px;
+	border: solid 1px #2d2d2d;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.divbtnform{
+	background-color: #3f3f3f;
+	padding: 5px;
+	text-align: left;
+	padding-top: 11px;
+	padding-bottom: 9px;
+	overflow: auto;
+	}
+	.tablForm5{
+	/* background-color: #eeeeee; */
+	width:100%;
+	margin-bottom:10px
+	}
+	/*
+	CSS CALENDARIO
+	*/
+	.divCalendario1{
+	width: 98%;
+	background-color: #2d2d2d;
+	margin-bottom: 15px;
+	border: solid 1px #1c1c1c;
+	border-radius: 3px;
+	}
+	.divCalendario2{
+	display:flex;
+	justify-content: left;
+	align-items:center;
+	gap: 5;
+	padding: 5px;
+	border-bottom: solid 1px #141414;
+	}
+	.divCalendario3{
+	min-height:100px;
+	/* max-height: 35vh; */
+	/* overflow: auto; */
+	}
+	.divDetallesCalendario1{
+	ft;
+	background-color: #3f3f3f;
+	width: 100%;
+	border: solid 1px #272727;
+	padding: 5px;
+	margin-bottom: 5px;
+	}
+	.divDetallesCalendario2{
+	background-color: #000000;
+	padding: 10px;
+	border: solid 1px #3b3b3b;
+	border-radius: 3px;
+	}
+	.divDetallesCalendario3{
+	background-color: #6d6d6d;
+	border: solid 1px #414141;
+	}
+	.divDetallesCalendario4{
+	background-color: #3f3f3f;
+	display: flex;
+	flex-wrap: wrap;
+	}
+	.divDetallesCalendario5{
+    /* max-height: 75vh; */
+    /* overflow: auto; */
+ }
+ 	.divDetallesCalendario6{
+	width: 100%;
+	justify-content: center;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 5px;
+	margin-top: 10px;
+	flex-direction: column;
+	}
+	.divDetallesCalendario7{
+	width: 98%;
+	height: 30px;
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	background-color: #000000;
+	color: #bebebe;
+	border: solid 1px #212121;
+	border-radius: 2px;
+	}
+	.divDetallesCalendario8{
+	width: 98%;
+	height: 30px;
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	background-color: #000000;
+	color: #d0d0d0;
+	border: solid 1px #242424;
+	border-radius: 2px;
+	}
+	.divDetallesCalendario9{
+	width: 98%;
+	text-align: right;
+	}
+	.pTituloDetalleCalendario3{
+	font-size: 11px;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	}
+	.btnDetalleCalendario{
+		    height: 30px;
+		    width: 100px;
+		    background-color: rgb(1 103 53);
+		    cursor: pointer;
+		    border: none;
+		    font-size: 11px;
+		    color: rgb(255 255 255);
+		    border-radius: 2px;
+		    padding: 5px;
+		    border: solid 1px #016735;
+		    font-weight: 400;
+		    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+	.PtituloCalendario1{
+	font-size: 11px;
+	color: #ffffff;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #1a1a1a;
+	padding: 5px;
+	}
+	.PtituloCalendario2{
+	font-size: 11px;
+	color: #c5c5c5;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	margin-right: 15px;
+	border-radius: 3px;
+	}
+	.PtituloCalendario3{
+	font-size: 11px;
+	color: #9d9d9d;
+	margin:0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 27px;
+	}
+	.PtituloCalendario4{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #2d2d2d;
+	padding: 9px;
+	}
+	.PtituloCalendario5{
+	font-size: 11px;
+	color: #c3c3c3;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	}
+	.PtituloCalendario6{
+	font-size: 11px;
+	color: #000000;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	height: 100px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	}
+	.imgcalendario1{
+	width: 8px;
+	padding: 5px;
+	}
+	.btnCalendario1{
+	height: 27px;
+	width: 90px;
+	background-color: #00000052;
+	cursor: pointer;
+	border: none;
+	font-size: 10px;
+	color: rgb(97 97 97);
+	border-radius: 4px;
+	padding: 5px;
+	border: solid 1px #676767;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnCalendario1:hover{
+	 background-color: #000; 
+	 color:#fff
+	}
+	.btnCalendario2{
+	height: 31px;
+	width: 140px;
+	background-color: #181818d4;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(113 113 113);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #1a1a1a;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnCalendario2:hover{
+	 background-color: #2d2d2d;
+	 color: #ffffff;
+	 border-color: #000000a1;
+	}
+	.btnCalendario3{
+	height: 31px;
+	width: 140px;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #000000a1;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #000000;
+	color: #ffffff;
+	}
+	
+	/*
+	CSS CALIFICACIONES
+	*/	
+	.divCalificaciones1{
+	width: 98%;
+	background-color: #2d2d2d;
+	min-height:100px;
+	margin-bottom: 15px;
+	border: solid 1px #1c1c1c;
+	border-radius: 3px;
+	}
+	.divCalificaciones2{
+	padding: 5px;
+	background-color: #5b5b5b;
+	}
+	.divCalificaciones3{
+	    background-color: #2d2d2d;
+	}
+	.divCalificaciones4{
+	display:flex;
+	justify-content: left;
+	align-items:center;
+	gap: 5px;
+	padding: 5px;
+	border-bottom: solid 1px #1f1f1f;
+	}
+	.PtituloCalificaciones1{
+	font-size: 11px;
+	color: #ffffff;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #1a1a1a;
+	padding: 8px;
+	}
+	.PtituloCalificaciones2{
+	font-size: 11px;
+	color: #e2e2e2;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	border-radius: 4px;
+	background-color: #474747;
+	}
+	.PtituloCalificaciones3{
+	font-size: 11px;
+	color: #000000;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 3px;
+	background-color: #f1f1f169;
+	border-radius: 4px;
+	}
+	.PtituloCalificaciones4{
+	font-size: 11px;
+	color: #023b04;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 3px;
+	background-color: #a7e1a9;
+	border-radius: 4px;
+	}
+	.PtituloCalificaciones5{
+	font-size: 11px;
+	color: #919191;
+	margin: 0px;
+	text-align: left;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #373737;
+	padding: 5px;
+	}
+	.imgcalificaciones1{
+	width: 11px;
+	padding: 5px;
+	}
+	
+	/*
+	CSS SOLICIUDES ACADEMICAS
+	*/	
+	.divSolicitudesAcademicas1{
+	width: 98%;
+	background-color: #2d2d2d;
+	min-height:100px;
+	margin-bottom: 15px;
+	border: solid 1px #1c1c1c;
+	border-radius: 3px;
+	}
+	.divSolicitudesAcademicas2{
+	display:flex;
+	justify-content: left;
+	align-items:center;
+	gap: 5;
+	padding: 5px;
+	border-bottom: solid 1px #4d4d4d;
+	}
+	.divSolicitudesAcademicas3{
+	display:flex;
+	justify-content: left;
+	align-items:center;
+	gap: 5px;
+	padding: 1px;
+	background-color: #414141;
+	margin-bottom: 10px;
+	border: solid 1px #5d5d5d;
+	cursor: pointer;
+	border-left: solid 4px #5d5d5d;
+	padding: 6px;
+	}
+	.divSolicitudesAcademicas3:hover{
+	background-color: #252525;
+	}
+	.divSolicitudesAcademicas4{
+	min-height: 100px;
+	overflow: scroll;
+	overflow-x: hidden;
+	background-color: #2d2d2d;
+	padding: 10px;
+	border-radius: 2px;
+	border: solid 1px #1a1a1a;
+	}
+	.divSolicitudesAcademicas5{
+	background-color: #5b5b5b;
+	padding: 10px;
+	border-radius: 2px;
+	border: solid 1px #1c1c1c;
+	}
+	.divSolicitudesAcademicas6{
+	  width: 100%;
+    text-align: left;
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+	}
+	.PtituloSolicitudesAcademicas1{
+	font-size: 11px;
+	color: #ffffff;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #1a1a1a;
+	padding: 5px;
+	}	
+	.PtituloSolicitudesAcademicas2{
+	font-size: 11px;
+	color: #c9c9c9;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	}
+	.PtituloSolicitudesAcademicas3{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #2d2d2d;
+	padding: 9px;
+	}
+	.PtituloSolicitudesAcademicas4{
+	font-size: 10px;
+	color: #000;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #777777;
+	padding: 5px;
+	margin-right: 10px;
+	border-radius: 2px;
+	}
+	.PtituloSolicitudesAcademicas5{
+	font-size: 11px;
+	color: #a3a3a3;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	width: 70px;
+	background-color: #1616166e;
+	border-radius: 2px;
+	}
+	.PtituloSolicitudesAcademicas6{
+	font-size: 11px;
+	color: #cdcdcd;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	margin-bottom: 10px;
+	}
+	.imgsolicitudesacademicas1{
+	width: 11px;
+	padding: 5px;
+	filter: invert(1);
+	}
+	.btnSolicitudesAcademicas1{
+	height: 27px;
+	width: 110px;
+	background-color: #f3f3f3ba;
+	cursor: pointer;
+	border: none;
+	font-size: 10px;
+	color: rgb(15 15 15);
+	border-radius: 4px;
+	padding: 5px;
+	border: solid 1px #555555;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnSolicitudesAcademicas1:hover{
+	 background-color: #000; 
+	 color:#fff
+	}
+	.btnSolicitudesAcademicas2{
+	height: 43px;
+	width: 100%;
+	background-color: #737373;
+	cursor: pointer;
+	border: none;
+	font-size: 12px;
+	color: rgb(61 61 61);
+	padding: 5px;
+	border: solid 1px #737373;
+	font-weight: 600;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnSolicitudesAcademicas3{
+	height: 43px;
+	background-color: #000000;
+	cursor: pointer;
+	border: none;
+	font-size: 12px;
+	color: rgb(255 255 255);
+	padding: 5px;
+	border: solid 1px #000000;
+	font-weight: 600;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnSolicitudesAcademicas4{
+	height: 43px;
+	background-color: #000000;
+	cursor: pointer;
+	border: none;
+	font-size: 12px;
+	color: rgb(255 255 255);
+	padding: 5px;
+	font-weight: 600;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 100%;
+	}
+	.textaresolicitudesacademica1 {
+	padding-left: 11px;
+	padding-top: 5px;
+	font-size: 11px;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	height: 70vh;
+	text-align: left;
+	width: 100%;
+	border: 1px solid rgb(121 121 121);
+	outline: none;
+	color: rgb(0, 0, 0);
+	border-radius: 4px;
+	resize: none;
+	margin-bottom: 10px;
+	background-color: rgb(149 149 149);
+	}
+	
+	/*
+	HISTORIAL DE PAGOS
+	*/
+	.divhistorialpagos1{
+	min-height: 100px;
+	background-color: #2d2d2d;
+	margin-bottom: 15px;
+	border: solid 1px #1c1c1c;
+	border-radius: 3px;
+	}
+	.divhistorialpagos2{
+	width: 100%;
+	text-align:left;
+	display: flex;
+	justify-content: left;
+	position: fixed;
+	left: 0px;
+	bottom: 0;
+	}
+	.divhistorialpagos3{
+	padding: 5px;
+	border-bottom: solid 1px #ccc;
+	background-color: #414141;
+	}
+	.divhistorialpagos4{
+	display:flex;
+	justify-content: center;
+	align-items:center;
+	gap: 5;
+	padding: 5px;
+	}
+	.imghistorialpagos1{
+	width: 17px;
+	padding: 5px;
+	}
+	.imghistorialpagos2{
+	width: 14px;
+	padding: 5px;
+	background-color: #009688;
+	border-radius: 3px;
+	cursor:pointer;
+	}
+	.ptitulohistorialpago1{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #1a1a1a;
+	padding: 5px;
+	width: 97%;
+	}
+	.ptitulohistorialpago2{
+	font-size: 11px;
+	color: #434343;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #c3c3c3;
+	padding: 10px;
+	width: 85px;
+	}
+	.ptitulohistorialpago3{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: right;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #5f5f5f;
+	padding: 10px;
+	width: 100%;
+	}
+	.ptitulohistorialpago4{
+	font-size: 10px;
+	color: #b1b1b1;
+	margin:0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	background-color: #292929;
+	border-radius: 5px;
+	}
+	.ptitulohistorialpago5{
+	font-size: 10px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 4px;
+	border-radius: 4px;
+	background-color: #000000;
+	margin-right: 5px;
+	}
+	.ptitulohistorialpago6{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: left;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #31495d;
+	padding: 5px;
+	}
+	.ptitulohistorialpago7{
+	font-size: 10px;
+	color: #000000;
+	margin: 0px;
+	text-align: left;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #f1f1f170;
+	padding: 5px;
+	border-radius: 3px;
+	width: 95%;
+	}
+	
+	.btnhistorialpago1{
+	height: 31px;
+	min-width:60px;
+	background-color: #c1c1c1;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(69 69 69);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #9f9f9f;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnhistorialpago1:hover{
+	 background-color: #2d2d2d;
+	 color: #ffffff;
+	 border-color: #000000a1;
+	}
+	
+	.btnhistorialpago2{
+	height: 31px;
+	min-width:60px;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	border-radius: 2px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	 background-color: #2d2d2d;
+	 color: #ffffff;
+	 border-color: #000000a1;
+	}
+	
+	/*
+	SOLICITUDES DE EXAMENES
+	*/
+	.divsoliitudesexamenes1{
+	min-height: 100px;
+	height: 70vh;
+	overflow: scroll;
+	overflow-x: hidden;
+	padding: 9px;
+	background-color: #2d2d2d;
+	margin-bottom: 15px;
+	border: solid 1px #1c1c1c;
+	border-radius: 3px;
+	}
+	.divsoliitudesexamenes2{
+	width: 98%;
+	text-align:left;
+	display: flex;
+	justify-content: left;
+	}
+	.ptitulosolicitudesexamenes1{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #1a1a1a;
+	padding: 5px;
+	width: 97%;
+	}
+		.divsoliitudesexamenes3{
+	display:flex;
+	justify-content: left;
+	align-items:center;
+	gap: 5px;
+	
+	}
+	
+	.divsoliitudesexamenes5{
+	gap: 5px;
+	background-color: #3f3f3f;
+	margin-bottom: 10px;
+	border: solid 1px #525252;
+	cursor: pointer;
+	border-left: solid 4px #9c9c9c;
+	padding: 7px;
+	}
+	.divsoliitudesexamenes5:hover{
+	background-color: #dddddd;
+	}
+	.ptitulosolicitudesexamenes2{
+	font-size: 10px;
+	color: #000;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	background-color: #cccccc45;
+	border-radius: 3px;
+	margin-right: 10px;
+	}
+	.ptitulosolicitudesexamenes3{
+	font-size: 10px;
+	color: #d7d7d7;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 100px;
+	padding: 5px;
+	background-color: #00000054;
+	border-radius: 5px;
+	}
+	.divsoliitudesexamenes4{
+	width: 100%;
+	text-align:left;
+	display: flex;
+	justify-content: left;
+	position: fixed;
+	left: 0px;
+	bottom: 0px;
+	height: auto;
+	}
+	.ptitulosolicitudesexamenes4{
+	display: none;
+	font-size: 11px;
+	color: #434343;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #c3c3c3;
+	padding: 10px;
+	width: 85px;
+	}
+	.ptitulosolicitudesexamenes5{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #5f5f5f;
+	padding: 10px;
+	width: 100%;
+	}
+		.ptitulosolicitudesexamenes6{
+	font-size: 11px;
+	color: #000000;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #ffe50052;
+	padding: 5px;
+	width: 97%;
+	border-radius: 5px;
+	margin-top: 5px;
+	}
+	.btnSolicitudExamen1{
+	height: 37px;
+	width: 130px;
+	background-color: #737373;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(35 35 35);
+	border: none;
+	font-weight: 600;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnSolicitudExamen2{
+	height: 37px;
+	width: 130px;
+	background-color: #4CAF50;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(255 255 255);
+	bor;
+	border: none;
+	font-weight: 600;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+	/*
+	PAGO ONLINE
+	*/
+	.ptitulopagoonline1{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #1a1a1a;
+	padding: 8px;
+	}
+	.divpagoonline1{
+	background-color: #2d2d2d;
+	margin-bottom: 15px;
+	border: solid 1px #1c1c1c;
+	border-radius: 3px;
+	min-height: 100px;
+	}
+	
+	.divpagoonline2{
+	width: 100%;
+	text-align:left;
+	display: flex;
+	justify-content: left;
+	position: fixed;
+	left: 0px;
+	bottom: 0px;
+	}
+	.divpagoonline3{
+	text-align:left;
+	display: flex;
+	justify-content: left;
+	border-bottom: solid 1px #141414;
+	background-color: #5f5f5f;
+	}
+	.divpagoonline4{
+	text-align:left;
+	border: solid 1px #414141;
+	background-color: #2d2d2d;
+	padding: 10px;
+	padding-bottom: 40px;
+	border-radius: 5px 5px 0px 0px;
+	width: 90%;
+	}
+	.divpagoonline5{
+	width: 100%;
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	margin-top: 5px;
+	}
+	.divpagoonline6{
+	width: 40%;
+	}
+	.divpagoonline7{
+	width: 60%;
+	}
+	.ptitulopagoonline2{
+	font-size: 11px;
+	color: #434343;
+	margin: 0px;
+	text-align: center;
+	display: none;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #c3c3c3;
+	padding: 5px;
+	width: 85px;
+	}
+	.ptitulopagoonline3{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #5f5f5f;
+	padding: 10px;
+	width: 100%;
+	}
+	.ptitulopagoonline5{
+	font-size: 11px;
+	color: #c3c3c3;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	background-color: #454545;
+	}
+	.btnPagoOnline1{
+	height: 37px;
+	width: 150px;
+	background-color: #737373;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(35 35 35);
+	border: none;
+	font-weight: 600;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnPagoOnline2{
+	height: 37px;
+	width: 150px;
+	background-color: #000000;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(255 255 255);
+	border: none;
+	font-weight: 600;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnPagoOnline3{
+	height: 31px;
+	min-width:60px;
+	background-color: #c1c1c1;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(69 69 69);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #9f9f9f;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnPagoOnline3:hover{
+	 background-color: #2d2d2d;
+	 color: #ffffff;
+	 border-color: #000000a1;
+	}
+	
+	.btnPagoOnline4{
+	height: 31px;
+	min-width:60px;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	border-radius: 2px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	 background-color: #2d2d2d;
+	 color: #ffffff;
+	 border-color: #000000a1;
+	}
+	
+	.btnPagoOnline5{
+	height: 39px;
+	width: 96%;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	border-radius: 2px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #737373;
+	color: #353535;
+	border-color: #000000a1;
+	margin-bottom: 20px;
+	}
+	
+	.btnPagoOnline6{
+	height: 39px;
+	width: 96%;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	border-radius: 2px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #000000;
+	color: #ffffff;
+	border-color: #000000a1;
+	margin-bottom: 20px;
+	}
+	
+	.btnPagoOnline7{
+	height: 37px;
+	width: 150px;
+	background-color: #3762d1;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(255 255 255);
+	border: none;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+
+	.btnPagoOnline8{
+	height: 39px;
+	width: 100%;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	border-radius: 2px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #5858f4;
+	color: #fffefe;
+	border-color: #000000a1;
+	margin-bottom: 20px;
+	}
+		
+	.ptitulopagoonline4{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #2d2d2d;
+	padding: 9px;
+	}
+	.ptitulopagoonline6{
+	font-size: 11px;
+	color: #f4f4f4;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #141414;
+	padding: 5px;
+	/* border-radius: 3px; */
+	}
+	.ptitulopagoonline7{
+	font-size: 11px;
+	color: #313131;
+	margin: 0px;
+	text-align: left;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #7b7b7b;
+	padding: 5px;
+	border-radius: 3px;
+	}
+	.ptitulopagoonline8{
+	font-size: 11px;
+	color: #979797;
+	margin: 0px;
+	text-align: left;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #3b3b3b;
+	padding: 5px;
+	}
+	.ptitulopagoonline9{
+	font-size: 11px;
+	color: #cdcdcd;
+	margin: 0px;
+	text-align: left;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	border-radius: 3px;
+	margin-top: 10px;
+	}
+	.ptitulopagoonline10{
+	font-size: 11px;
+	color: #c5c5c5;
+	margin: 0px;
+	text-align: left;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	border-radius: 3px;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	width: 93%;
+	background-color: #91919138;
+	}
+	.ptitulopagoonline11{
+	font-size: 11px;
+	color: #d5d5d5;
+	margin: 0px;
+	text-align: left;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #3a3a3a;
+	padding: 5px;
+	border-radius: 3px;
+	}
+	.divArancel1{
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+	}
+	.divArancel2{
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+	}
+	.inputTextPagoOnline1 {
+	font-size: 11px;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 100%;
+	border: 1px solid rgb(71 71 71);
+	outline: none;
+	background-color: rgb(173 173 173);
+	border-radius: 2px;
+	height: 32px;
+	color: rgb(0, 0, 0);
+	text-align: left;
+	padding: 5px;
+	font-weight: 400;
+	}
+	.inputTextPagoOnline1:focus {
+	border: 2px solid rgb(17, 93, 154); 
+	}
+	.inputTextPagoOnline2 {
+	font-size: 11px;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 100%;
+	border: 1px solid rgb(71 71 71);
+	outline: none;
+	background-color: rgb(173 173 173);
+	border-radius: 2px;
+	height: 32px;
+	color: rgb(0, 0, 0);
+	text-align: left;
+	padding: 5px;
+	font-weight: 400;
+	}
+	
+	.divprincipaltipopago{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width:100%;
+	height:100%;
+	top:0px;
+	left:0px;
+	position:absolute;
+	overflow:auto;
+	overflow: hidden;
+	background-color: #ffffffd9;
+	backdrop-filter: blur(3px);
+	z-index:2
+	}
+	.imgCabeceraTipoPago{
+	width: 120px;
+	}
+	.PtituloTipoPago1{
+    text-align: left;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #020202;
+    margin: 0px;
+    margin-top: 10px;
+    padding-left: 20px;
+ }
+	.divCuerpoTipoPago {
+	width: 515px;
+    text-align: left;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: #020202;
+    margin: 0px;
+    background-color: #fbfbfb;
+    margin-top: 10px;
+    border-bottom: solid 10px #ffff01;
+    border-top: solid 10px #0032cc;
+    box-shadow: 0 0 5px #d9d9d9;
+    padding: 10px;
+	border-radius:10px
+	}
+	.bntTipoPago1 {
+	height: 32px;
+	background-color: #000000;
+	cursor: pointer;
+	border: none;
+	font-size: 10px;
+	color: rgb(255 255 255);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #727272;
+	font-weight: bold;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	
+	/*
+	EDITAR MIS DATOS
+	*/
+	.btnMisDatos1{
+	height: 31px;
+	min-width:60px;
+	background-color: #c1c1c1;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	color: rgb(69 69 69);
+	border-radius: 2px;
+	padding: 5px;
+	border: solid 1px #9f9f9f;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.btnMisDatos1:hover{
+	 background-color: #2d2d2d;
+	 color: #ffffff;
+	 border-color: #000000a1;
+	}
+	
+	.btnMisDatos2{
+	height: 31px;
+	min-width:60px;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	border-radius: 2px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	 background-color: #2d2d2d;
+	 color: #ffffff;
+	 border-color: #000000a1;
+	}
+	.btnMisDatos3{
+	height: 40px;
+	width: 100%;
+	cursor: pointer;
+	border: none;
+	font-size: 12px;
+	border-radius: 0px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #0a0a0a;
+	color: #ffffff;
+	border-radius: 3px;
+	margin-top: 10px;
+	}
+	.inputTextMisDatos {
+	font-size: 11px;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	width: 100%;
+	border: 1px solid rgb(212 212 212);
+	outline: none;
+	background-color: rgb(193 193 193);
+	border-radius: 2px;
+	height: 32px;
+	color: rgb(0, 0, 0);
+	text-align: left;
+	padding: 5px;
+	font-weight: 400;
+	}
+	.inputTextMisDatos:focus {
+	border: 2px solid rgb(17, 93, 154); 
+	}
+	.ptitulomisdatos{
+	font-size: 11px;
+	color: #bbbbbb;
+	margin: 0px;
+	text-align: left;
+	font-weight: 500;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	padding-left: 0px;
+	border-radius: 3px;
+	margin-top: 10px;
+	}
+	.divmisdatos1{
+	text-align:left;
+	border: solid 1px #303039;
+	background-color: #2d2d2d;
+	padding: 10px;
+	width: 94%;
+	}
+	.divmisdatos2{
+	     */
+	     text-align: center;
+	    
+	    052; */
+	;
+	     width: 100%;
+	     text-align: center;
+	}
+
+	
+	/*
+	BIENVENIDA
+	*/
+	.divbienvenida1{
+	width:100%;
+	height:	100%;
+	display:flex;
+	justify-content: center;
+	align-items: center;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	background-color: #dbdbdbb0;
+	backdrop-filter: blur(5px);
+	}
+	.divbienvenida2{
+	width: 850px;
+	background-color: #ffffffad;
+	padding: 15px;
+	border: solid 5px #d9d9d9;
+	border-radius: 20px;
+	box-shadow: 0 0 9px #000000;
+	}
+	.divbienvenida3{
+	width:100%;
+	display:flex;
+	justify-content: left;
+	margin-top: 10px;
+	}
+	.divbienvenida4{
+	width: 100%;
+	background-color: #0033cd;
+	padding: 9px;
+	border-left: solid 5px #ffff00;
+	}
+	.pbienvenida1{
+	font-size: 25px;
+	color: #040404;
+	margin: 0px;
+	text-align: left;
+	font-weight: 700;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding: 5px;
+	padding-left: 0px;
+	border-radius: 3px;
+	margin-top: 10px;
+	}
+	.pbienvenida2{
+	font-size: 12px;
+	color: #f9f9f9;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	padding-left: 0px;
+	border-radius: 3px;
+	margin-bottom: 8px;
+	}
+	.btnBienvenida1{
+	height: 40px;
+	width: 100%;
+	cursor: pointer;
+	border: none;
+	font-size: 12px;
+	border-radius: 2px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #00000099;
+	color: #ffffff;
+	}
+	.img_bienvenida1{
+	width: 325px;
+	padding: 20px;
+	background-color: #fff;
+	}
+	
+	/*
+	PAGO POR TRANSFERENCIA
+	*/
+
+	.divPagoTransferencia1 {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    width: 95%;
+	    background-color: #282828;
+	    gap: 0;
+	    border: solid 1px #1f1f1f;
+	}
+
+	.divPagoTransferencia2 {
+	border-color: #000000;
+	padding: 10px;
+	width: 30%;
+	}
+
+	.imgPagoTransferencia1 {
+	transition: transform 0.3s ease;
+	border-radius: 3px;
+	border: 1px solid #e4e4e4;
+	width: 90px;
+	height: 90px;
+	padding: 2px;
+	cursor: pointer;
+	}
+
+	.imgPagoTransferencia1:hover {
+	transform: scale(1.1);
+	}
+
+	.Ptransferencias1{
+	 font-size: 13px;
+	 color: #cfcfcf;
+	 margin:0px;
+	 text-align: left;
+	 font-weight: 500;
+	 font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+
+	.Ptransferencias2{
+	 font-size: 12px;
+	 color: #b4b4b4;
+	 margin:0px;
+	 text-align: left;
+	 font-weight: 400;
+	 font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	 margin-bottom: 10px;
+	}
+
+	
+	.Ptransferencias3{
+	 font-size: 14px;
+	 color: #ffffff;
+	 margin:0px;
+	 text-align: center;
+	 font-weight: 500;
+	 font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	 background-color: #2d2d2d;
+	 padding: 5px;
+	}
+	.divInfoDeTransferencia1 {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	justify-content: center;
+	width: 97%;
+	padding-bottom: 8;
+	padding-top: 8px;
+    }
+    .divInfoDeTransferencia2 {
+	text-align: left;
+	width: 70%;
+	padding-left: 10px;
+	}
+	.divInfoDeTransferencia3{
+	flex: 0 0 50%;
+	box-sizing: border-box;
+	padding: 6px;
+	margin: 0;
+    }
+	.divInfoDeTransferencia4{
+	width: 99%;
+	margin-top: 50px;
+	border: solid 1px #262626;
+	background-color: #3c3c3c;
+	}
+	.imgQr{
+	width: 150px;
+	}
+	.textaretransferenciabancaria1 {
+	padding-left: 11px;
+	padding-top: 5px;
+	font-size: 11px;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	height: 80px;
+	text-align: left;
+	width: 100%;
+	border: 1px solid rgb(235 235 235);
+	outline: none;
+	color: rgb(0, 0, 0);
+	border-radius: 4px;
+	resize: none;
+	margin-bottom: 10px;
+	background-color: rgb(255, 255, 255);
+	}
+	.divComprobante1{
+	width:150px;
+	text-align:center
+	}
+	.divComprobante2{
+	width: 200px;
+	height:200px;
+	background-repeat:no-repeat;
+	background-attachment: ;
+	background-position:center;
+	background-size:cover;
+	background-color: #e9e9e9;
+	}
+	.btnComprobante1{
+	height: 32px;
+	width: 200px;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	border-radius: 2px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #5b5b5b;
+	color: #ffffff;
+	}
+	
+input[type="text"] {
+    -webkit-appearance: none;
+}
+input[type="button"] {
+    -webkit-appearance: none;
+}
+
+
+
+	.divobslogitem1{
+	background-color: #0000002e;
+	display: flex;
+	padding: 5px;
+	border: solid 1px #404040;
+	border-radius: 3px;
+	margin-bottom: 5px;
+}
+.divobslogitem2{
+	margin-right: 10px;
+}
+.divobslogitem3{
+	width: 90%;
+	display: flex;
+	justify-content: left;
+	align-items: center;
+}
+.divobslogitem4{
+	width: 15%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+	.divobslogitem5{
+	width: 98%;
+	background-color: #2d2d2d;
+	min-height: 100px;
+	border: solid 1px #232323;
+	border-radius: 3px;
+	height: 87vh;
+	overflow: scroll;
+	overflow-x: hidden;
+	}
+	.divobslogitem6{
+	width: 90%;
+	margin-top: 5px;
+	display: flex;
+	justify-content: left;
+	align-items: center;
+	gap: 5px;
+	padding: 1px;
+	background-color: #414141;
+	margin-bottom: 10px;
+	border: solid 1px #5d5d5d;
+	cursor: pointer;
+	border-left: solid 4px #5d5d5d;
+	padding: 6px;
+	}
+.ptitulologitem{
+	 font-size: 10px;
+	 color: #fbfbfb;
+	 margin:0px;
+	 text-align: left;
+	 font-weight: 400;
+	 font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	}
+	.ptitulologitem3{
+	font-size: 11px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #1a1a1a;
+	padding: 5px;
+	width: 96%;
+	}
+	.ptitulologitem4{
+	font-size: 10px;
+	color: #000000;
+	margin: 0px;
+	text-align: left;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #c2c2c27a;
+	padding: 5px;
+	width: 98%;
+	border-radius: 3px;
+	}
+	.ptitulologitem5{
+	font-size: 10px;
+	color: #ffffff;
+	margin: 0px;
+	text-align: center;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #F44336;
+	padding: 5px;
+	width: 90%;
+	border-radius: 3px;
+	}
+	.imglogitem1{
+	width: 15px;
+	padding: 5px;
+	background-color: #e8e8e8;
+	border-radius: 3px;
+	}  
+	.btnverlogitem1{
+	height: 25px;
+	width: 100%;
+	cursor: pointer;
+	border: none;
+	font-size: 11px;
+	border-radius: 2px;
+	padding: 5px;
+	font-weight: 400;
+	font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #cbcbcb;
+	color: #010101;
+	}
+	.tableitemlog1{
+	width: 100%;
+	} 

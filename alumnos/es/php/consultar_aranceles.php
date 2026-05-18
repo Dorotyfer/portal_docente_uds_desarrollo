@@ -175,7 +175,7 @@ function buscar_aranceles_disponibles($tipo_arancel,$codcarrera,$idalumnos)
 	inner join listado_convocatoria ltc on ltc.idlistado_convocatoria=oftr.idconvocatoriafk
 	inner join listado_de_sucursales sc on sc.idlistado_de_sucursales=mtr.idsucursalesfk
 	inner join listado_captador lcp on lcp.idlistado_captador=mtr.idcaptadorfk
-	where mtr.estadoacademico in ('Matriculado','Pre-Inscripto') and mtr.origenmatriculacion in ('Recursante','Regular','Convalidado','Homologado') and  mtr.estado='Activo' and mtr.iddatos_alumnos_fk='".$idalumnos."' and lto.idlistado_ofertas_academica='".$codcarrera."' and oftr.anho>=2024  order by oftr.anho desc  ";
+	where mtr.estadoacademico in ('Matriculado','Pre-Inscripto') and mtr.origenmatriculacion in ('Recursante','Regular','Convalidado') and  mtr.estado='Activo' and mtr.iddatos_alumnos_fk='".$idalumnos."' and lto.idlistado_ofertas_academica='".$codcarrera."' and oftr.anho>=2024  order by oftr.anho desc  ";
 	$result=query_select_($sql_select);
     $valor= mysqli_num_rows($result);
     $totalresultado= $valor;

@@ -64,8 +64,15 @@ function buscardatos($user)
 	$datos=buscar_carrera_inscriptas($iddatos_alumnos);
 	$listcarreras1=$datos["pagina1"];
 	$listcarreras2=$datos["pagina2"];
+	$inptCarrerasSolicitudesExamenes=$datos["inptCarrerasSolicitudesExamenes"];
+	$inptCarrerasCalendario=$datos["inptCarrerasCalendario"];
+	$inptCarrerasCalificaciones=$datos["inptCarrerasCalificaciones"];
+	$inptCarrerasSolicitudesAcademicas=$datos["inptCarrerasSolicitudesAcademicas"];
+	$inptCarrerasHistorialPagos=$datos["inptCarrerasHistorialPagos"];
+	$inptCarrerasPagoOnline=$datos["inptCarrerasPagoOnline"];
+	$inptCursoMoodleOfertaAcademica=$datos["inptCursoMoodleOfertaAcademica"];
 	$nombre_persona=$nombre." ".$apellido;
-	$message =array("1" =>"exito","2" => $nombre_persona, "documento"=>$documento,"nombre"=>$nombre,"apellido"=>$apellido,"carreras1"=>$listcarreras1,"carreras2"=>$listcarreras2,"correo"=>$correo_recuperacion, "ruc"=>$ruc_ext, "razon_social"=>$razo_ext, "correo_ruc"=>$correoruc, "direccion"=>$direccionruc, "tipocontribuyente"=>$tipocontribuyente, "url_fondo"=>$url_fondo, "tema"=>$tema, "version"=>$version, "ventana_bienvenida"=>$ventana_bienvenida);
+	$message =array("1" =>"exito","2" => $nombre_persona, "documento"=>$documento,"nombre"=>$nombre,"apellido"=>$apellido,"carreras1"=>$listcarreras1,"carreras2"=>$listcarreras2,"inptCarrerasSolicitudesExamenes"=>$inptCarrerasSolicitudesExamenes,'inptCarrerasCalendario'=>$inptCarrerasCalendario,"inptCarrerasCalificaciones" => $inptCarrerasCalificaciones, "inptCarrerasSolicitudesAcademicas" => $inptCarrerasSolicitudesAcademicas, "inptCarrerasHistorialPagos" => $inptCarrerasHistorialPagos, "inptCarrerasPagoOnline" => $inptCarrerasPagoOnline, "inptCursoMoodleOfertaAcademica" => $inptCursoMoodleOfertaAcademica ,"correo"=>$correo_recuperacion, "ruc"=>$ruc_ext, "razon_social"=>$razo_ext, "correo_ruc"=>$correoruc, "direccion"=>$direccionruc, "tipocontribuyente"=>$tipocontribuyente, "url_fondo"=>$url_fondo, "tema"=>$tema, "version"=>$version, "ventana_bienvenida"=>$ventana_bienvenida);
 	exit_($message);
 	}
 	}else{
@@ -79,6 +86,13 @@ function buscar_carrera_inscriptas($iddatos_alumnos)
 {
 	$pagina1='';
 	$pagina2='';
+	$inptCarrerasHistorialPagos='';
+	$inptCarrerasSolicitudesAcademicas='';
+	$inptCarrerasSolicitudesExamenes='';
+	$inptCursoMoodleOfertaAcademica='';
+	$inptCarrerasCalificaciones='';
+	$inptCarrerasCalendario='';
+	$inptCarrerasPagoOnline='';
 	$condicionidalumno="";
 	if($iddatos_alumnos!=""){
 	$condicionidalumno=" and  dta.iddatos_alumnos = '".$iddatos_alumnos."' ";
@@ -87,11 +101,12 @@ function buscar_carrera_inscriptas($iddatos_alumnos)
 	from matriculacion mtr inner join datos_alumnos dta  on dta.iddatos_alumnos=mtr.iddatos_alumnos_fk
 	inner join ofertas_academicas_disponibles oftr on oftr.idofertas_disponibles=mtr.idofertas_disponibles_fk
 	inner join listado_ofertas_academica lto on lto.idlistado_ofertas_academica=oftr.ofertas_academica_fk
-	where mtr.estado='Activo' and mtr.estadoacademico in ('Matriculado','Pre-Inscripto')and mtr.origenmatriculacion in ('Recursante','Regular','Convalidado','Homologado') and lto.tipo in ('Posgrado','Grado') and lto.idlistado_ofertas_academica!='118' and lto.tipo!='ifd'   ".$condicionidalumno." group by oftr.ofertas_academica_fk limit 50";
+	where mtr.estado='Activo' and mtr.estadoacademico in ('Matriculado','Pre-Inscripto')and mtr.origenmatriculacion in ('Recursante','Regular','Convalidado','Homologado') and lto.tipo in ('Posgrado','Grado') and lto.idlistado_ofertas_academica!='118' and lto.tipo!='ifd'  and lto.tipo in ('Grado','Posgrado')  ".$condicionidalumno." group by oftr.ofertas_academica_fk limit 50";
 	
 	$result=query_select_($sql_select);
     $valor= mysqli_num_rows($result);
     $nroRegistro= $valor;
+	$classbtn="btncarrerasselect1";
 	if ($valor>0)
 	{
 	while ($valor= mysqli_fetch_assoc($result))
@@ -103,12 +118,27 @@ function buscar_carrera_inscriptas($iddatos_alumnos)
 	$ctrlcarreras=obtener_ultima_id($sql_select,"id_sucursales_fk");
 	if($ctrlcarreras==""){
 	$pagina1.="<option value='$idlistado_ofertas_academica'>$ofertaacademicaname</option>";
+	$inptCarrerasPagoOnline.="<input name='inptCarrerasPagoOnline' onclick='seleccionar_oferta_academica_cargar_pagos(this)' class='$classbtn' type='button' Value='$ofertaacademicaname' id='$idlistado_ofertas_academica' />";
 	}
 	$pagina2.="<option value='$idlistado_ofertas_academica'>$ofertaacademicaname</option>";
+	$inptCarrerasSolicitudesExamenes.="<input name='inptCarrerasSolicitudesExamenes' onclick='seleccionar_ofertas_academicas_solicitud_examenes(this)' class='$classbtn' type='button' Value='$ofertaacademicaname' id='$idlistado_ofertas_academica' />";
+	$inptCarrerasCalendario.="<input name='inptCarrerasCalendario' onclick='seleccionar_ofertas_calendario_academico(this)' class='$classbtn' type='button' Value='$ofertaacademicaname' id='$idlistado_ofertas_academica' />";
+	$inptCarrerasCalificaciones.="<input name='inptCarrerasCalificaciones' onclick='seleccionar_ofertas_calificaciones(this)' class='$classbtn' type='button' Value='$ofertaacademicaname' id='$idlistado_ofertas_academica' />";
+	$inptCarrerasSolicitudesAcademicas.="<input name='inptCarrerasSolicitudesAcademicas' onclick='seleccionar_ofertas_solicitudes_academicas(this)' class='$classbtn' type='button' Value='$ofertaacademicaname' id='$idlistado_ofertas_academica' />";
+	$inptCarrerasHistorialPagos.="<input name='inptCarrerasHistorialPagos' onclick='seleccionar_oferta_academica_historial_pago(this)' class='$classbtn' type='button' Value='$ofertaacademicaname' id='$idlistado_ofertas_academica' />";
+	$inptCursoMoodleOfertaAcademica.="<input name='inptCursoMoodleOfertaAcademica' onclick='seleccionar_oferta_academica_mis_curso_moodle(this)' class='$classbtn' type='button' Value='$ofertaacademicaname' id='$idlistado_ofertas_academica' />";
+	$classbtn="btncarrerasselect2";
 	}
 	}
 	$datos["pagina1"]=$pagina1;
 	$datos["pagina2"]=$pagina2;
+	$datos["inptCursoMoodleOfertaAcademica"]=$inptCursoMoodleOfertaAcademica;
+	$datos["inptCarrerasSolicitudesExamenes"]=$inptCarrerasSolicitudesExamenes;
+	$datos["inptCarrerasCalendario"]=$inptCarrerasCalendario;
+	$datos["inptCarrerasCalificaciones"]=$inptCarrerasCalificaciones;
+	$datos["inptCarrerasSolicitudesAcademicas"]=$inptCarrerasSolicitudesAcademicas;
+	$datos["inptCarrerasHistorialPagos"]=$inptCarrerasHistorialPagos;
+	$datos["inptCarrerasPagoOnline"]=$inptCarrerasPagoOnline;
 	return $datos;
 }
 

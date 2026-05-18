@@ -175,11 +175,16 @@ function obtener_calificaciones_moodle_recuperatoria_ws($idmatricula,$idmalla,$i
 	from planilla_calificacion_recuperatoria  
 	where idmalla_fk='$idmalla' and idofertas_disponibles_fk='$idofertas_disponibles' and tipo_recuperatorio='suficiencia' limit 1";
 	$idplanilla2=query_select_atributo_return_($query_,"idplanilla_calificacion_recuperatoria");
+
+		$query_= "Select idplanilla_calificacion_recuperatoria
+	from planilla_calificacion_recuperatoria  
+	where idmalla_fk='$idmalla' and idofertas_disponibles_fk='$idofertas_disponibles' and tipo_recuperatorio='extraordinario' limit 1";
+	$idplanilla3=query_select_atributo_return_($query_,"idplanilla_calificacion_recuperatoria");
 	
 	
 	$sql_select= "Select puntaje_logrado, puntaje_control
 	from detalle_planilla_recuperatoria  
-	where idmatriculacion_fk='$idmatricula' and idplanilla_calificacion_recuperatoria_fk in ('$idplanilla1','$idplanilla2') ";
+	where idmatriculacion_fk='$idmatricula' and idplanilla_calificacion_recuperatoria_fk in ('$idplanilla1','$idplanilla2','$idplanilla3') ";
 	$result=query_select_($sql_select);
     $valor= mysqli_num_rows($result);
     $nroRegistro= $valor;

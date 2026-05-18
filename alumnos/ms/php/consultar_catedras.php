@@ -548,7 +548,8 @@ function buscar_datos_catedra_solicitud_examen_recuperatorio($idcarrera,$tiposol
 		
 	$pagina='';	
 	$registrocargado='0';	
-	$sql_select= "Select  mtr.idmatriculacion, lc.descripcion as catedra,lc.idlistado_catedras,mll.idmalla, mtr.idofertas_disponibles_fk, oftr.idconvocatoriafk,oftr.curso,oftr.anho,oftr.semestre,oftr.ofertas_academica_fk, mtr.iddatos_alumnos_fk, oftr.cod_arancel_fk
+	$sql_select= "Select  mtr.idmatriculacion, lc.descripcion as catedra,lc.idlistado_catedras,mll.idmalla, mtr.idofertas_disponibles_fk, oftr.idconvocatoriafk,oftr.curso,oftr.anho,oftr.semestre,oftr.ofertas_academica_fk, mtr.iddatos_alumnos_fk, oftr.cod_arancel_fk,
+	IFNULL((Select DATE_FORMAT(cm.fecha_inicio, '%m') From calendario_modulos cm where cm.idmalla_fk=mll.idmalla and cm.idconvocatoriafk=oftr.idconvocatoriafk and cm.anho=oftr.anho and cm.estado='Activo' and cm.fecha_inicio IS NOT NULL and cm.fecha_inicio!=''  limit 1),'--') as mesejecucion
 	from matriculacion mtr inner join datos_alumnos dta  on dta.iddatos_alumnos=mtr.iddatos_alumnos_fk
 	inner join ofertas_academicas_disponibles oftr on oftr.idofertas_disponibles=mtr.idofertas_disponibles_fk
 	inner join detalles_asignatura_matriculacion dtm on dtm.idmatriculacion_fk=mtr.idmatriculacion
@@ -577,6 +578,7 @@ function buscar_datos_catedra_solicitud_examen_recuperatorio($idcarrera,$tiposol
 	$semestre=utf8_encode($valor['semestre']);
 	$iddatos_alumnos_fk=utf8_encode($valor['iddatos_alumnos_fk']);
 	$cod_arancel_fk=utf8_encode($valor['cod_arancel_fk']);
+	$mesejecucion=utf8_encode($valor['mesejecucion']);
 	
 	$inptcheck="";
 	$casos_="0";
@@ -591,7 +593,7 @@ function buscar_datos_catedra_solicitud_examen_recuperatorio($idcarrera,$tiposol
 	$controltipoexamen=$datamoodle["tipoconfigcalif"];
 	$controlsolicitud=obtener_info_solicitud_examen("extraordinario",$idlistado_catedras,$idmatriculacion,$idaranceles);
 	if($controlsolicitud==""){
-	$estadopagado=controlexcepcionpagoextraodinario($idmatriculacion);	
+	$estadopagado=controlexcepcionpagoextraodinario($idmatriculacion,$mesejecucion);	
 	if($calificacionmoodel=="1"){	
 	if($estadopagado=="Pagado"){
 	$costoarancel=1;	
@@ -669,9 +671,9 @@ function buscar_datos_catedra_solicitud_examen_recuperatorio($idcarrera,$tiposol
 	return $pagina;      
 }
 
-function controlexcepcionpagoextraodinario($idmatriculacion){
+function controlexcepcionpagoextraodinario($idmatriculacion,$mesejecucion){
 	
-	$query_ = "Select  lto.categoria as categoria, ltc.nombre as convocatoria
+	$query_ = "Select  lto.categoria as categoria, ltc.nombre as convocatoria, oftr.anho
 	from matriculacion mtr inner join datos_alumnos dta  on dta.iddatos_alumnos=mtr.iddatos_alumnos_fk
 	inner join ofertas_academicas_disponibles oftr on oftr.idofertas_disponibles=mtr.idofertas_disponibles_fk
 	inner join listado_ofertas_academica lto on lto.idlistado_ofertas_academica=oftr.ofertas_academica_fk
@@ -684,6 +686,7 @@ function controlexcepcionpagoextraodinario($idmatriculacion){
     $valor= mysqli_num_rows($result);
 	$categoria="";
 	$convocatoria="";
+	$anho="";
 	$estadopagado="Pendiente";
 	if ($valor>0)
 	{
@@ -691,12 +694,16 @@ function controlexcepcionpagoextraodinario($idmatriculacion){
 	{
 	$categoria=utf8_encode($valor['categoria']);
 	$convocatoria=utf8_encode($valor['convocatoria']);
+	$anho=utf8_encode($valor['anho']);
 	}
 	}
 	if($categoria=="ESPECIALIZACION" || $categoria=="MAESTRIA" || $categoria=="DOCTORADO"){
 	if($convocatoria=="FEBRERO 2026"){
 	$estadopagado="Pagado";	
 	}	
+	}
+	if($categoria=="LICENCIATURA" && $mesejecucion=="3" && $anho=="2026" ){
+	$estadopagado="Pagado";	
 	}
 	return $estadopagado;
 	

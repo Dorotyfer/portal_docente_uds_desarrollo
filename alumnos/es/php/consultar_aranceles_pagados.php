@@ -397,6 +397,7 @@ function facturas_normalizadas($id_alumnos,$idlistado_ofertas_academica)
 	$nroRegistro= $valor;
 	$totalpagado=0;
 	$ptituloanho="";
+	$controlanho="";
 	if ($valor>0)
 	{
 	while ($valor= mysqli_fetch_assoc($result))

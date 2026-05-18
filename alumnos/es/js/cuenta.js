@@ -70,12 +70,19 @@ function buscar_datos_del_usuario(fn,datos_return) {
 	var carreras1 = datos_return["carreras1"];
 	var carreras2 = datos_return["carreras2"];
 	var carrerasacademico = datos_return["carrerasacademico"];
-	edit_innerhtml_('inptCarrerasSolicitudExamenes', carreras2)
-	edit_innerhtml_('inptCarrerasHistorialPagos', carreras1)
-	edit_innerhtml_('inptCarrerasBuscarHistorialCalendarioClase', carreras2)
-	edit_innerhtml_('inptCarrerasBuscarHistorialMisCalificaciones', carreras2)
-	edit_innerhtml_('inptCarrerasSolicitudesAcademicas', carreras2)
-	edit_innerhtml_('inptCarrerasPagoOnline', carreras1)
+	//edit_innerhtml_('TdCarrerasSolicitudExamenes', datos_return["inptCarrerasSolicitudesExamenes"])
+	//edit_innerhtml_('inptCarrerasSolicitudExamenes', carreras2)
+	//edit_innerhtml_('inptCarrerasHistorialPagos', carreras1)
+	edit_innerhtml_('DivCarrerasHistorialPagos',  datos_return["inptCarrerasHistorialPagos"])
+	//edit_innerhtml_('inptCarrerasBuscarHistorialCalendarioClase', carreras2)
+	edit_innerhtml_('tdCarrerasBuscarHistorialCalendarioClase',  datos_return["inptCarrerasCalendario"])
+	//edit_innerhtml_('inptCarrerasBuscarHistorialMisCalificaciones', carreras2)
+	edit_innerhtml_('tdCarrerasBuscarHistorialMisCalificaciones', datos_return["inptCarrerasCalificaciones"])
+	//edit_innerhtml_('inptCarrerasSolicitudesAcademicas', carreras2)
+	edit_innerhtml_('TdCarrerasSolicitudesAcademicas', datos_return["inptCarrerasSolicitudesAcademicas"])
+	edit_innerhtml_('tdMisCursoMoodleOfertaAcademica', datos_return["inptCursoMoodleOfertaAcademica"])
+	//edit_innerhtml_('inptCarrerasPagoOnline', carreras1)
+	edit_innerhtml_('DivCarrerasPagoOnline', datos_return["inptCarrerasPagoOnline"])
 	edit_value_('inptEditRUC', datos_return["ruc"])
 	edit_value_('inptEditRazonSocial', datos_return["razon_social"])
 	edit_value_('inptEditDirecion', datos_return["direccion"])
@@ -168,6 +175,18 @@ function ver_cerrar_opciones_menu(d){
 /*
 HISTORIAL DE CALENDARIO DE CLASE
 */
+function seleccionar_ofertas_calendario_academico(inptselect){
+	$("input[name=inptCarrerasCalendario]").each(function(i, inpt){
+	inpt.className="btncarrerasselect2";
+	});
+	inptselect.className="btncarrerasselect1";
+	if(document.getElementById("btnOpcionesTipoCalendarioClase1").className=="btnPagoOnline4"){
+	buscar_mis_calendario_de_clase("peticion","")	
+	}
+	if(document.getElementById("btnOpcionesTipoCalendarioClase2").className=="btnPagoOnline4"){
+	buscar_mis_calendario_de_clase_historico("peticion","")	
+	}
+}
 function ver_cerrar_calendario_de_clases(d){
 	if(d=="1"){
 	display_visible_("divHistorialDeCalendarioClases")
@@ -205,7 +224,13 @@ function buscar_mis_calendario_de_clase(fn,datos_return) {
 	//fn= funcion a solicitar (peticion,return)
 	//datos_return= datos retornados
 	if(fn=="peticion"){
-	var codcarrera=value_("inptCarrerasBuscarHistorialCalendarioClase")
+	var codcarrera=""
+	$("input[name=inptCarrerasCalendario]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}
 	edit_innerhtml_("divhistorialmicalendarioclase", paginacargando)
 	obtener_datos_user();
 	var datos = {
@@ -226,7 +251,13 @@ function buscar_mis_calendario_de_clase_historico(fn,datos_return) {
 	//fn= funcion a solicitar (peticion,return)
 	//datos_return= datos retornados
 	if(fn=="peticion"){
-	var codcarrera=value_("inptCarrerasBuscarHistorialCalendarioClase")
+	var codcarrera=""
+	$("input[name=inptCarrerasCalendario]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}
 	edit_innerhtml_("divhistorialmicalendarioclasehistorico", paginacargando)
 	obtener_datos_user();
 	var datos = {
@@ -393,6 +424,13 @@ function buscar_detalle_calendario_solicitudes(fn,datos_return) {
 /*
 MIS CALIFICACIONES
 */
+function seleccionar_ofertas_calificaciones(inptselect){
+	$("input[name=inptCarrerasCalificaciones]").each(function(i, inpt){
+	inpt.className="btncarrerasselect2";
+	});
+	inptselect.className="btncarrerasselect1";
+	buscar_listado_catedras_mis_calificaciones("peticion","")
+}
 function ver_cerrar_historial_de_calificaciones(d){
 	if(d=="1"){
 	display_visible_("divHistorialMisCalificaciones")
@@ -403,7 +441,13 @@ function buscar_listado_catedras_mis_calificaciones(fn,datos_return) {
 	//fn= funcion a solicitar (peticion,return)
 	//datos_return= datos retornados
 	if(fn=="peticion"){
-	var codcarrera=value_("inptCarrerasBuscarHistorialMisCalificaciones")
+	var codcarrera=""
+	$("input[name=inptCarrerasCalificaciones]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}	
 	edit_innerhtml_("divlistadocatedracalificaciones", paginacargando)
 	obtener_datos_user();
 	var datos = {
@@ -423,6 +467,12 @@ function buscar_listado_catedras_mis_calificaciones(fn,datos_return) {
 /*
 SOLICITUDES ACADEMICAS
 */
+function seleccionar_ofertas_solicitudes_academicas(inptselect){
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	inpt.className="btncarrerasselect2";
+	});
+	inptselect.className="btncarrerasselect1";
+}
 function ver_cerrar_solicitudes_academicas(d){
 	if(d=="1"){
 	display_visible_("divSolicitudesAcademicas")
@@ -459,18 +509,25 @@ function ver_ventana_catedras_solicitudes_academicas(d,t){
 	tiposolicitudacademica=t;
 	edit_innerhtml_("pTituloSolicitudestitulo", "Solicitud de Título")
 	display_visible_("divSolicitudesTitulos")
-	const selectd = document.getElementById("inptCarrerasSolicitudesAcademicas");
-    const texto = selectd.options[selectd.selectedIndex].text;
-    const resultado = texto;
-	edit_value_("inptArancelSolicitudTitulo",resultado)
+	var texto=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	texto=inpt.value
+	}
+	});
+	edit_value_("inptArancelSolicitudTitulo",texto)
 	obtener_control_criterios_solicitud_titulo("peticion","")
 	}
 	
 	if(t=="5"){
 	tiposolicitudacademica=t;
 	edit_innerhtml_("pTituloSolicitudescertificado", "Solicitud de Certificado de Estudios")
-	const selectd = document.getElementById("inptCarrerasSolicitudesAcademicas");
-    const texto = selectd.options[selectd.selectedIndex].text;
+	var texto=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	texto=inpt.value
+	}
+	});
 	edit_value_("inptArancelSolicitudCertificado",texto)
 	obtener_lista_de_certificados_de_estudios("peticion","");
 	verCerrarEfectoCargando("1")
@@ -503,13 +560,19 @@ function obtener_lista_de_certificados_de_estudios(fn,datos_return) {
 	if(fn=="peticion"){
 	verCerrarEfectoCargando("1")	
 	display_none_("p_mensaje_informativa_solicitud_certificado")
-	var idcarrera=value_("inptCarrerasSolicitudesAcademicas")
+	var codcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}	
 	obtener_datos_user();
 	var datos = {
 	"useru": userid,
 	"passu": passuser,
 	"navegador": navegador,
-	"carreras_cod": idcarrera,
+	"carreras_cod": codcarrera,
 	"funt": "obtener_tipo_de_certificado_de_estudio"
 	};
 	var url_= "../es/php/consultar_aranceles.php";
@@ -537,8 +600,13 @@ function buscar_catedras_solicitudes_recuperacion(fn,datos_return) {
 	//fn= funcion a solicitar (peticion,return)
 	//datos_return= datos retornados
 	if(fn=="peticion"){
-	var idcarrera=value_("inptCarrerasSolicitudesAcademicas")
-	if(idcarrera==""){return}
+	var codcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}	
 	edit_innerhtml_("divRegistroListadoCatedrasSolicitudesAcademicas", paginacargando)
 	obtener_datos_user();
 	var datos = {
@@ -547,7 +615,7 @@ function buscar_catedras_solicitudes_recuperacion(fn,datos_return) {
 	"navegador": navegador,
 	"anho": "",
 	"curso": "",
-	"idcarrera": idcarrera,
+	"idcarrera": codcarrera,
 	"catedra": "",
 	"funt": "buscar_datos_catedras_ampliacion"
 	};
@@ -576,8 +644,13 @@ function buscar_listado_catedras_solicitudes_academicas(fn,datos_return) {
 	//fn= funcion a solicitar (peticion,return)
 	//datos_return= datos retornados
 	if(fn=="peticion"){
-	var idcarrera=value_("inptCarrerasSolicitudesAcademicas")
-	if(idcarrera==""){return}
+	var codcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}	
 	edit_innerhtml_("divRegistroListadoCatedrasSolicitudesAcademicas", paginacargando)
 	obtener_datos_user();
 	var datos = {
@@ -586,7 +659,7 @@ function buscar_listado_catedras_solicitudes_academicas(fn,datos_return) {
 	"navegador": navegador,
 	"anho": "",
 	"curso": "",
-	"idcarrera": idcarrera,
+	"idcarrera": codcarrera,
 	"tiporeclamo": tiposolicitudacademica,
 	"catedra": "",
 	"funt": "buscar_datos_catedra"
@@ -644,7 +717,12 @@ function enviar_solicitudes_academicos_(){
 function enviar_solicitudes_certificados_de_estudio(fn,datos_return) {
 	if(fn=="peticion"){	
 	if(isNullString_(inptTipoCertificadoSolicitudCertificado,"FALTA SELECCIONAR TIPO CERTIFICADO DE ESTUDIO")==false){return false}
-	var idcarrera=value_("inptCarrerasSolicitudesAcademicas")
+	var idcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	idcarrera=inpt.id
+	}
+	});
 	var idarancel_fk_solicitud_certificado=value_("inptTipoCertificadoSolicitudCertificado")
 	if(idarancel_fk_solicitud_certificado==""){ver_vetana_informativa("FALTA SELECCIONAR TIPO CERTIFICADO DE ESTUDIO")
 	return false;}
@@ -678,7 +756,12 @@ function enviar_solicitudes_certificados_de_estudio(fn,datos_return) {
 
 function enviar_solicitudes_academicos_recuperatorio(fn,datos_return) {
 	if(fn=="peticion"){		
-	var idcarrera=value_("inptCarrerasSolicitudesAcademicas")
+	var idcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	idcarrera=inpt.id
+	}
+	});
 	var observacion=value_("inpObservacionSolicitudesAcademicas")
 	if(idcarrera==""){
 	ver_vetana_informativa("FALTO SELECCIONAR LA CARRERA")
@@ -727,7 +810,12 @@ function enviar_solicitudes_academicos_recuperatorio(fn,datos_return) {
 function enviar_solicitudes_academicos(fn,datos_return) {
 	if(fn=="peticion"){	
 	var tiporeclamo=tiposolicitudacademica
-	var idcarrera=value_("inptCarrerasSolicitudesAcademicas")
+	var idcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	idcarrera=inpt.id
+	}
+	});
 	var observacion=value_("inpObservacionSolicitudesAcademicas")
 	if(tiporeclamo==""){
 	ver_vetana_informativa("FALTO INGRESAR EL TIPO DE RECLAMO")
@@ -785,6 +873,13 @@ function enviar_solicitudes_academicos(fn,datos_return) {
 /*
 BUSCAR HISTORIAL DE PAGO
 */
+function seleccionar_oferta_academica_historial_pago(inptselect){
+	$("input[name=inptCarrerasHistorialPagos]").each(function(i, inpt){
+	inpt.className="btncarrerasselect2";
+	});
+	inptselect.className="btncarrerasselect1";
+	buscar_historial_de_pagos("peticion","")
+}
 function ver_cerrar_historial_de_pagos(d){
 	if(d=="1"){
 	display_visible_("divHistorialPagos")
@@ -847,7 +942,13 @@ function buscar_historial_de_pagos(fn,datos_return) {
 	//datos_return= datos retornados
 	if(fn=="peticion"){
 	var accion = obtener_tipo_historial_pago();	
-	var codcarrera=value_("inptCarrerasHistorialPagos")
+	var codcarrera=""
+	$("input[name=inptCarrerasHistorialPagos]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return false}
 	edit_innerhtml_("divMiHistorialPagos", paginacargando)
 	edit_innerhtml_("pRegistroHistorialPagos", "0")
 	obtener_titulo_totales_historial_pago(0)
@@ -910,6 +1011,7 @@ function downloadBase64FileFacturaElectronica(base64Data, fileName) {
 /*
 SOLICITUDES DE EXAMENES
 */
+
 function ver_cerrar_solicitudes_examenes(d){
 	if(d=="1"){
 	display_visible_("divSolicitudesExamen")
@@ -946,7 +1048,13 @@ function buscar_catedras_solicitudes_examenes_enviadas(fn,datos_return) {
 	//fn= funcion a solicitar (peticion,return)
 	//datos_return= datos retornados
 	if(fn=="peticion"){
-	var codcarrera=value_("inptCarrerasSolicitudExamenes")
+	var codcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}
 	edit_innerhtml_("divCatedrasSolicitudesExamenesEnviadas", paginacargando)
 	obtener_datos_user();
 	var datos = {
@@ -968,7 +1076,13 @@ function buscar_catedras_solicitudes_examenes(fn,datos_return) {
 	//fn= funcion a solicitar (peticion,return)
 	//datos_return= datos retornados
 	if(fn=="peticion"){
-	var codcarrera=value_("inptCarrerasSolicitudExamenes")
+	var codcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}
 	edit_innerhtml_("divCatedrasSolicitudesExamenes", paginacargando)
 	edit_innerhtml_("pTotalSolicitudExamen", "A Pagar: 0 Gs.")
 	edit_innerhtml_("pRegistroSeleccionadoSolicitudExamen", "0")
@@ -1049,6 +1163,13 @@ function enviar_solicitud_de_examen(fn,datos_return,data_) {
 /*
 PAGO ONLINE
 */
+function seleccionar_oferta_academica_cargar_pagos(inptselect){
+	$("input[name=inptCarrerasPagoOnline]").each(function(i, inpt){
+	inpt.className="btncarrerasselect2";
+	});
+	inptselect.className="btncarrerasselect1";
+	buscar_aranceles_para_pagar("peticion","")
+}
 function ver_cerrar_pago_online(){
 	document.getElementById("divPagoOnline").style.display="";
 	buscar_aranceles_para_pagar("peticion","")
@@ -1095,7 +1216,13 @@ function buscar_aranceles_para_pagar(fn,datos_return) {
 	//datos_return= datos retornados
 	if(fn=="peticion"){
 	var tipo_arancel = obtener_tipo_arancel_pago_online()
-	var codcarrera= value_("inptCarrerasPagoOnline")
+	var codcarrera=""
+	$("input[name=inptCarrerasPagoOnline]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}
 	edit_innerhtml_("divarancelespagosonline", paginacargando)
 	edit_innerhtml_("pTotalSeleccionadoPagoOnline","A Pagar: 0 Gs.")
 	edit_innerhtml_("pRegistroSeleccionadoPagoOnline","0")
@@ -1861,7 +1988,13 @@ function obtener_control_criterios_solicitud_titulo(fn,datos_return) {
 	//fn= funcion a solicitar (peticion,return)
 	//datos_return= datos retornados
 	if(fn=="peticion"){
-	var carreras_cod=value_("inptCarrerasSolicitudesAcademicas")
+	var codcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}	
 	edit_innerhtml_("divlogitemsolicitudtitulo", paginacargando)
 	display_none_("divbtnenviarsolicitudtitulo1")
 	display_none_("p_mensaje_informativa_solicitud_titulo")
@@ -1871,7 +2004,7 @@ function obtener_control_criterios_solicitud_titulo(fn,datos_return) {
 	"useru": userid,
 	"passu": passuser,
 	"navegador": navegador,
-	"carreras_cod": carreras_cod,
+	"carreras_cod": codcarrera,
 	"funt": "obtener_control_criterios_solicitud_titulo"
 	};
 	var url_= "../es/php/enviar_solicitud_titulo.php";
@@ -1925,7 +2058,12 @@ function obtener_detalles_log_solicitud_titulo(fn,datos_return,tipolog) {
 	//fn= funcion a solicitar (peticion,return)
 	//datos_return= datos retornados
 	if(fn=="peticion"){
-	var carreras_cod=value_("inptCarrerasSolicitudesAcademicas")
+	var carreras_cod=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	carreras_cod=inpt.id
+	}
+	});
 	if(tipolog=="deudaactual"){
 	edit_innerhtml_("divConsultaInfoLog1", paginacargando)
 	}
@@ -1969,7 +2107,12 @@ function obtener_detalles_log_solicitud_titulo(fn,datos_return,tipolog) {
 function enviar_solicitudes_titulo(fn,datos_return) {
 	if(fn=="peticion"){	
   
-	var idcarrera=value_("inptCarrerasSolicitudesAcademicas")
+	var idcarrera=""
+	$("input[name=inptCarrerasSolicitudesAcademicas]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	idcarrera=inpt.id
+	}
+	});
 	if(idcarrera==""){
 	ver_vetana_informativa("FALTO SELECCIONAR LA CARRERA")
 	return
@@ -2345,4 +2488,46 @@ function ir_al_moodle(u){
 	var url_ = u.id
 	if(url_==""){return}
 	window.open(url_)
+}
+
+/*
+MIS CURSO MOODLE 
+*/
+function ver_mis_cursos_moodle(){
+	display_visible_("divMisCursosMoodle")
+	buscar_cursos_moodle("peticion","")
+}
+function seleccionar_oferta_academica_mis_curso_moodle(inptselect){
+	$("input[name=inptCursoMoodleOfertaAcademica]").each(function(i, inpt){
+	inpt.className="btncarrerasselect2";
+	});
+	inptselect.className="btncarrerasselect1";
+	buscar_cursos_moodle("peticion","")
+}
+function buscar_cursos_moodle(fn,datos_return) {
+	//fn= funcion a solicitar (peticion,return)
+	//datos_return= datos retornados
+	if(fn=="peticion"){
+	var codcarrera=""
+	$("input[name=inptCursoMoodleOfertaAcademica]").each(function(i, inpt){
+	if(inpt.className=="btncarrerasselect1"){
+	codcarrera=inpt.id
+	}
+	});
+	if(codcarrera==""){return}
+	edit_innerhtml_("divCatedrasCursosMoodle", paginacargando)
+	obtener_datos_user();
+	var datos = {
+	"useru": userid,
+	"passu": passuser,
+	"navegador": navegador,
+	"codcarrera": codcarrera,
+	"funt": "buscar_catedras_curso_moodle"
+	};
+	var url_= "../es/php/consultar_catedras_moodle.php";
+    ajax_buscar_a(datos,url_,"buscar_cursos_moodle")
+	}
+	if(fn=="return"){	
+	edit_innerhtml_("divCatedrasCursosMoodle", datos_return[2])
+	}
 }

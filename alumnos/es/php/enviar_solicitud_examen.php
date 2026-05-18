@@ -75,7 +75,7 @@ function enviar_solicitudes($observacion,$totalregistro)
 	
 	if($ctrl==""){
 	if($tiposolicitud_=="extraordinario"){
-	$estadopagado=controlexcepcionpago($idmtricula_);	
+	$estadopagado=controlexcepcionpago($idmtricula_,$idcatedras_);	
 	}else{
 	$estadopagado="Pendiente";	
 	}
@@ -92,9 +92,9 @@ function enviar_solicitudes($observacion,$totalregistro)
 	exit_($message);
 	
 }
-function controlexcepcionpago($idmatriculacion){
+function controlexcepcionpago($idmatriculacion,$idcatedras_){
 	
-	$query_ = "Select  lto.categoria as categoria, ltc.nombre as convocatoria
+	$query_ = "Select  oftr.idconvocatoriafk, lto.categoria as categoria, ltc.nombre as convocatoria, oftr.anho, oftr.semestre, oftr.curso, lto.idlistado_ofertas_academica, oftr.categoria as categoriamalla
 	from matriculacion mtr inner join datos_alumnos dta  on dta.iddatos_alumnos=mtr.iddatos_alumnos_fk
 	inner join ofertas_academicas_disponibles oftr on oftr.idofertas_disponibles=mtr.idofertas_disponibles_fk
 	inner join listado_ofertas_academica lto on lto.idlistado_ofertas_academica=oftr.ofertas_academica_fk
@@ -107,6 +107,8 @@ function controlexcepcionpago($idmatriculacion){
     $valor= mysqli_num_rows($result);
 	$categoria="";
 	$convocatoria="";
+	$anho="";
+	$mesejecucion="";
 	$estadopagado="Pendiente";
 	if ($valor>0)
 	{
@@ -114,12 +116,40 @@ function controlexcepcionpago($idmatriculacion){
 	{
 	$categoria=utf8_encode($valor['categoria']);
 	$convocatoria=utf8_encode($valor['convocatoria']);
+	$anho=utf8_encode($valor['anho']);
+	$semestre=utf8_encode($valor['semestre']);
+	$curso=utf8_encode($valor['curso']);
+	$idlistado_ofertas_academica=utf8_encode($valor['idlistado_ofertas_academica']);
+	$categoriamalla=utf8_encode($valor['categoriamalla']);
+	$idconvocatoriafk=utf8_encode($valor['idconvocatoriafk']);
+
+	$query_= "Select mll.idmalla
+	from listado_catedras lc inner join malla mll on mll.idlistado_catedras_fk=lc.idlistado_catedras 
+	inner join listado_ofertas_academica lto on lto.idlistado_ofertas_academica=mll.ofertas_academica_fk
+	inner join listado_codigo_malla ltc on ltc.idlistado_codigo_malla=mll.id_codigo_malla_fk
+	where mll.estado='Activo' and  mll.curso='$curso' and  mll.semestre='$semestre'   and  lto.idlistado_ofertas_academica='$idlistado_ofertas_academica' and  mll.categoria='$categoriamalla' and lc.idlistado_catedras='$idcatedras_'  limit 1 ";
+	$idmalla_=query_select_atributo_return_($query_,"idmalla");	
+
+	$query_= " Select DATE_FORMAT(cm.fecha_inicio, '%m') as mesejecucion From calendario_modulos cm where 
+	cm.idmalla_fk='$idmalla_' and cm.idconvocatoriafk='$idconvocatoriafk' and cm.anho='$anho' and cm.estado='Activo' and cm.fecha_inicio IS NOT NULL and cm.fecha_inicio!=''  limit 1 ";
+	$mesejecucion=query_select_atributo_return_($query_,"mesejecucion");	
+
+
 	}
 	}
+
+
+	
+
+
 	if($categoria=="ESPECIALIZACION" || $categoria=="MAESTRIA" || $categoria=="DOCTORADO"){
 	if($convocatoria=="FEBRERO 2026"){
 	$estadopagado="Pagado";	
 	}	
+	}
+
+	if($categoria=="LICENCIATURA" && $mesejecucion=="3" && $anho=="2026" ){
+	$estadopagado="Pagado";	
 	}
 	return $estadopagado;
 	

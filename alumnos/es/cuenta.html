@@ -7,7 +7,7 @@
 	<title>PORTAL - UDS</title>
 	<link rel="shortcut icon" href="../es/src/logoaed.jpeg" type="image/jpeg">
 	<link rel="stylesheet" href="../es/css/info.css" />
-	<link id='css_link' rel="stylesheet" href="../es/css/cuentawhite.css?x=1627" />
+	<link id='css_link' rel="stylesheet" href="../es/css/cuentawhite.css?x=1212" />
 	<!--jquery.js !-->
     <!--scrips!-->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
    	<script src="../es/js/jquery.js"></script>  
    	<script src="../es/js/datosUsuario.js?x=0831"></script>  
    	<script src="../es/js/js_gs.js?x=1604"></script>  
-   	<script src="../es/js/cuenta.js?x=1604"></script>  
+   	<script src="../es/js/cuenta.js?x=0856"></script>  
 	</head>
 	<body >
     <form enctype="multipart/form-data">
@@ -60,9 +60,9 @@
 	<img class='imgaccesorapido' src="../es/src/calendario.png"   />
 	<p class='PtituloAccesoRapido1'>Horarios de Clase</p>
 	</div>
-	<div class='divaccesorapido2 divaccesorapido2_color_2' onclick='ver_cerrar_historial_de_calificaciones("1")'>
-	<img class='imgaccesorapido' src='../es/src/historial_califcaciones.png' />
-	<p class='PtituloAccesoRapido1'>Mis Calificaciones</p>
+	<div class='divaccesorapido2 divaccesorapido2_color_5'   onclick='ver_mis_cursos_moodle("1")'>
+	<img class='imgaccesorapido' src='../es/src/graduado-virtual.png' />
+	<p class='PtituloAccesoRapido1'>Mis Cursos - Moodle</p>
 	</div>
 	<div class='divaccesorapido2 divaccesorapido2_color_3'  onclick='ver_cerrar_solicitudes_academicas("1")'>
 	<img class='imgaccesorapido' src="../es/src/reclamos.png"   />
@@ -74,15 +74,16 @@
 	<img class='imgaccesorapido' src="../es/src/historial_de_pagos.png"   />
 	<p class='PtituloAccesoRapido1'>Historial de Pagos</p>
 	</div>
-	<div class='divaccesorapido2 divaccesorapido2_color_5'   onclick='ver_cerrar_solicitudes_examenes("1")'>
-	<img class='imgaccesorapido' src='../es/src/reclamos.png' />
-	<p class='PtituloAccesoRapido1'>Solicitudes de Examenes</p>
+	<div class='divaccesorapido2 divaccesorapido2_color_2' onclick='ver_cerrar_historial_de_calificaciones("1")'>
+	<img class='imgaccesorapido' src='../es/src/historial_califcaciones.png' />
+	<p class='PtituloAccesoRapido1'>Mis Calificaciones</p>
 	</div>
 	<div id='divMenuPagosOnline'  class='divaccesorapido2 divaccesorapido2_color_6'   onclick='ver_cerrar_pago_online("1")'>
 	<img class='imgaccesorapido' src="../es/src/pagar.png"   />
 	<p class='PtituloAccesoRapido1'>Pagos Online</p>
 	</div>
 	</div>
+	
 	</div>
 	<!--PAGINA RECORDATORIOS!-->
 	<div class='divmenu4' >
@@ -151,7 +152,7 @@
 	</tr>	
 	</table>
 	<br>
-	<table style='width:99%'>
+	<table style='width:99%;display: none;'>
 	<tr>
 	<td style='width:99%'>
 	<select class="inputSelectForm" id="inptCarrerasBuscarHistorialCalendarioClase" style='width:100%'  onchange='buscar_mis_calendario_()'></select>
@@ -159,6 +160,7 @@
 	<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_mis_calendario_()' /></td>
 	</tr>
 	</table>
+	<div class='divCarreraSelect' id="tdCarrerasBuscarHistorialCalendarioClase"></div>
 	<div class="divbtnform" style="width:97%">
 	<input id="btnOpcionesTipoCalendarioClase1" type="button" value="Actual" class="btnPagoOnline4" onclick="seleccionar_tipo_calendario_clase(1)">
 	<input id="btnOpcionesTipoCalendarioClase2" type="button" value="Historico" class="btnPagoOnline3" onclick="seleccionar_tipo_calendario_clase(2)">
@@ -376,8 +378,7 @@
 	</td>
 	</tr>	
 	</table>
-	<br>
-	<table style='width:99%'>
+	<table style='width:99%;display: none;'>
 	<tr>
 	<td style='width:99%'>
 	<select class="inputSelectForm" id="inptCarrerasBuscarHistorialMisCalificaciones" style='width:100%'   onchange='buscar_listado_catedras_mis_calificaciones("peticion","")'></select>
@@ -387,6 +388,7 @@
 	</tr>
 	</table>
 	<br>
+	<div class='divCarreraSelect' id="tdCarrerasBuscarHistorialMisCalificaciones"></div>
 	<div class='divCalificaciones1' >
 	<p class='PtituloCalificaciones1'>Listado de Catedras</p>
 	<div class='divCalificaciones3' id='divlistadocatedracalificaciones'></div>
@@ -407,16 +409,24 @@
 	</tr>	
 	</table>
 	<br>
-	<table style='width:99%'>
+	<table style='width:99%;display: none;'>
 	<tr>
 	<td style='width:99%'>
 	<select class="inputSelectForm" id="inptCarrerasSolicitudesAcademicas" style='width:100%'></select>
 	</td>
 	</tr>
 	</table>
-	<br>
+	
+	<div class='divCarreraSelect' id="TdCarrerasSolicitudesAcademicas"> </div>
+	
+
 	<div class='divSolicitudesAcademicas1' >
 	<p class='PtituloSolicitudesAcademicas1'>Tipo de Solicitud</p>
+	<div class='divSolicitudesAcademicas2'>
+	<div><img src='../es/src/flecha.png' class='imgsolicitudesacademicas1' /></div>
+	<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Solicitudes de Examenes</p></div>
+	<div><input value='Listado Catedras' type='button' class='btnSolicitudesAcademicas1'  onclick='ver_cerrar_solicitudes_examenes("1")' /></div>
+	</div>
 	<div class='divSolicitudesAcademicas2'>
 	<div><img src='../es/src/flecha.png' class='imgsolicitudesacademicas1' /></div>
 	<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Corrección de Tareas</p></div>
@@ -579,7 +589,7 @@
 	</tr>	
 	</table>
 	<br>
-	<table style='width:99%'>
+	<table style='width:99%;display: none;'>
 	<tr>
 	<td style='width:99%'>
 	<select class="inputSelectForm" id="inptCarrerasHistorialPagos" style='width:100%'   onchange='buscar_historial_de_pagos("peticion","")'></select>
@@ -587,6 +597,7 @@
 	<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_historial_de_pagos("peticion","")' /></td>
 	</tr>
 	</table>
+	<div class='divCarreraSelect' id="DivCarrerasHistorialPagos"> </div>
 	<div class='divbtnform'  style='width:97%'>
 	<input id='btnOpcionesHistorialArancel1' type='button' value='Facturas Confirmadas'  class='btnhistorialpago2' onclick='seleccionar_tipo_historial_pago(1)' />
 	<input id='btnOpcionesHistorialArancel3' type='button' value='Pagos Normalizados' class='btnhistorialpago1' onclick='seleccionar_tipo_historial_pago(3)' />
@@ -615,7 +626,7 @@
 	</td>
 	</table>
 	<br>
-	<table style='width:99%'>
+	<table style='width:99%;display: none;'>
 	<tr>
 	<td style='width:99%'>
 	<select class="inputSelectForm" id="inptCarrerasSolicitudExamenes" style='width:100%'   onchange='buscar_catedras_solicitud_("")' ></select>
@@ -625,6 +636,7 @@
 	</tr>
 	</tr>
 	</table>
+	
 	<div class="divbtnform" style="width:97%">
 	<input id="btnOpcionesSolicitudesExamenes1" type="button" value="Enviar Solicitud" class="btnhistorialpago2" onclick="seleccionar_solicitudes_examenes(1)" style="width: 125px;" />
 	<input id="btnOpcionesSolicitudesExamenes2" type="button" value="Solicitudes Enviadas" class="btnhistorialpago1" onclick="seleccionar_solicitudes_examenes(2)" style="width: 125px;" />
@@ -644,6 +656,26 @@
 	</div>
 	</div>	
 	</div>	
+
+	
+	<div class='divForm1' id='divMisCursosMoodle' style='display:none'>
+	<div class='divForm2' style='width:1000px'>
+	<table class='tablForm1'>
+	<tr>
+	<td style='width:100%'> 
+	<p class='pTituloForm1'>Mis Curso - Moodle</p>
+	</td>
+	<td style='width:1%;background-color: #f44336;'>
+	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divMisCursosMoodle","2")'/> 
+	</td>
+	</table>
+	<br>	
+	<div class='divCarreraSelect' id="tdMisCursoMoodleOfertaAcademica"> </div>
+	<p class='ptitulosolicitudesexamenes1'>Curso Disponibles</p>
+	<div class='divsoliitudesexamenes1' id='divCatedrasCursosMoodle'></div>
+	<p  class="ptitulopagoonline10" >Los cursos que se muestran aquí se habilitan progresivamente, en función de las fechas establecidas en el calendario académico.</p>
+	</div>	
+	</div>	
 		
 	<div class='divForm1' id='divPagoOnline' style='display:none'>
 	<div class='divForm2' style='width:1000px'>
@@ -658,7 +690,7 @@
 	</tr>
 	</table>
 	<br>
-	<table style='width:99%'>
+	<table style='width:99%;display: none;'>
 	<tr>
 	<td style='width:99%'>
 	<select class="inputSelectForm" id="inptCarrerasPagoOnline" style='width:100%' onchange='buscar_aranceles_para_pagar("peticion","")'  ></select>
@@ -667,6 +699,7 @@
 	</td>
 	</tr>
 	</table>
+	<div class='divCarreraSelect' id="DivCarrerasPagoOnline"> </div>
 	<p class="ptitulopagoonline4"  style='width:96%'  >SELECCIONE EL TIPO DE ARANCEL</p>
 	<div class='divbtnform'  style='width:97%'>
 	<input id='btnOpcionesArancelesPagoOnline1' type='button' value='Matriculas'  class='btnPagoOnline4' onclick='seleccionar_tipo_arancel_pago_online(1)' />

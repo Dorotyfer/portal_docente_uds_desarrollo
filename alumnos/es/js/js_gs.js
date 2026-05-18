@@ -773,4 +773,11 @@ return (/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|e
 }
 return isMobile.mobilecheck();
 	}
+
+/*
+LOG COMPLEMENTARY HELPER
+*/
+function ver_cerrar_log(fn, mensaje) {
+	console.error("[GS LOG - " + fn + "]: " + mensaje);
+}
 	

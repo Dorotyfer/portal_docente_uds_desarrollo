@@ -1,1013 +1,372 @@
-	<html>
-	<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-	<meta name="theme-color" content="#000" />
-	<meta name="msapplicaction-navbutton-color" content="#000" />
-	<meta  name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimun-scalable=1,maximun-scalable=1" />
-	<title>PORTAL - UDS</title>
-	<link rel="shortcut icon" href="../es/src/logoaed.jpeg" type="image/jpeg">
-	<link rel="stylesheet" href="../es/css/info.css" />
-	<link id='css_link' rel="stylesheet" href="../es/css/cuentawhite.css?x=1627" />
-	<!--jquery.js !-->
-    <!--scrips!-->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-   	<script src="../es/js/jquery.js"></script>  
-   	<script src="../es/js/datosUsuario.js?x=0831"></script>  
-   	<script src="../es/js/js_gs.js?x=1604"></script>  
-   	<script src="../es/js/cuenta.js?x=1604"></script>  
-	</head>
-	<body >
-    <form enctype="multipart/form-data">
-	<div id='imgFondoPlataforma'  class='divPresentacionceunta' style='background-image:url("../es/src/fondo_alumnos.jpg")' ></div>
-	<center>
-	<div class='principal' >
-	<div style='min-height:100vh'>
-	<!-- CABECERA!-->
-	<div class='divCabeceracopiar1' style='display:none' ></div>
-	<div class='divCabecera1' style='display:none' >	
-	<div class='divCabecera2'>
-	<div class='divCabecera3'>
-	<img class='imglogo' src="../es/src/logouds.jpeg"  />
-	</div>
-	<div class='divCabecera4'>
-	<p class='Ptitulo1' >Universidad de Desarrollo <br>
-	Sustentable
-	</p>
-	</div>
-	<div class='divCabecera3'>
-	<img class='imgicon1' src="../es/src/configuraciones.png" title='Configuraciones'   />
-	</div>
-	<div class='divCabecera3'>
-	<img class='imgicon1' src="../es/src/cerrar_sesion.png" title='Cerrar Sesión' onclick='cerrarSesion("peticion","")'  />
-	</div>
-	</div>
-	</div>
-	
-	<!--PERFIL!-->
-	<div class='divPerfil1'>
-	<div><img class='imglogo' src="../es/src/logouds.jpeg"  /></div>
-	<div style='width:90%' ><p class='PTituloPerfil1' id='PNombreUsuario'>Cargando...</p></div>
-	<div><img class='imgicon1' src="../es/src/configuraciones.png" title='Configuraciones' onclick='ver_ventana_editar_mis_datos()'   /></div>
-	<div><img class='imgicon1' src="../es/src/cerrar_sesion.png" title='Cerrar Sesión'   onclick='cerrarSesion("peticion","")'  /></div>
-	</div>	
-	<!--ACCESOS RAPIDOS!-->
-	<div class='divmenu3'>
-	<p class='PtituloMenu2_1'>Menú</p>
-	<div class='divmenu1'>
-	<div class='divaccesorapido2 divaccesorapido2_color_1' onclick='ver_cerrar_calendario_de_clases("1")' >
-	<img class='imgaccesorapido' src="../es/src/calendario.png"   />
-	<p class='PtituloAccesoRapido1'>Horarios de Clase</p>
-	</div>
-	<div class='divaccesorapido2 divaccesorapido2_color_2' onclick='ver_cerrar_historial_de_calificaciones("1")'>
-	<img class='imgaccesorapido' src='../es/src/historial_califcaciones.png' />
-	<p class='PtituloAccesoRapido1'>Mis Calificaciones</p>
-	</div>
-	<div class='divaccesorapido2 divaccesorapido2_color_3'  onclick='ver_cerrar_solicitudes_academicas("1")'>
-	<img class='imgaccesorapido' src="../es/src/reclamos.png"   />
-	<p class='PtituloAccesoRapido1'>Solicitudes académicas</p>
-	</div>
-	</div>
-	<div class='divmenu1'>
-	<div id='divMenuHistorialPagos' class='divaccesorapido2 divaccesorapido2_color_4'    onclick='ver_cerrar_historial_de_pagos("1")'>
-	<img class='imgaccesorapido' src="../es/src/historial_de_pagos.png"   />
-	<p class='PtituloAccesoRapido1'>Historial de Pagos</p>
-	</div>
-	<div class='divaccesorapido2 divaccesorapido2_color_5'   onclick='ver_cerrar_solicitudes_examenes("1")'>
-	<img class='imgaccesorapido' src='../es/src/reclamos.png' />
-	<p class='PtituloAccesoRapido1'>Solicitudes de Examenes</p>
-	</div>
-	<div id='divMenuPagosOnline'  class='divaccesorapido2 divaccesorapido2_color_6'   onclick='ver_cerrar_pago_online("1")'>
-	<img class='imgaccesorapido' src="../es/src/pagar.png"   />
-	<p class='PtituloAccesoRapido1'>Pagos Online</p>
-	</div>
-	</div>
-	</div>
-	<!--PAGINA RECORDATORIOS!-->
-	<div class='divmenu4' >
-	<p class='PtituloMenu5'>Recordatorios y Notificaciones</p>
-	<div class='divrecordatorio1'>
-	<input id='btnRecordatorio1' class='btnRecordatorio1' type='button' value='Clases de Hoy' onclick='ver_opciones_recordatorio(1)'/>
-	<input id='btnRecordatorio2' class='btnRecordatorio1' type='button' value='Administrativo' onclick='ver_opciones_recordatorio(2)' />
-	<input id='btnRecordatorio3' class='btnRecordatorio1' type='button' value='Exam. Ordinario' onclick='ver_opciones_recordatorio(3)' />
-	<input id='btnRecordatorio4' class='btnRecordatorio1' type='button' value='Ampliación de Plazo' onclick='ver_opciones_recordatorio(4)' />
-	<input id='btnRecordatorio5' class='btnRecordatorio1' type='button' value='Sustitutivo / Suficiencia' onclick='ver_opciones_recordatorio(5)' />
-	</div>
-	<div id='divRecordatorios1' style='display:none'></div>
-	<div id='divRecordatorios2' style='display:none'></div>
-	<div id='divRecordatorios3' style='display:none'></div>
-	<div id='divRecordatorios4' style='display:none'></div>
-	<div id='divRecordatorios5' style='display:none'></div>
-	</div>
-	<!--MENU!-->
-	<div class='divmenu3' style='display:'>
-	<p class='PtituloMenu2_2'  >Personalización</p>
-	<div class='divmenu1'>
-	<div class='divmenu2' onclick='ver_ventana_editar_mis_datos()'>
-	<div>
-	<img  class='imgmenu1' src="../es/src/mis_datos.png" style='background-color: #0e6ab2;' />
-	<p class='PtituloMenu1'>Mis Datos</p>
-	</div>
-	</div>
-	<div class='divmenu2' onclick='ver_ventana_editar_apariencia(1)'>
-	<div>
-	<img  class='imgmenu1' src='../es/src/apariencia.png' style='background-color: #75990f;' />
-	<p class='PtituloMenu1'>Temas, Apariencia</p>
-	</div>
-	</div>
-	<div class='divmenu2' onclick='ir_al_canal_youtube()'  >
-	<div >
-	<img  class='imgmenu1' src='../es/src/youtube.png'  style='background-color: red;' />
-	<p class='PtituloMenu1'>Canal de Youtube</p>
-	</div>
-	</div>
-	<div class='divmenu2' onclick='cerrarSesion("peticion","")' >
-	<div >
-	<img  class='imgmenu1' src='../es/src/cerrar_sesion_2.png'  style='background-color: #6b6b6b;' />
-	<p class='PtituloMenu1'>Cerrar Sesión</p>
-	</div>
-	</div>
-	</div>
-	</div>
-	<br>
-	<br>
-	<br>
-	</div>
-	<div class='divfootertitulo'> Universidad de Desarrollo Sustentable</div>
-	</div>
-	
-	
-	<div class='divForm1' id='divHistorialDeCalendarioClases' style='display:none'>
-	<div class='divForm2' style='width:1000px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Horario de Clase</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divHistorialDeCalendarioClases","2")'/> 
-	</td>
-	</tr>	
-	</table>
-	<br>
-	<table style='width:99%'>
-	<tr>
-	<td style='width:99%'>
-	<select class="inputSelectForm" id="inptCarrerasBuscarHistorialCalendarioClase" style='width:100%'  onchange='buscar_mis_calendario_()'></select>
-	</td>
-	<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_mis_calendario_()' /></td>
-	</tr>
-	</table>
-	<div class="divbtnform" style="width:97%">
-	<input id="btnOpcionesTipoCalendarioClase1" type="button" value="Actual" class="btnPagoOnline4" onclick="seleccionar_tipo_calendario_clase(1)">
-	<input id="btnOpcionesTipoCalendarioClase2" type="button" value="Historico" class="btnPagoOnline3" onclick="seleccionar_tipo_calendario_clase(2)">
-	</div>
-	<div id='divhistorialmicalendarioclase'></div>
-	<div id='divhistorialmicalendarioclasehistorico' style='display:none'></div>
-	</div>	
-	</div>	
-	<div class='divForm1' id='divInfoCalendarioClases' style='display:none'>
-	<div class='divForm2' style='width:1000px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Detalles de Calendario</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divInfoCalendarioClases","2")'/> 
-	</td>
-	</tr>	
-	</table>
-	<br>
-	<p class='PtituloCalendario4' id='pTituloCatedraCalendarioClase'>[...]</p>
-	<div class='divbtnform'>
-	<input id='btnDetalleCalendario1' type='button' value='Horario de Clase'  class='btnCalendario2' onclick='opciones_detalle_calendario_clase(1)' />
-	<input id='btnDetalleCalendario2' type='button' value='Calend. de Examenes' class='btnCalendario2' onclick='opciones_detalle_calendario_clase(2)' />
-	<input id='btnDetalleCalendario3' type='button' value='Calend. de Solicitudes' class='btnCalendario2' onclick='opciones_detalle_calendario_clase(3)' />
-	</div>	
-	
-	<div id='divinfodelcalendario'>
-	
-	<div class='divDetallesCalendario4'>
-	<div class='divDetallesCalendario1'>
-	<div class='divDetallesCalendario2' style='width:15%;'>
-	<p class='PtituloCalendario5'> Calendario General</p>
-	</div>
-	<div class='divDetallesCalendario3'  style='width:85%;' >
-	<table class='tablForm2'>
-	<tr>
-	<td class='tdForm1' style='width:50%' >Inicio de Clase</td>
-	<td class='tdForm1' style='width:50%'>Fin de Clase</td>
-	</tr>
-	</table>
-	<div id='tbCalendarioGeneral'></div>
-	</div>
-	</div>
-	
-	<div class='divDetallesCalendario1'>
-	<div class='divDetallesCalendario2' style='width:15%;'>
-	<p class='PtituloCalendario5'>Horario de Clase</p>
-	</div>
-	<div class='divDetallesCalendario3'  style='width:85%;' >
-	<table class='tablForm2'>
-	<tr>
-	<td class='tdForm1' style='width:33%' >Días</td>
-	<td class='tdForm1' style='width:33%' >Hora Inicio</td>
-	<td class='tdForm1' style='width:33%' >Hora Fin</td>
-	</tr>
-	</table>
-	<div id='tbCalendarioHorarioClase'></div>
-	</div>
-	</div>
-	</div>
-	
-	</div>
-	
-	<div class='divDetallesCalendario5' id='divinfodelcalendarioexamenes' style='display:none'>
-	
-	<div class='divDetallesCalendario4'>
-	
-	<div class='divDetallesCalendario1'>
-	<div class='divDetallesCalendario2' style='width:15%;'>
-	<p class='PtituloCalendario5'>Etapa 1</p>
-	</div>
-	<div class='divDetallesCalendario3'  style='width:85%;' >
-	<table class='tablForm2'>
-	<tr>
-	<td class='tdForm1' style='width:33%' >Evaluacion</td>
-	<td class='tdForm1' style='width:33%' >Inicio</td>
-	<td class='tdForm1' style='width:33%'>Fin</td>
-	</tr>
-	</table>
-	<div id='tbCalendarioExamenEtapa1'></div>
-	</div>
-	</div>
-	
-	<div class='divDetallesCalendario1'>
-	<div class='divDetallesCalendario2' style='width:15%;'>
-	<p class='PtituloCalendario5'>Etapa 2</p>
-	</div>
-	<div class='divDetallesCalendario3'  style='width:85%;' >
-	<table class='tablForm2'>
-	<tr>
-	<td class='tdForm1' style='width:33%' >Evaluacion</td>
-	<td class='tdForm1' style='width:33%' >Inicio</td>
-	<td class='tdForm1' style='width:33%'>Fin</td>
-	</tr>
-	</table>
-	<div id='tbCalendarioExamenEtapa2'></div>
-	</div>
-	</div>
-	
-	<div class='divDetallesCalendario1'>
-	<div class='divDetallesCalendario2' style='width:15%;'>
-	<p class='PtituloCalendario5'>Etapa 3</p>
-	</div>
-	<div class='divDetallesCalendario3'  style='width:85%;' >
-	<table class='tablForm2'>
-	<tr>
-	<td class='tdForm1' style='width:33%' >Evaluacion</td>
-	<td class='tdForm1' style='width:33%' >Inicio</td>
-	<td class='tdForm1' style='width:33%'>Fin</td>
-	</tr>
-	</table>
-	<div id='tbCalendarioExamenEtapa3'></div>
-	</div>
-	</div>
-	
-	<div class='divDetallesCalendario1'>
-	<div class='divDetallesCalendario2' style='width:15%;'>
-	<p class='PtituloCalendario5'>Etapa 4</p>
-	</div>
-	<div class='divDetallesCalendario3'  style='width:85%;' >
-	<table class='tablForm2'>
-	<tr>
-	<td class='tdForm1' style='width:33%' >Evaluacion</td>
-	<td class='tdForm1' style='width:33%' >Inicio</td>
-	<td class='tdForm1' style='width:33%'>Fin</td>
-	</tr>
-	</table>
-	<div id='tbCalendarioExamenEtapa4'></div>
-	</div>
-	</div>
-	
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="theme-color" content="#000" />
+<meta name="msapplicaction-navbutton-color" content="#000" />
+<meta  name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimun-scalable=1,maximun-scalable=1" />
+<title>PORTAL - UDS</title>
+<link rel="shortcut icon" href="../es/src/img/logoaed.jpeg" type="image/jpeg">
+<link rel="stylesheet" href="../es/css/info.css" />
+<link id='css_link' rel="stylesheet" href="../es/css/cuentawhite.css?x=1627" />
+<!--jquery.js !-->
+<!--scrips!-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<script src="../es/js/jquery.js"></script>  
+<script src="../es/js/datosUsuario.js?x=0831"></script>  
+<script src="../es/js/js_gs.js?x=1604"></script>  
+<script src="../es/js/cuenta.js?x=1604"></script>  
+<!-- SCRIPTS DE LOS MODULOS -->
+<script src="modules/js/horarios_clase.js?x=1604"></script>
+<script src="modules/js/mis_calificaciones.js?x=1604"></script>
+<script src="modules/js/solicitudes_academicas.js?x=1604"></script>
+<script src="modules/js/historial_pagos.js?x=1604"></script>
+<script src="modules/js/solicitudes_examenes.js?x=1604"></script>
+<script src="modules/js/pagos_online.js?x=1604"></script>
+</head>
+<body >
+<form enctype="multipart/form-data">
+<div id='imgFondoPlataforma'  class='divPresentacionceunta' style='background-image:url("src/img/fondo_alumnos.jpg")' ></div>
+<center>
+<div class='principal' >
+<div style='min-height:100vh'>
+<!-- CABECERA!-->
+<div class='divCabeceracopiar1' style='display:none' ></div>
+<div class='divCabecera1' style='display:none' >	
+<div class='divCabecera2'>
+<div class='divCabecera3'>
+<img class='imglogo' src="src/img/logouds.jpeg"  />
+</div>
+<div class='divCabecera4'>
+<p class='Ptitulo1' >Universidad de Desarrollo <br>
+Sustentable
+</p>
+</div>
+<div class='divCabecera3'>
+<img class='imgicon1' src="src/img/configuraciones.png" title='Configuraciones'   />
+</div>
+<div class='divCabecera3'>
+<img class='imgicon1' src="src/img/cerrar_sesion.png" title='Cerrar Sesión' onclick='cerrarSesion("peticion","")'  />
+</div>
+</div>
+</div>
 
-	</div>
-	
-	</div>
-			
-	<div id='divinfodelcalendariosolicitudes' style='display:none'>
-	
-	<div class='divDetallesCalendario4'>
-	
-	<div class='divDetallesCalendario1'>
-	<div class='divDetallesCalendario2' style='width:15%;'>
-	<p class='PtituloCalendario5'>Recuperatoria</p>
-	</div>
-	<div class='divDetallesCalendario3'  style='width:85%;' >
-	<table class='tablForm2'>
-	<tr>
-	<td class='tdForm1' style='width:33%' >Tipo</td>
-	<td class='tdForm1' style='width:33%' >Inicio</td>
-	<td class='tdForm1' style='width:33%'>Fin</td>
-	</tr>
-	</table>
-	<div id='tbCalendarioSolicitudRecuperatoria'></div>
-	</div>
-	</div>
-	
-	<div class='divDetallesCalendario1'>
-	<div class='divDetallesCalendario2' style='width:15%;'>
-	<p class='PtituloCalendario5'>Sustitutivo</p>
-	</div>
-	<div class='divDetallesCalendario3'  style='width:85%;' >
-	<table class='tablForm2'>
-	<tr>
-	<td class='tdForm1' style='width:33%' >Tipo</td>
-	<td class='tdForm1' style='width:33%' >Inicio</td>
-	<td class='tdForm1' style='width:33%'>Fin</td>
-	</tr>
-	</table>
-	<div id='tbCalendarioSolicitudSustitutivo'></div>
-	</div>
-	</div>
-	
-	<div class='divDetallesCalendario1'>
-	<div class='divDetallesCalendario2' style='width:15%;'>
-	<p class='PtituloCalendario5'>Suficiencia</p>
-	</div>
-	<div class='divDetallesCalendario3'  style='width:85%;' >
-	<table class='tablForm2'>
-	<tr>
-	<td class='tdForm1' style='width:33%' >Tipo</td>
-	<td class='tdForm1' style='width:33%' >Inicio</td>
-	<td class='tdForm1' style='width:33%'>Fin</td>
-	</tr>
-	</table>
-	<div id='tbCalendarioSolicitudSuficiencia'></div>
-	</div>
-	</div>
-	
-	</div>
-	
-	</div>
-	
-	<div id='divDatosDocenteCalendario'>
-	<div class="divDetallesCalendario6">
-	<div class="divDetallesCalendario7"><p class="pTituloDetalleCalendario3">DOCENTE: MARIA ANGELICA  ARRUA DE QUINTANA</p></div>
-	<div class="divDetallesCalendario8" ><p class="pTituloDetalleCalendario3">TUTOR: --</p></div>
-	<div class="divDetallesCalendario9"><input id="1393" value="Abrir Moodle" type="button" class="btnDetalleCalendario" onclick="ir_a_moodle_2_(this)"></div>
-	</div>
-	</div>
-	
-	</div>	
-	</div>
+<!--PERFIL!-->
+<div class='divPerfil1'>
+<div><img class='imglogo' src="src/img/logouds.jpeg"  /></div>
+<div style='width:90%' ><p class='PTituloPerfil1' id='PNombreUsuario'>Cargando...</p></div>
+<div><img class='imgicon1' src="src/img/configuraciones.png" title='Configuraciones' onclick='ver_ventana_editar_mis_datos()'   /></div>
+<div><img class='imgicon1' src="src/img/cerrar_sesion.png" title='Cerrar Sesión'   onclick='cerrarSesion("peticion","")'  /></div>
+</div>
 
-	<div class='divForm1' id='divHistorialMisCalificaciones' style='display:none'>
-	<div class='divForm2' style='width:1000px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Mis Calificaciones</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divHistorialMisCalificaciones","2")'/> 
-	</td>
-	</tr>	
-	</table>
-	<br>
-	<table style='width:99%'>
-	<tr>
-	<td style='width:99%'>
-	<select class="inputSelectForm" id="inptCarrerasBuscarHistorialMisCalificaciones" style='width:100%'   onchange='buscar_listado_catedras_mis_calificaciones("peticion","")'></select>
-	</td>
-	<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_listado_catedras_mis_calificaciones("peticion","")' />
-	</td>
-	</tr>
-	</table>
-	<br>
-	<div class='divCalificaciones1' >
-	<p class='PtituloCalificaciones1'>Listado de Catedras</p>
-	<div class='divCalificaciones3' id='divlistadocatedracalificaciones'></div>
-	</div>
-	</div>	
-	</div>	
+<br>
+<!-- MENU!-->
+<div class='divmenu3'>
+<p class='PtituloMenu2_1'>Menú</p>
+<div class='divmenu1' style='display: flex; flex-direction: column; gap: 10px;'>
 
-	<div class='divForm1' id='divSolicitudesAcademicas' style='display:none'>
-	<div class='divForm2' style='width:1000px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Solicitudes Academicas</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSolicitudesAcademicas","2")'/> 
-	</td>
-	</tr>	
-	</table>
-	<br>
-	<table style='width:99%'>
-	<tr>
-	<td style='width:99%'>
-	<select class="inputSelectForm" id="inptCarrerasSolicitudesAcademicas" style='width:100%'></select>
-	</td>
-	</tr>
-	</table>
-	<br>
-	<div class='divSolicitudesAcademicas1' >
-	<p class='PtituloSolicitudesAcademicas1'>Tipo de Solicitud</p>
-	<div class='divSolicitudesAcademicas2'>
-	<div><img src='../es/src/flecha.png' class='imgsolicitudesacademicas1' /></div>
-	<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Corrección de Tareas</p></div>
-	<div><input value='Listado Catedras' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","1")' /></div>
-	</div>
-	<div class='divSolicitudesAcademicas2'>
-	<div><img src='../es/src/flecha.png' class='imgsolicitudesacademicas1' /></div>
-	<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Verificación de Calificaciones</p></div>
-	<div><input value='Listado Catedras' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","2")'  /></div>
-	</div>
-	<div class='divSolicitudesAcademicas2'>
-	<div><img src='../es/src/flecha.png' class='imgsolicitudesacademicas1' /></div>
-	<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Solicitud de Recuperatoria</p></div>
-	<div><input value='Listado Catedras' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","3")'  /></div>
-	</div>
-	<div class='divSolicitudesAcademicas2'>
-	<div><img src='../es/src/flecha.png' class='imgsolicitudesacademicas1' /></div>
-	<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Solicitud de Titulo</p></div>
-	<div><input value='Solicitar Titulo' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","4")'  /></div>
-	</div>
-	<div class='divSolicitudesAcademicas2' style='display:none' >
-	<div><img src='../es/src/flecha.png' class='imgsolicitudesacademicas1' /></div>
-	<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Solicitud de Certificado de Estudio</p></div>
-	<div><input value='Solicitar Certificado' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","5")'  /></div>
-	</div>
-	</div>
-	</div>	
-	</div>	
+<!-- Fila 1 -->
+<div style='display: flex; justify-content: center; gap: 10px; width: 100%;'>
+<div class='divaccesorapido2 divaccesorapido2_color_1' onclick='ver_cerrar_calendario_de_clases("1")'>
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgaccesorapido' src='src/img/calendario.png'/>
+<p class='PtituloAccesoRapido1'>Horarios de Clase</p>
+</div>
+</div>
+
+<div class='divaccesorapido2 divaccesorapido2_color_2' onclick='ver_cerrar_historial_de_calificaciones("1")' >
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgaccesorapido' src='src/img/historial_califcaciones.png'/>
+<p class='PtituloAccesoRapido1'>Mis Calificaciones</p>
+</div>
+</div>
+
+<div class='divaccesorapido2 divaccesorapido2_color_3' onclick='ver_cerrar_solicitudes_academicas("1")' >
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgaccesorapido' src='src/img/reclamos.png'/>
+<p class='PtituloAccesoRapido1'>Solicitudes Académicas</p>
+</div>
+</div>
+</div>
+
+<!-- Fila 2 -->
+<div style='display: flex; justify-content: center; gap: 10px; width: 100%;'>
+<div id='divMenuHistorialPagos' class='divaccesorapido2 divaccesorapido2_color_4' onclick='ver_cerrar_historial_de_pagos("1")' >
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgaccesorapido' src='src/img/historial_de_pagos.png'/>
+<p class='PtituloAccesoRapido1'>Historial de Pagos</p>
+</div>
+</div>
+
+<div class='divaccesorapido2 divaccesorapido2_color_5' onclick='ver_cerrar_solicitudes_examenes("1")' >
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgaccesorapido' src='src/img/solicitud_examen.png'/>
+<p class='PtituloAccesoRapido1'>Solicitudes de Exámenes</p>
+</div>
+</div>
+
+<div id='divMenuPagosOnline' class='divaccesorapido2 divaccesorapido2_color_6' onclick='ver_cerrar_pago_online()' >
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgaccesorapido' src='src/img/pagar.png'/>
+<p class='PtituloAccesoRapido1'>Pagos Online</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<br>
+
+<!-- RECORDATORIOS!-->
+<div class='divmenu4' >
+<p class='PtituloMenu5'>Recordatorios y Notificaciones</p>
+<div class='divrecordatorio1'>
+<table>
+<tr>
+<td>
+<input id='btnRecordatorio1' class='btnRecordatorio1' type='button' value='Clases de Hoy' onclick='ver_opciones_recordatorio(1)'/>
+</td>
+<td>
+<input id='btnRecordatorio2' class='btnRecordatorio1' type='button' value='Administrativo' onclick='ver_opciones_recordatorio(2)' />
+</td>
+<td>
+<input id='btnRecordatorio3' class='btnRecordatorio1' type='button' value='Exam. Ordinario' onclick='ver_opciones_recordatorio(3)' />
+</td>
+<td>
+<input id='btnRecordatorio4' class='btnRecordatorio1' type='button' value='Ampliación de Plazo' onclick='ver_opciones_recordatorio(4)' />
+</td>
+<td>
+<input id='btnRecordatorio5' class='btnRecordatorio1' type='button' value='Sustitutivo / Suficiencia' onclick='ver_opciones_recordatorio(5)' />
+</td>
+</tr>
+</table>
+</div>
+<div id='divRecordatorios1' style='display:none'></div>
+<div id='divRecordatorios2' style='display:none'></div>
+<div id='divRecordatorios3' style='display:none'></div>
+<div id='divRecordatorios4' style='display:none'></div>
+<div id='divRecordatorios5' style='display:none'></div>
+</div>
+
+<br>
+
+<!-- PERSONALIZACIÓN!-->
+<div class='divmenu3' style='display:;'>
+<p class='PtituloMenu2_2'>Personalización</p>
+<div class='divmenu1' style='display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px;'>
+
+<div class='divmenu2' onclick='ver_ventana_editar_mis_datos()'>
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgmenu1' src="src/img/mis_datos.png" style='background-color: #0e6ab2;' />
+<p class='PtituloMenu1'>Mis Datos</p>
+</div>
+</div>
+
+<div class='divmenu2' onclick='ver_ventana_editar_apariencia(1)'>
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgmenu1' src='src/img/apariencia.png' style='background-color: #75990f;' />
+<p class='PtituloMenu1'>Temas, Apariencia</p>
+</div>
+</div>
+
+<div class='divmenu2' onclick='ir_al_canal_youtube()'  >
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgmenu1' src='src/img/youtube.png' style='background-color: red;' />
+<p class='PtituloMenu1'>Canal de Youtube</p>
+</div>
+</div>
+
+<div class='divmenu2' onclick='cerrarSesion("peticion","")' >
+<div style='display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center;'>
+<img class='imgmenu1' src='src/img/cerrar_sesion_2.png' style='background-color: #6b6b6b;' />
+<p class='PtituloMenu1'>Cerrar Sesión</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<br>
+</div>
+<div class='divfootertitulo'> Universidad de Desarrollo Sustentable</div>
+</div>
+
+<!-- CONTENEDORES Y PLANTILLAS MODULARES -->
+<div id="module-horarios-clase"></div>
+<div id="module-mis-calificaciones"></div>
+<div id="module-solicitudes-academicas"></div>
+<div id="module-historial-pagos"></div>
+<div id="module-solicitudes-examenes"></div>
+<div id="module-pagos-online"></div>
+
+<script>
+$(document).ready(function() {
+	var loadCount = 0;
+	function checkLoad() {
+		loadCount++;
+		if(loadCount === 6) {
+			buscar_datos_del_usuario("peticion", "");
+		}
+	}
+	$("#module-horarios-clase").load("modules/html/horarios_clase.html", checkLoad);
+	$("#module-mis-calificaciones").load("modules/html/mis_calificaciones.html", checkLoad);
+	$("#module-solicitudes-academicas").load("modules/html/solicitudes_academicas.html", checkLoad);
+	$("#module-historial-pagos").load("modules/html/historial_pagos.html", checkLoad);
+	$("#module-solicitudes-examenes").load("modules/html/solicitudes_examenes.html", checkLoad);
+	$("#module-pagos-online").load("modules/html/pagos_online.html", checkLoad);
+});
+</script>
+
+<div class='divForm1' id='divEditarMisDatos' style='display:none'>
+<div class='divForm2' style='width:580px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Mis Datos</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divEditarMisDatos","2")'/> 
+</td>
+</tr>
+</table>
+<div class='divbtnform'  style='width:97%'>
+<input id='btnOpcionesMisDatos1' type='button' value='Usuario de Acceso'  class='btnMisDatos2' onclick='opciones_ventana_mis_datos(1)' />
+<input id='btnOpcionesMisDatos2' type='button' value='Contraseña de Acceso' class='btnMisDatos1' onclick='opciones_ventana_mis_datos(2)' />
+<input id='btnOpcionesMisDatos3' type='button' value='RUC / Razson Social' class='btnMisDatos1' onclick='opciones_ventana_mis_datos(3)' />
+<input id='btnOpcionesMisDatos4' type='button' value='Recuperacion de Cuenta' class='btnMisDatos1' onclick='opciones_ventana_mis_datos(4)' />
+</div>
+<p id='PtituloEditarMisDatos' class="ptitulopagoonline4"  style='width:96%'  >EDITAR USUARIO DE ACCESO</p>
+<div class='divmisdatos1' id='divOpcionesMisDatos1'>
+<p class='ptitulomisdatos'>Nuevo Usuario de Acceso:</p>
+<input type='text' class='inputTextMisDatos' id='inptEditAccesoUser' />
+<div style='text-align:right'>
+<input type='button' value='Editar Datos' class='btnMisDatos3' onclick='editar_datos_de_accesos("peticion","")' />
+</div>
+</div>
+<div class='divmisdatos1' id='divOpcionesMisDatos2' style='display:none'>
+<p class='ptitulomisdatos'>Contraseña de Acceso:</p>
+<input type='text' class='inputTextMisDatos' id='inptEditAccesoPass' />
+<div style='text-align:right'>
+<input type='button' value='Editar Datos' class='btnMisDatos3' onclick='editar_pass_de_accesos("peticion","")' />
+</div>
+</div>
+<div class='divmisdatos1' id='divOpcionesMisDatos3' style='display:none'>
+<p class='ptitulomisdatos'>Tipo Contribuyente:</p>
+<select class="inputTextMisDatos" id="inptEditTipoContribuyente"  >
+<option value="0">No Contribuyente</option>
+<option value="1">Persona Física</option>
+<option value="2">Persona Jurídica</option>
+</select>
+<p class='ptitulomisdatos'>RUC:</p>
+<input type='text' class='inputTextMisDatos' id='inptEditRUC'  /> 
+<p class='ptitulomisdatos'>Razon Social:</p>
+<input type='text' class='inputTextMisDatos' id='inptEditRazonSocial' />
+<p class='ptitulomisdatos'>Dirección:</p>
+<input type='text' class='inputTextMisDatos' id='inptEditDirecion' />
+<p class='ptitulomisdatos'>Correo Electrónico:</p>
+<input type='text' class='inputTextMisDatos' id='inptEditCorreo' />
+<div style='text-align:right'>
+<input type='button' value='Editar Datos' class='btnMisDatos3' onclick='editar_datos_para_factura("peticion","")' />
+</div>
+</div>
+<div class='divmisdatos1' id='divOpcionesMisDatos4' style='display:none'>
+<p class='ptitulomisdatos'>Correo para Recuperar Cuenta:</p>
+<input type='text' class='inputTextMisDatos' id='inptEditCorreoCuenta' />
+<div style='text-align:right'>
+<input type='button' value='Editar Datos' class='btnMisDatos3' onclick='editar_datos_para_recuperar_cuenta("peticion","")' />
+</div>
+</div>
+</div>	
+</div>	
 	
-	<div class='divForm1' id='divListadoCatedrasSolicitudesAcademicas' style='display:none'>
-	<div class='divForm2' style='width:1000px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Seleccionar Catedras</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divListadoCatedrasSolicitudesAcademicas","2")'/> 
-	</td>
-	</tr>	
-	</table>
-	<br>
-	<p id='pTituloSolicitudesAcademicas' class='PtituloSolicitudesAcademicas3' >CATEDRAS DISPONIBLES</p>
-	<div id='divopcionsolicitudacademica1' style='display:'>
-	<div class='divSolicitudesAcademicas4' id='divRegistroListadoCatedrasSolicitudesAcademicas'></div>
-	<div style='width:100%;text-align:right'>
-	<input id='btnSiguienteSolicitudAcademica' type='button' value='Siguiente >>' class='btnSolicitudesAcademicas2' onclick='siguiente_listado_catedras_solicitudes_academicas()' />
-	</div>
-	</div>
-	<div id='divopcionsolicitudacademica2' style='display:none'>
-	<div class='divSolicitudesAcademicas5'>
-	<p class='PtituloSolicitudesAcademicas6'>Observación de la solicitud</p>
-	<textarea class='textaresolicitudesacademica1' id='inpObservacionSolicitudesAcademicas' ></textarea>
-	</div>
-	<div style='width:100%;text-align:right'>
-	<input type='button' value='<< Volver atras ' class='btnSolicitudesAcademicas2' onclick='anterior_listado_catedras_solicitudes_academicas()' />
-	<input type='button' value='Enviar Solicitud' class='btnSolicitudesAcademicas3' onclick='enviar_solicitudes_academicos_()' />
-	</div>
-	</div>
-	<br>
-	</div>	
-	</div>	
+<div class='divForm1' id='divApariencia' style='display:none'>
+<div class='divForm2' style='width:580px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Apariencia</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divApariencia","2")'/> 
+</td>
+</tr>
+</table>
+<div class='divbtnform'  style='width:97%'>
+<input id='btnOpcionesApariencia1' type='button' value='Fondo'  class='btnMisDatos2' onclick='opciones_ventana_apariencia(1)' />
+<input id='btnOpcionesApariencia2' type='button' value='Tema' class='btnMisDatos1' onclick='opciones_ventana_apariencia(2)' />
+<input id='btnOpcionesApariencia3' type='button' value='Versión' class='btnMisDatos1' onclick='opciones_ventana_apariencia(3)' />
+</div>
+<p id='PtituloEditarApariencia' class="ptitulopagoonline4"  style='width:96%'  >EDITAR IMAGEN DE FONDO</p>
+<div class='divmisdatos1' id='divOpcionesApariencia1'>
+<p class='ptitulomisdatos'>Url de la Imágen:</p>
+<input type='text' class='inputTextMisDatos' id='inptAparienciaFondoUser' />
+<div style='text-align:right'>
+<input type='button' value='Editar Fondo' class='btnMisDatos3' onclick='editar_apariencia_fondo("peticion","")' />
+</div>
+</div>
+<div class='divmisdatos1' id='divOpcionesApariencia2' style='display:none'>
+<p class='ptitulomisdatos'>Cambiar Tema:</p>
+<select class="inputTextMisDatos" id="inptAparienciaTemaUser"  >
+<option value="white">White</option>
+<option value="black">Black</option>
+</select>
+<div style='text-align:right'>
+<input type='button' value='Editar Tema' class='btnMisDatos3' onclick='editar_apariencia_tema("peticion","")' />
+</div>
+</div>
+<div class='divmisdatos1' id='divOpcionesApariencia3' style='display:none'>
+<p class='ptitulomisdatos'>Cambiar de Versión:</p>
+<select class="inputTextMisDatos" id="inptAparienciaVersionUser"  >
+<option value="1">V1.0</option>
+<option value="2">V2.0</option>
+</select>
+<div style='text-align:right'>
+<input type='button' value='Aplicar Cambios' class='btnMisDatos3' onclick='editar_apariencia_version("peticion","")' />
+</div>
+</div>
+</div>	
+</div>	
 
-	<div class='divForm1' id='divSolicitudesCertificadodeEstudio' style='display:none'>
-	<div class='divForm2' style='width:600px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1' id='pTituloSolicitudescertificado'></p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSolicitudesCertificadodeEstudio","2")'/> 
-	</td>
-	</tr>	
-	</table>
-	<br>
-	<div>
-	<div class='divSolicitudesAcademicas5'>
-	<p class='ptitulopagoonline9'>Oferta Academica:</p>
-	<input id='inptArancelSolicitudCertificado' type='text' class='inputTextPagoOnline2' disabled />
-	<p class='ptitulopagoonline9'>Certificado:</p>
-	<select onchange="obtener_precio_de_certificado_de_estudios();" class="inputSelectForm" id="inptTipoCertificadoSolicitudCertificado" style='width:100%' ></select>
-	<p class='ptitulopagoonline9'>Costo del Certificado:</p>
-	<input id='inptCostoArancelSolicitudCertificado' type='text' class='inputTextPagoOnline2' disabled />
-	</div>
-	<p id='p_mensaje_informativa_solicitud_certificado' class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 72hs despues del pago.</p>
-	<div style='width:94%;text-align:right'>
-	<input id='btn_mensaje_informativa_solicitud_certificado_1'  type="button" value="Enviar Solicitud" class="btnSolicitudesAcademicas3" onclick="enviar_solicitudes_academicos_()">
-	<input id='btn_mensaje_informativa_solicitud_certificado_2'  type="button" value="Contactar con un asistente" class="btnSolicitudesAcademicas3" onclick="contactar_con_asistente()" style='display:none;width:170px;'>
-	</div>
-	</div>	
-	</div>
-	</div>
-
-   <div class='divForm1' id='divSolicitudesTitulos' style='display:none'>
-	<div class='divForm2' style='width:600px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1' id='pTituloSolicitudestitulo'></p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSolicitudesTitulos","2")'/> 
-	</td>
-	</tr>	
-	</table>
-	<br>
-
-	<div>
-	<div class='divSolicitudesAcademicas5'>
-	<p class='PtituloSolicitudesAcademicas6'>Oferta Academica:</p>
-	<input id='inptArancelSolicitudTitulo' type='text' class='inputTextPagoOnline2' disabled />
-	<br>
-	<br>
-	<p class='PtituloSolicitudesAcademicas6'>Info de Solicitud:</p>
-	<div id="divlogitemsolicitudtitulo"></div>
-	</div>
-	<p id='p_mensaje_informativa_solicitud_titulo' class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 72hs.</p>
-	<div style='width:95%;text-align:right' id='divbtnenviarsolicitudtitulo1'>
-	<input   type="button" value="Enviar Solicitud" class="btnSolicitudesAcademicas3" onclick="enviar_solicitudes_academicos_()"> 
-	</div>
-	<div style='width:95%;text-align:right' id='divbtnenviarsolicitudtitulo2' style='display:none'>
-	<input style="width: 160px;" type="button" value="Contactar con un asistente" class="btnSolicitudesAcademicas3" onclick="contactar_con_asistente()"> 
-	</div>
-	</div>	
-	</div>
-	</div>
-
-	<div class='divForm1' id='divConsultarLogSolicituTitulo' style='display:none'>
-	<div class='divForm2' style='width:600px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Consultar Datos</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divConsultarLogSolicituTitulo","2")'/> 
-	</td>
-	</tr>	
-	</table>
-	<br>
-	<p class='ptitulologitem3' id="pTituloConsultarLogTitulos">Datos administrativos</p>
-	<div class='divobslogitem5' id='divConsultaInfoLog1' style="display: none;"></div>
-	<div class='divobslogitem5' id='divConsultaInfoLog2' style="display: none;"></div>
-	<div class='divobslogitem5' id='divConsultaInfoLog3' style="display: none;"></div>
-	<div class='divobslogitem5' id='divConsultaInfoLog4' style="display: none;"></div>
-	</div>	
-	</div>	
-	
-	<div class='divForm1' id='divHistorialPagos' style='display:none'>
-	<div class='divForm2' style='width:1000px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Historial de Pagos</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divHistorialPagos","2")'/> 
-	</td>
-	</tr>	
-	</table>
-	<br>
-	<table style='width:99%'>
-	<tr>
-	<td style='width:99%'>
-	<select class="inputSelectForm" id="inptCarrerasHistorialPagos" style='width:100%'   onchange='buscar_historial_de_pagos("peticion","")'></select>
-	</td>
-	<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_historial_de_pagos("peticion","")' /></td>
-	</tr>
-	</table>
-	<div class='divbtnform'  style='width:97%'>
-	<input id='btnOpcionesHistorialArancel1' type='button' value='Facturas Confirmadas'  class='btnhistorialpago2' onclick='seleccionar_tipo_historial_pago(1)' />
-	<input id='btnOpcionesHistorialArancel3' type='button' value='Pagos Normalizados' class='btnhistorialpago1' onclick='seleccionar_tipo_historial_pago(3)' />
-	<input id='btnOpcionesHistorialArancel2' type='button' value='Pendiente de Facturar ' class='btnhistorialpago1' onclick='seleccionar_tipo_historial_pago(2)' />
-	<input id='btnOpcionesHistorialArancel4' type='button' value='Pagos a Confirmar' class='btnhistorialpago1' onclick='seleccionar_tipo_historial_pago(4)' />
-	
-	</div>	
-	<p class='ptitulohistorialpago1'>Informe de Pagos</p>
-	<div class='divhistorialpagos1' id='divMiHistorialPagos'></div>
-	<div class='divhistorialpagos2'>
-	<p class='ptitulohistorialpago2' id='pRegistroHistorialPagos'>--</p>
-	<p class='ptitulohistorialpago3' id='pMontosHistorialPagos' >--</p>
-	</div>
-	</div>	
-	</div>	
-	
-	<div class='divForm1' id='divSolicitudesExamen' style='display:none'>
-	<div class='divForm2' style='width:1000px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Solicitudes de Examenes</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSolicitudesExamen","2")'/> 
-	</td>
-	</table>
-	<br>
-	<table style='width:99%'>
-	<tr>
-	<td style='width:99%'>
-	<select class="inputSelectForm" id="inptCarrerasSolicitudExamenes" style='width:100%'   onchange='buscar_catedras_solicitud_("")' ></select>
-	</td>
-	<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_catedras_solicitud_("")' />
-	</td>
-	</tr>
-	</tr>
-	</table>
-	<div class="divbtnform" style="width:97%">
-	<input id="btnOpcionesSolicitudesExamenes1" type="button" value="Enviar Solicitud" class="btnhistorialpago2" onclick="seleccionar_solicitudes_examenes(1)" style="width: 125px;" />
-	<input id="btnOpcionesSolicitudesExamenes2" type="button" value="Solicitudes Enviadas" class="btnhistorialpago1" onclick="seleccionar_solicitudes_examenes(2)" style="width: 125px;" />
-	</div>
-	<div id="divopcionesolicitudesexamenes1" >
-	<p class='ptitulosolicitudesexamenes1'>Catedras Disponibles</p>
-	<div class='divsoliitudesexamenes1' id='divCatedrasSolicitudesExamenes'></div>
-	<div class='divsoliitudesexamenes4'>
-	<p class='ptitulosolicitudesexamenes4' id='pRegistroSeleccionadoSolicitudExamen'>0</p>
-	<p class='ptitulosolicitudesexamenes5' id='pTotalSolicitudExamen' >A Pagar: 0</p>
-	<input id='btnenviarsolicitudexamenes' type='button' value='Enviar Solicitud >>' class='btnSolicitudExamen1' onclick='enviar_solicitud_de_examen("peticion","")' />
-	</div>
-	</div>
-	<div id="divopcionesolicitudesexamenes2" style="display: none;" >
-	<p class='ptitulosolicitudesexamenes1'>Solicitudes Enviadas</p>
-	<div class='divsoliitudesexamenes1' id='divCatedrasSolicitudesExamenesEnviadas'></div>
-	</div>
-	</div>	
-	</div>	
-		
-	<div class='divForm1' id='divPagoOnline' style='display:none'>
-	<div class='divForm2' style='width:1000px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Pago Online</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divPagoOnline","2")'/> 
-	</td>
-	</tr>
-	</table>
-	<br>
-	<table style='width:99%'>
-	<tr>
-	<td style='width:99%'>
-	<select class="inputSelectForm" id="inptCarrerasPagoOnline" style='width:100%' onchange='buscar_aranceles_para_pagar("peticion","")'  ></select>
-	</td>
-	<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_aranceles_para_pagar("peticion","")' />
-	</td>
-	</tr>
-	</table>
-	<p class="ptitulopagoonline4"  style='width:96%'  >SELECCIONE EL TIPO DE ARANCEL</p>
-	<div class='divbtnform'  style='width:97%'>
-	<input id='btnOpcionesArancelesPagoOnline1' type='button' value='Matriculas'  class='btnPagoOnline4' onclick='seleccionar_tipo_arancel_pago_online(1)' />
-	<input id='btnOpcionesArancelesPagoOnline2' type='button' value='Cuotas' class='btnPagoOnline3' onclick='seleccionar_tipo_arancel_pago_online(2)' />
-	<input id='btnOpcionesArancelesPagoOnline3' type='button' value='EPA' class='btnPagoOnline3' onclick='seleccionar_tipo_arancel_pago_online(3)' />
-	<input id='btnOpcionesArancelesPagoOnline4' type='button' value='Otros Aranceles' class='btnPagoOnline3' onclick='seleccionar_tipo_arancel_pago_online(4)' />
-	</div>	
-	<p class='ptitulopagoonline1'>Aranceles Disponibles</p>
-	<div class='divpagoonline1' id='divarancelespagosonline'><div>
-	<p></p>
-	</div>
-	</div>
-	<div class='divpagoonline2'>
-	<p class='ptitulopagoonline2' id='pRegistroSeleccionadoPagoOnline'>0</p>
-	<p class='ptitulopagoonline3' id='pTotalSeleccionadoPagoOnline' >A Pagar: 0</p>
-	<input id='btnSiguientePagoOnline1' type='button' value='PagoPar >>' class='btnPagoOnline1' onclick='ver_ventana_confirmar_pago_online1()' />
-	<input id='btnSiguientePagoOnline2' type='button' value='Transferencia Directa >>' class='btnPagoOnline1' style="width: 180px;" />
-	<input id='btnSiguientePagoOnline2' type='button' value='Transferencia Directa >>' class='btnPagoOnline1' style="width: 180px;display:none" onclick='ver_ventana_confirmar_pago_online2()' />
-	</div>
-	</div>	
-	</div>	
-	<div class='divForm1' id='divConfirmarPagoOnline' style='display:none'>
-	<div class='divForm2' style='width:400px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Confirmar Pago Online</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divConfirmarPagoOnline","2")'/> 
-	</td>
-	</tr>
-	</table>
-	<p class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 48hs.</p>
-	<div class='divpagoonline4'>
-	<p class='ptitulopagoonline9'>Arancel Seleccionado:</p>
-	<input id='inptArancelPagoOnline' type='text' class='inputTextPagoOnline2' disabled />
-	<p class='ptitulopagoonline9'>Saldo:</p>
-	<input id='inptSaldoPagoOnline' style='width:120px' type='text' class='inputTextPagoOnline2' disabled />
-	<p class='ptitulopagoonline9'>Importe a pagar:</p>
-	<input id='inptAPagarPagoOnline' style='width:120px' type='text' class='inputTextPagoOnline1' onkeyup='controlar_importe_boton()' />
-	<p class='ptitulopagoonline9'>Metodo de pago:</p>
-	<select class="inputTextPagoOnline1" id="inptMetodoPago"   onchange='control_boton_de_pago()' ></select>
-	</div>
-	<input id='btnGenerarBotonDePago' type='button' value='PROCESAR PAGO' class='btnPagoOnline5' onclick='generarbotonpago_()' />
-	
-	</div>	
-	</div>	
-
-	<div class='divForm1' id='divConfirmarPagoOnline2' style='display:none'>
-	<div class='divForm2' style='width:400px;height:485px;'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Confirmar Pago Online</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divConfirmarPagoOnline2","2")'/> 
-	</td>
-	</tr>
-	</table>
-	<p class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 48hs.</p>
-	<div class='divpagoonline4'>
-	<p class='ptitulopagoonline9'>Arancel Seleccionado:</p>
-	<input id='inptArancelTranferenciaDirecta' type='text' class='inputTextPagoOnline2' disabled />
-	<p class='ptitulopagoonline9'>Saldo:</p>
-	<input id='inptSaldoTransferenciaDirecta' style='width:120px' type='text' class='inputTextPagoOnline2' disabled />
-	<p class='ptitulopagoonline9'>Importe a pagar:</p>
-	<input id='inptImporteTransferenciaDirecta' style='width:120px' type='text' class='inputTextPagoOnline1' onkeyup='controlar_importe_transferencias_bancarias()' />
-	</div>
-
-	<div class="divPagoTransferencia1" >
-	<div class="divPagoTransferencia2">
-	<img src="../es/src/ueno-banco-digital-seeklogo.png" class="imgPagoTransferencia1" onclick="ver_ventana_transferencia_directa(1)"/>
-	</div>
-
-	<div class="divPagoTransferencia2">
-	<img src="../es/src/Banco-continental-logo.png" class="imgPagoTransferencia1" onclick="ver_ventana_transferencia_directa(2)"/>
-	</div>
-	
-	<div class="divPagoTransferencia2">
-	<img src="../es/src/itau-logo.png" class="imgPagoTransferencia1" onclick="ver_ventana_transferencia_directa(3)"/>
-	</div>
-	</div>
-
-	</div>
-	</div>	
-	<div class='divForm1' id='divTransferenciaDirecta' style='display:none'>
-	<div class='divForm2' style='width:480px;height:200px;'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Confirmar Transferencia</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divTransferenciaDirecta","2")'/> 
-	</td>
-	</tr>
-	</table>	
-	<div id='divTransferenciaDirectaUeno' style='display:none' class='divInfoDeTransferencia4' >
-	<p class="Ptransferencias3">Ueno Bank</p>
-	<div class="divInfoDeTransferencia1">
-	<div class="divInfoDeTransferencia2" >
-    <p class="Ptransferencias1">Cuenta Número:</p>
-	<p class="Ptransferencias2">619347546</p>
-    <p class="Ptransferencias1">R.U.C:</p>
-	<p class="Ptransferencias2">80124586-9</p>
-	<p class="Ptransferencias1">A Transferir:</p>
-	<p class="Ptransferencias2" id="pTotalUeno">- Gs.</p>
-  	</div>
-	<div class="divInfoDeTransferencia3">
-	<img src="../es/src/qr.png" class="imgQr">
-	</div>
-	</div>
-	</div>
-	<div id='divTransferenciaDirectaContinental' style='display:none' class='divInfoDeTransferencia4'>
-	<p class="Ptransferencias3">Continental</p>
-	<div class="divInfoDeTransferencia1">
-	<div class="divInfoDeTransferencia2" >
-    <p class="Ptransferencias1">Cuenta Número:</p>
-	<p class="Ptransferencias2">142325866705</p>
-    <p class="Ptransferencias1">R.U.C:</p>
-	<p class="Ptransferencias2">80124586-9</p>
-	<p class="Ptransferencias1">A Transferir:</p>
-	<p class="Ptransferencias2" id="pTotalContinental">- Gs.</p>
-  	</div>
-	<div class="divInfoDeTransferencia3">
-	<img src="../es/src/qr.png" class="imgQr">
-	</div>
-	</div>
-	</div>
-	<div id='divTransferenciaDirectaItau' style='display:none' class='divInfoDeTransferencia4'>
-	<p class="Ptransferencias3">Banco Itau</p>
-	<div class="divInfoDeTransferencia1">
-	<div class="divInfoDeTransferencia2" >
-    <p class="Ptransferencias1">Cuenta Número:</p>
-	<p class="Ptransferencias2">142325866705</p>
-    <p class="Ptransferencias1">R.U.C:</p>
-	<p class="Ptransferencias2">80124586-9</p>
-	<p class="Ptransferencias1">A Transferir:</p>
-	<p class="Ptransferencias2" id="pTotalItau">- Gs.</p>
-  	</div>
-	<div class="divInfoDeTransferencia3">
-	<img src="../es/src/qr.png" class="imgQr">
-	</div>
-	</div>
-	</div>
-	<input id='btnGenerarBotonDePago' type='button' value='SUBIR COMPROBANTE' class='btnPagoOnline8' onclick="ver_subir_comprobante_transferencia_directa(1)"/>
-	</div>
-	</div>	
-	<div class='divForm1' id='divSubirComprobanteTransferenciaDirecta' style='display:none'>
-	<div class='divForm2' style='width:400px;'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Subir Comprobante</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSubirComprobanteTransferenciaDirecta","2")'/> 
-	</td>
-	</tr>
-	</table>
-	<p class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 48hs.</p>
-	<div class='divpagoonline4'>
-	<p class='ptitulopagoonline9'>Seleccionar el Comprobante:</p>
-	<div class='divComprobante1'>
-	<div id='divArchivoComprobante' class='divComprobante2'></div>
-	<input onclick='ExplorarArchivosTransferenciaDirecta()' type='button' value='Explorar...'  class='btnComprobante1'/>
-	<input type="file" id="FileArchivoComprobante1" style="display:none;" onchange="readFileComprobante1(this)" />
-	</div>
-	<p class='ptitulopagoonline9'>Observación:</p>
-	<textarea class='textaretransferenciabancaria1' id='inpObservacionSolicitudesAcademicas' ></textarea>
-	</div>
-	<input id='btnGenerarBotonDePago' type='button' value='PROCESAR PAGO' class='btnPagoOnline5' onclick="generar_transferencia_directa('peticion','')"/>
-	</div>
-	</div>	
+<div class='divbienvenida1' id='divbienvenida' style='display:none;z-index:10'  >
+<div class='divbienvenida2'>
+<p class='pbienvenida1'>¡Bienvenido a la Nueva Versión <br> de Nuestro Portal! </p>
+<div class='divbienvenida3'>
+<img src='src/img/logouds.jpeg' class='img_bienvenida1' />
+<div class='divbienvenida4'>
+<div style='height:160px'>
+<p class='pbienvenida2'>
+El portal ha sido actualizado pensando en la eficiencia, la comodidad del usuario y la mejora continua de los procesos institucionales. A continuación, te presentamos sus principales ventajas:<br><br>
+• Facilidad y rapidez.<br>
+• Mayor organización.<br>
+• Notificaciones y recordatorios.<br>
+• Nueva interfaz.<br>
+</p>
+</div>
+<input class='btnBienvenida1' Type='button' value='Explorar' onclick='editar_ventana_bienvenida("peticion","")' />
+</div>
+</div>
+</div>
+</div>
 
 
-	<div class='divprincipaltipopago'  id='div_info_tipo_pago' style='display:none'   >
-	<div class='divCuerpoTipoPago'>
-	<img class='imgCabeceraTipoPago' src='../es/src/logoaed.jpeg' />
-	<p class='PtituloTipoPago1'>Seleccionaste el método de pago: <b id='bTipoPago'></b>, tendrás un recargo de <b id='bRecargo'></b></p>
-	<p class='PtituloTipoPago1'>¿Estás seguro que quieres continuar?</p>
-	<br>
-	<div style='text-align:right'>
-	<input value='Si' class='bntTipoPago1' type='button'  style='width:50px' onclick='GenerarBotonPagoPar("peticion","")' />
-	<input value='No' class='bntTipoPago1' type='button'  style='width:50px;    width: 50px;background-color: #dbdbdb;border-color: #dbdbdb;color: #afacac;' onclick='ver_cerrar_ventana_informativa_tipo_pago("2")' />
-	</div>
-	<br>
-	</div>		
-	</div>
-	
-	<div class='divForm1' id='divEditarMisDatos' style='display:none'>
-	<div class='divForm2' style='width:580px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Mis Datos</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divEditarMisDatos","2")'/> 
-	</td>
-	</tr>
-	</table>
-	<div class='divbtnform'  style='width:97%'>
-	<input id='btnOpcionesMisDatos1' type='button' value='Usuario de Acceso'  class='btnMisDatos2' onclick='opciones_ventana_mis_datos(1)' />
-	<input id='btnOpcionesMisDatos2' type='button' value='Contraseña de Acceso' class='btnMisDatos1' onclick='opciones_ventana_mis_datos(2)' />
-	<input id='btnOpcionesMisDatos3' type='button' value='RUC / Razson Social' class='btnMisDatos1' onclick='opciones_ventana_mis_datos(3)' />
-	<input id='btnOpcionesMisDatos4' type='button' value='Recuperacion de Cuenta' class='btnMisDatos1' onclick='opciones_ventana_mis_datos(4)' />
-	</div>
-	<p id='PtituloEditarMisDatos' class="ptitulopagoonline4"  style='width:96%'  >EDITAR USUARIO DE ACCESO</p>
-	<div class='divmisdatos1' id='divOpcionesMisDatos1'>
-	<p class='ptitulomisdatos'>Nuevo Usuario de Acceso:</p>
-	<input type='text' class='inputTextMisDatos' id='inptEditAccesoUser' />
-	<div style='text-align:right'>
-	<input type='button' value='Editar Datos' class='btnMisDatos3' onclick='editar_datos_de_accesos("peticion","")' />
-	</div>
-	</div>
-	<div class='divmisdatos1' id='divOpcionesMisDatos2' style='display:none'>
-	<p class='ptitulomisdatos'>Contraseña de Acceso:</p>
-	<input type='text' class='inputTextMisDatos' id='inptEditAccesoPass' />
-	<div style='text-align:right'>
-	<input type='button' value='Editar Datos' class='btnMisDatos3' onclick='editar_pass_de_accesos("peticion","")' />
-	</div>
-	</div>
-	<div class='divmisdatos1' id='divOpcionesMisDatos3' style='display:none'>
-	<p class='ptitulomisdatos'>Tipo Contribuyente:</p>
-	<select class="inputTextMisDatos" id="inptEditTipoContribuyente"  >
-	<option value="0">No Contribuyente</option>
-	<option value="1">Persona Física</option>
-	<option value="2">Persona Jurídica</option>
-	</select>
-	<p class='ptitulomisdatos'>RUC:</p>
-	<input type='text' class='inputTextMisDatos' id='inptEditRUC'  /> 
-	<p class='ptitulomisdatos'>Razon Social:</p>
-	<input type='text' class='inputTextMisDatos' id='inptEditRazonSocial' />
-	<p class='ptitulomisdatos'>Dirección:</p>
-	<input type='text' class='inputTextMisDatos' id='inptEditDirecion' />
-	<p class='ptitulomisdatos'>Correo Electrónico:</p>
-	<input type='text' class='inputTextMisDatos' id='inptEditCorreo' />
-	<div style='text-align:right'>
-	<input type='button' value='Editar Datos' class='btnMisDatos3' onclick='editar_datos_para_factura("peticion","")' />
-	</div>
-	</div>
-	<div class='divmisdatos1' id='divOpcionesMisDatos4' style='display:none'>
-	<p class='ptitulomisdatos'>Correo para Recuperar Cuenta:</p>
-	<input type='text' class='inputTextMisDatos' id='inptEditCorreoCuenta' />
-	<div style='text-align:right'>
-	<input type='button' value='Editar Datos' class='btnMisDatos3' onclick='editar_datos_para_recuperar_cuenta("peticion","")' />
-	</div>
-	</div>
-	</div>	
-	</div>	
-		
-	<div class='divForm1' id='divApariencia' style='display:none'>
-	<div class='divForm2' style='width:580px'>
-	<table class='tablForm1'>
-	<tr>
-	<td style='width:100%'> 
-	<p class='pTituloForm1'>Apariencia</p>
-	</td>
-	<td style='width:1%;background-color: #f44336;'>
-	<img src='../es/src/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divApariencia","2")'/> 
-	</td>
-	</tr>
-	</table>
-	<div class='divbtnform'  style='width:97%'>
-	<input id='btnOpcionesApariencia1' type='button' value='Fondo'  class='btnMisDatos2' onclick='opciones_ventana_apariencia(1)' />
-	<input id='btnOpcionesApariencia2' type='button' value='Tema' class='btnMisDatos1' onclick='opciones_ventana_apariencia(2)' />
-	<input id='btnOpcionesApariencia3' type='button' value='Versión' class='btnMisDatos1' onclick='opciones_ventana_apariencia(3)' />
-	</div>
-	<p id='PtituloEditarApariencia' class="ptitulopagoonline4"  style='width:96%'  >EDITAR IMAGEN DE FONDO</p>
-	<div class='divmisdatos1' id='divOpcionesApariencia1'>
-	<p class='ptitulomisdatos'>Url de la Imágen:</p>
-	<input type='text' class='inputTextMisDatos' id='inptAparienciaFondoUser' />
-	<div style='text-align:right'>
-	<input type='button' value='Editar Fondo' class='btnMisDatos3' onclick='editar_apariencia_fondo("peticion","")' />
-	</div>
-	</div>
-	<div class='divmisdatos1' id='divOpcionesApariencia2' style='display:none'>
-	<p class='ptitulomisdatos'>Cambiar Tema:</p>
-	<select class="inputTextMisDatos" id="inptAparienciaTemaUser"  >
-	<option value="white">White</option>
-	<option value="black">Black</option>
-	</select>
-	<div style='text-align:right'>
-	<input type='button' value='Editar Tema' class='btnMisDatos3' onclick='editar_apariencia_tema("peticion","")' />
-	</div>
-	</div>
-	<div class='divmisdatos1' id='divOpcionesApariencia3' style='display:none'>
-	<p class='ptitulomisdatos'>Cambiar de Versión:</p>
-	<select class="inputTextMisDatos" id="inptAparienciaVersionUser"  >
-	<option value="1">V1.0</option>
-	<option value="2">V2.0</option>
-	</select>
-	<div style='text-align:right'>
-	<input type='button' value='Aplicar Cambios' class='btnMisDatos3' onclick='editar_apariencia_version("peticion","")' />
-	</div>
-	</div>
-	</div>	
-	</div>	
-	
-	<div class='divbienvenida1' id='divbienvenida' style='display:none;z-index:10'  >
-	<div class='divbienvenida2'>
-	<p class='pbienvenida1'>¡Bienvenido a la Nueva Versión <br> de Nuestro Portal! </p>
-	<div class='divbienvenida3'>
-	<img src='../es/src/logouds.jpeg' class='img_bienvenida1' />
-	<div class='divbienvenida4'>
-	<div style='height:160px'>
-	<p class='pbienvenida2'>
-	El portal ha sido actualizado pensando en la eficiencia, la comodidad del usuario y la mejora continua de los procesos institucionales. A continuación, te presentamos sus principales ventajas:<br><br>
-	• Facilidad y rapidez.<br>
-	• Mayor organización.<br>
-	• Notificaciones y recordatorios.<br>
-	• Nueva interfaz.<br>
-	</p>
-	</div>
-	<input class='btnBienvenida1' Type='button' value='Explorar' onclick='editar_ventana_bienvenida("peticion","")' />
-	</div>
-	</div>
-	</div>
-	</div>
-	
+<div class='divload' id='div_principal_info_carga' style='display:;z-index:10'  onclick='ocultarmensaje()'>
+<div>
+<img src='src/img/cargando.gif' class='imgload' />
+<p id='lbltitulomensaje_b' class='PtituloLoad'>Cargando..</p>
+</div>
+</div>
 
-	<div class='divload' id='div_principal_info_carga' style='display:;z-index:10'  onclick='ocultarmensaje()'>
-	<div>
-	<img src='../es/src/cargando.gif' class='imgload' />
-	<p id='lbltitulomensaje_b' class='PtituloLoad'>Cargando..</p>
-	</div>
-	</div>
-	
-	<div class='divprincipalalert1'  id='capa_informativa' style='display:none'  onclick='ocultarmensaje()'  >
-	<div class='divprincipalalert'>
-	<div>
-	<p id='ptituloinformativo' class='PtituloAlert2'>Titulo de la alerta</p>
-	<input class='btnAlert1' type='button' value='Cerrar'  onclick='ocultarmensaje()'/>
-	</div>
-	</div>
-	</div>
-	
-	</center>
-	
-	</body>
-	</html>
+<div class='divprincipalalert1'  id='capa_informativa' style='display:none'  onclick='ocultarmensaje()'  >
+<div class='divprincipalalert'>
+<div>
+<p id='ptituloinformativo' class='PtituloAlert2'>Titulo de la alerta</p>
+<input class='btnAlert1' type='button' value='Cerrar'  onclick='ocultarmensaje()'/>
+</div>
+</div>
+</div>
+
+</center>
+
+</body>
+</html>

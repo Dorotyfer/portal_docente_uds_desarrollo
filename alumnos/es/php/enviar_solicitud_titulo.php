@@ -457,7 +457,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	if($totalsaldo>0){
 	$paginasaldo='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/error.png" class="imglogitem1" />	
+	<img src="../es/src/img/error.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Deuda Actual: '.number_format($totalsaldo, 0, ',', '.').' Gs. </p>	
@@ -470,7 +470,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	}else{
 	$paginasaldo='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/correcto.png" class="imglogitem1" />	
+	<img src="../es/src/img/correcto.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Deuda Actual: 0 Gs. </p>	
@@ -480,7 +480,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	if($estadocatedras=="Pendiente"){
 	$paginacatedras='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/error.png" class="imglogitem1" />	
+	<img src="../es/src/img/error.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Catedras con calificaciones pendiente</p>	
@@ -493,7 +493,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	}else{
 	$paginacatedras='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/correcto.png" class="imglogitem1" />	
+	<img src="../es/src/img/correcto.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Catedras aprobados</p>	
@@ -503,7 +503,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	if($estadotesis=="Pendiente"){
 	$pagindocumento='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/error.png" class="imglogitem1" />	
+	<img src="../es/src/img/error.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Defensa de tesis pendiente</p>	
@@ -516,7 +516,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	}else{
 	$pagindocumento='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/correcto.png" class="imglogitem1" />	
+	<img src="../es/src/img/correcto.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Defensa de tesis aprobado</p>	
@@ -533,7 +533,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	if($controldocumentos=="Incompleto"){
 	$pagintesis='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/error.png" class="imglogitem1" />	
+	<img src="../es/src/img/error.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Falta presentar algunos documentos personales</p>	
@@ -546,7 +546,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	}else{
 	$pagintesis='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/correcto.png" class="imglogitem1" />	
+	<img src="../es/src/img/correcto.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Documentos personales presentados y aprobados</p>	
@@ -561,7 +561,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	$error="solicitudenviada";
 	$paginasolicitud='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/informativo.png" class="imglogitem1" />	
+	<img src="../es/src/img/informativo.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Usted ya ha enviado una solicitud, por favor aguarde la confirmación.</p>	
@@ -590,7 +590,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	if($dictamente==""){
 	$paginaconvalidacion1='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/error.png" class="imglogitem1" />	
+	<img src="../es/src/img/error.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Falta el Nro de Dictamen de la Convalidacion</p>	
@@ -601,7 +601,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	if($nroresolucion==""){
 	/*$paginaconvalidacion2='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/error.png" class="imglogitem1" />	
+	<img src="../es/src/img/error.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Falta el Nro de Resolucion de la Convalidacion</p>	
@@ -613,7 +613,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	if($saldoconvalidado>0){
 	$paginasaldoconvalidacion='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/error.png" class="imglogitem1" />	
+	<img src="../es/src/img/error.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Saldo en Convalidación: '.number_format($saldoconvalidado, 0, ',', '.').' Gs. </p>	
@@ -628,7 +628,7 @@ function obtener_control_criterios_solicitud_titulo($iddatos_alumnos_fk,$idlista
 	if($saldodeudaanterior>0){
 	$paginadeudaanterior='<div class="divobslogitem1">
 	<div class="divobslogitem2">
-	<img src="../es/src/error.png" class="imglogitem1" />	
+	<img src="../es/src/img/error.png" class="imglogitem1" />	
 	</div>
 	<div class="divobslogitem3">
 	<p class="ptitulologitem">Saldo en Deuda Anterior: '.number_format($saldodeudaanterior, 0, ',', '.').' Gs. </p>	

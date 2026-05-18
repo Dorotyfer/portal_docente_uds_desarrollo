@@ -1,0 +1,29 @@
+<div class='divForm1' id='divHistorialMisCalificaciones' style='display:none'>
+<div class='divForm2' style='width:1000px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Mis Calificaciones</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divHistorialMisCalificaciones","2")'/> 
+</td>
+</tr>	
+</table>
+<br>
+<table style='width:99%'>
+<tr>
+<td style='width:99%'>
+<select class="inputSelectForm" id="inptCarrerasBuscarHistorialMisCalificaciones" style='width:100%'   onchange='buscar_listado_catedras_mis_calificaciones("peticion","")'></select>
+</td>
+<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_listado_catedras_mis_calificaciones("peticion","")' />
+</td>
+</tr>
+</table>
+<br>
+<div class='divCalificaciones1' >
+<p class='PtituloCalificaciones1'>Listado de Catedras</p>
+<div class='divCalificaciones3' id='divlistadocatedracalificaciones'></div>
+</div>
+</div>	
+</div>	

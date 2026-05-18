@@ -1,0 +1,41 @@
+<div class='divForm1' id='divSolicitudesExamen' style='display:none'>
+<div class='divForm2' style='width:1000px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Solicitudes de Examenes</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSolicitudesExamen","2")'/> 
+</td>
+</table>
+<br>
+<table style='width:99%'>
+<tr>
+<td style='width:99%'>
+<select class="inputSelectForm" id="inptCarrerasSolicitudExamenes" style='width:100%'   onchange='buscar_catedras_solicitud_("")' ></select>
+</td>
+<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_catedras_solicitud_("")' />
+</td>
+</tr>
+</tr>
+</table>
+<div class="divbtnform" style="width:97%">
+<input id="btnOpcionesSolicitudesExamenes1" type="button" value="Enviar Solicitud" class="btnhistorialpago2" onclick="seleccionar_solicitudes_examenes(1)" style="width: 125px;" />
+<input id="btnOpcionesSolicitudesExamenes2" type="button" value="Solicitudes Enviadas" class="btnhistorialpago1" onclick="seleccionar_solicitudes_examenes(2)" style="width: 125px;" />
+</div>
+<div id="divopcionesolicitudesexamenes1" >
+<p class='ptitulosolicitudesexamenes1'>Catedras Disponibles</p>
+<div class='divsoliitudesexamenes1' id='divCatedrasSolicitudesExamenes'></div>
+<div class='divsoliitudesexamenes4'>
+<p class='ptitulosolicitudesexamenes4' id='pRegistroSeleccionadoSolicitudExamen'>0</p>
+<p class='ptitulosolicitudesexamenes5' id='pTotalSolicitudExamen' >A Pagar: 0</p>
+<input id='btnenviarsolicitudexamenes' type='button' value='Enviar Solicitud >>' class='btnSolicitudExamen1' onclick='enviar_solicitud_de_examen("peticion","")' />
+</div>
+</div>
+<div id="divopcionesolicitudesexamenes2" style="display: none;" >
+<p class='ptitulosolicitudesexamenes1'>Solicitudes Enviadas</p>
+<div class='divsoliitudesexamenes1' id='divCatedrasSolicitudesExamenesEnviadas'></div>
+</div>
+</div>	
+</div>	

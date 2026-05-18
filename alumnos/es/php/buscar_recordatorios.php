@@ -103,9 +103,9 @@ function recordatorios_solicitud_sustituvo_suficiencia($iddatos_alumnos){
 	
 	$titulo="Sobran ".$diasfaltante." días para realizar la solicitud en <b>".$catedra."</b>";	
 	$pagina.="<div class='divNotificaciones1'>
-	<div><img class='imgrecordatorio1' src='../es/src/solicitudesrecordatorio.png' /></div>
+	<div><img class='imgrecordatorio1' src='../es/src/img/solicitudesrecordatorio.png' /></div>
 	<div  class='divNotificaciones2'>".$titulo."</div>
-	<div><img class='imgrecordatorio2' src='../es/src/enlace.png' onclick='ver_cerrar_solicitudes_examenes(1)'  /></div>
+	<div><img class='imgrecordatorio2' src='../es/src/img/enlace.png' onclick='ver_cerrar_solicitudes_examenes(1)'  /></div>
 	</div>";
 	}
 	}
@@ -184,9 +184,9 @@ function recordatorios_ampliacion_plazo($iddatos_alumnos){
 	
 	$titulo="Sobran ".$diasfaltante." días para el examen en <b>".$catedra." </b> ";	
 	$pagina.="<div class='divNotificaciones1'>
-	<div><img class='imgrecordatorio1' src='../es/src/solicitudesrecordatorio.png' /></div>
+	<div><img class='imgrecordatorio1' src='../es/src/img/solicitudesrecordatorio.png' /></div>
 	<div  class='divNotificaciones2'>".$titulo."</div>
-	<div style='display:none'><img class='imgrecordatorio2' src='../es/src/enlace.png' onclick='ver_cerrar_solicitudes_academicas(1)'  /></div>
+	<div style='display:none'><img class='imgrecordatorio2' src='../es/src/img/enlace.png' onclick='ver_cerrar_solicitudes_academicas(1)'  /></div>
 	<div><img id='".$url_m_."' class='imgrecordatorio2' src='../ms/src/enlace.png' onclick='ir_al_moodle(this)'  /></div>
 	</div>";
 	}
@@ -257,9 +257,9 @@ function recordatorios_examenes_ordinario($iddatos_alumnos){
 	
 	$titulo="<b>".$catedra." </b> (".$tipoactividad.")</b>";	
 	$pagina.="<div class='divNotificaciones1'>
-	<div><img class='imgrecordatorio1' src='../es/src/examenes.png' /></div>
+	<div><img class='imgrecordatorio1' src='../es/src/img/examenes.png' /></div>
 	<div  class='divNotificaciones2'>".$titulo."</div>
-	<div><img id='".$url_m_."' class='imgrecordatorio2' src='../es/src/enlace.png' onclick='ir_al_moodle(this)'  /></div>
+	<div><img id='".$url_m_."' class='imgrecordatorio2' src='../es/src/img/enlace.png' onclick='ir_al_moodle(this)'  /></div>
 	</div>";
 	}
 	}
@@ -346,11 +346,11 @@ function buscar_recordatorios_administrativos($iddatos_alumnos){
 	if($ctrlcarreras==""){
 	$saldomatricula=buscar_datos_aranceles_("1",$anho,$curso,$semestre,$idmatriculacion,$idlistado_ofertas_academica,$idconvocatoriafk,$iddatos_alumnos_fk,$cod_arancel_fk,"");
 	if($saldomatricula>0){
-	$pagina.="<div  class='divNotificaciones1'><div><img class='imgrecordatorio1' src='../es/src/deudarecordatorio.png' /></div><div  class='divNotificaciones2'>Saldo Pendiente en Matricula de <b>".number_format($saldomatricula,'0',',','.')." Gs.</b> - ".$ofertaacademicaname."</div></div>";
+	$pagina.="<div  class='divNotificaciones1'><div><img class='imgrecordatorio1' src='../es/src/img/deudarecordatorio.png' /></div><div  class='divNotificaciones2'>Saldo Pendiente en Matricula de <b>".number_format($saldomatricula,'0',',','.')." Gs.</b> - ".$ofertaacademicaname."</div></div>";
 	}
 	$saldocuota=buscar_datos_aranceles_("2",$anho,$curso,$semestre,$idmatriculacion,$idlistado_ofertas_academica,$idconvocatoriafk,$iddatos_alumnos_fk,$cod_arancel_fk,"");
 	if($saldocuota>0){
-	$pagina.="<div  class='divNotificaciones1'><div><img class='imgrecordatorio1' src='../es/src/deudarecordatorio.png' /></div><div  class='divNotificaciones2'>Saldo Pendiente en Cuota de <b>".number_format($saldocuota,'0',',','.')." Gs.</b> - ".$ofertaacademicaname."</div></div>";
+	$pagina.="<div  class='divNotificaciones1'><div><img class='imgrecordatorio1' src='../es/src/img/deudarecordatorio.png' /></div><div  class='divNotificaciones2'>Saldo Pendiente en Cuota de <b>".number_format($saldocuota,'0',',','.')." Gs.</b> - ".$ofertaacademicaname."</div></div>";
 	}
 	}
 	}
@@ -427,9 +427,9 @@ function clases_de_hoy($iddatos_alumnos){
 	}
 	
 	$pagina.="<div class='divNotificaciones1'>
-	<div><img class='imgrecordatorio1' src='../es/src/calendariorecordatorio.png' /></div>
+	<div><img class='imgrecordatorio1' src='../es/src/img/calendariorecordatorio.png' /></div>
 	<div  class='divNotificaciones2'>Hoy a las ".$hora_inicio."hs.  -  <b>".$catedra."</b></div>
-	<div><img id='".$url_m_."' class='imgrecordatorio2' src='../es/src/enlace.png' onclick='ir_al_moodle(this)'  /></div>
+	<div><img id='".$url_m_."' class='imgrecordatorio2' src='../es/src/img/enlace.png' onclick='ir_al_moodle(this)'  /></div>
 	</div>";
 	}
 	}

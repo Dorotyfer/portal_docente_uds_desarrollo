@@ -190,7 +190,7 @@ function calendario_clase($iddatos_alumnos,$idlistado_ofertas_academica){
 	$idconvocatoriafk=utf8_encode($valor['idconvocatoriafk']);
 	$anho=utf8_encode($valor['anho']);
 	$paginaestemes.="<div class='divCalendario2'>
-	<div><img src='../es/src/flecha.png' class='imgcalendario1' /></div>
+	<div><img src='../es/src/img/flecha.png' class='imgcalendario1' /></div>
 	<div style='width:99%'><p class='PtituloCalendario2'>".ucfirst(strtolower($catedra))."</p></div>
 	<div><input name='$catedra' id='$idmatriculacionasignatura' type='button' value='Ver Calendario' class='btnCalendario1' onclick='ver_detalle_calendario(this)' /></div>
 	</div>";
@@ -243,7 +243,7 @@ function calendario_clase($iddatos_alumnos,$idlistado_ofertas_academica){
 	$idconvocatoriafk=utf8_encode($valor['idconvocatoriafk']);
 	$anho=utf8_encode($valor['anho']);
 	$paginaproximos.="<div class='divCalendario2'>
-	<div><img src='../es/src/flecha.png' class='imgcalendario1' /></div>
+	<div><img src='../es/src/img/flecha.png' class='imgcalendario1' /></div>
 	<div style='width:99%'><p class='PtituloCalendario2'>".ucfirst(strtolower($catedra))."</p></div>
 	<div><input name='$catedra' id='$idmatriculacionasignatura' type='button' value='Ver Calendario' class='btnCalendario1'  onclick='ver_detalle_calendario(this)' /></div>
 	</div>";
@@ -308,7 +308,7 @@ function calendario_clase_historico($iddatos_alumnos,$idlistado_ofertas_academic
 	$idconvocatoriafk=utf8_encode($valor['idconvocatoriafk']);
 	$anho=utf8_encode($valor['anho']);
 	$paginahistorico.="<div class='divCalendario2'>
-	<div><img src='../es/src/flecha.png' class='imgcalendario1' /></div>
+	<div><img src='../es/src/img/flecha.png' class='imgcalendario1' /></div>
 	<div style='width:99%'><p class='PtituloCalendario2'>".ucfirst(strtolower($catedra))." - (".$mes." / ".$anhocalendario.")</p></div>
 	<div><input name='$catedra' id='$idmatriculacionasignatura' type='button' value='Ver Calendario' class='btnCalendario1' onclick='ver_detalle_calendario(this)' /></div>
 	</div>";

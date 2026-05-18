@@ -126,16 +126,16 @@ function facturas_confirmadas($id_alumnos,$idlistado_ofertas_academica)
 	from facturacion_electronica where idcobranzas_fk='$idcobranzas' and estado='Activo' and proceso='Aprobado' order by idfacturacion_electronica desc limit 1";
 	$idfacturaelectronica=query_select_atributo_return_($sql_control,"idfacturacion_electronica");	
 	if($idfacturaelectronica!=""){
-	$img_="<img onclick='generar_pdf_factura(this)' id='$idcobranzas'class='imghistorialpagos2' src='../es/src/descargar.png' />";
+	$img_="<img onclick='generar_pdf_factura(this)' id='$idcobranzas'class='imghistorialpagos2' src='../es/src/img/descargar.png' />";
 	}else{
-	$img_="<img class='imghistorialpagos2' style='background-color: #ccc;' src='../es/src/descargar.png' />";
+	$img_="<img class='imghistorialpagos2' style='background-color: #ccc;' src='../es/src/img/descargar.png' />";
 	}
 	}
 	if($tipofacturacion=="Factura Fisica"){
 	$img_="-";
 	}
 	$pagina.=$ptituloanho."<div class='divhistorialpagos3'>
-	<div><img src='../es/src/facturas.png' class='imghistorialpagos1'></div>
+	<div><img src='../es/src/img/facturas.png' class='imghistorialpagos1'></div>
 	<div><p class='ptitulohistorialpago7'>".$nrofactura."</p></div>
 	<div style='width:99%'><p class='ptitulohistorialpago4'>".$tituloarancel."</p></div>
 	<div><p class='ptitulohistorialpago5'>".number_format($total,'0',',','.')." Gs.</p></div>
@@ -206,7 +206,7 @@ function pendiente_de_confirmar_factura($id_alumnos,$idlistado_ofertas_academica
 
 	$img_="-";
 	$pagina.=$ptituloanho."<div class='divhistorialpagos3'>
-	<div><img src='../es/src/facturas.png' class='imghistorialpagos1'></div>
+	<div><img src='../es/src/img/facturas.png' class='imghistorialpagos1'></div>
 	<div><p class='ptitulohistorialpago7'>".$nrofactura."</p></div>
 	<div style='width:99%'><p class='ptitulohistorialpago4'>".$tituloarancel."</p></div>
 	<div><p class='ptitulohistorialpago5'>".number_format($total,'0',',','.')." Gs.</p></div>
@@ -289,7 +289,7 @@ function pendiente_a_confirmar_pagos($id_alumnos,$idlistado_ofertas_academica)
 	$tituloarancel=$descripcion;
 	$img_="-";
 	$pagina.=$ptitulotipo."<div class='divhistorialpagos3'>
-	<div><img src='../es/src/pendiente_pago.png' class='imghistorialpagos1'></div>
+	<div><img src='../es/src/img/pendiente_pago.png' class='imghistorialpagos1'></div>
 	<div><p class='ptitulohistorialpago7'>".$metodopago."</p></div>
 	<div style='width:99%'><p class='ptitulohistorialpago4'>".$tituloarancel."</p></div>
 	<div><p class='ptitulohistorialpago5'>".number_format($monto,'0',',','.')." Gs.</p></div>
@@ -363,7 +363,7 @@ function pendiente_a_confirmar_pagos($id_alumnos,$idlistado_ofertas_academica)
 	$tituloarancel=$detalles;
 	$img_="-";
 	$pagina.=$ptitulotipo."<div class='divhistorialpagos3'>
-	<div><img src='../es/src/pendiente_pago.png' class='imghistorialpagos1'></div>
+	<div><img src='../es/src/img/pendiente_pago.png' class='imghistorialpagos1'></div>
 	<div><p class='ptitulohistorialpago7'>".$trx."</p></div>
 	<div style='width:99%'><p class='ptitulohistorialpago4'>".$tituloarancel."</p></div>
 	<div><p class='ptitulohistorialpago5'>".number_format($monto,'0',',','.')." Gs.</p></div>
@@ -435,7 +435,7 @@ function facturas_normalizadas($id_alumnos,$idlistado_ofertas_academica)
 	if($nrofactura!="")
 	$totalpagado=$totalpagado+$total;
 	$pagina.="	<div class='divhistorialpagos3'>
-	<div><img src='../es/src/facturas.png' class='imghistorialpagos1'></div>
+	<div><img src='../es/src/img/facturas.png' class='imghistorialpagos1'></div>
 	<div><p class='ptitulohistorialpago5'>".$nrofactura."</p></div>
 	<div style='width:99%'><p class='ptitulohistorialpago4'>".$arancel_name."</p></div>
 	<div><p class='ptitulohistorialpago5'>".number_format($total,'0',',','.')." Gs.</p></div>

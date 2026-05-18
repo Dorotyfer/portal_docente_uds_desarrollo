@@ -1,0 +1,171 @@
+<div class='divForm1' id='divSolicitudesAcademicas' style='display:none'>
+<div class='divForm2' style='width:1000px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Solicitudes Academicas</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSolicitudesAcademicas","2")'/> 
+</td>
+</tr>	
+</table>
+<br>
+<table style='width:99%'>
+<tr>
+<td style='width:99%'>
+<select class="inputSelectForm" id="inptCarrerasSolicitudesAcademicas" style='width:100%'></select>
+</td>
+</tr>
+</table>
+<br>
+<div class='divSolicitudesAcademicas1' >
+<p class='PtituloSolicitudesAcademicas1'>Tipo de Solicitud</p>
+<div class='divSolicitudesAcademicas2'>
+<div><img src='../es/src/img/flecha.png' class='imgsolicitudesacademicas1' /></div>
+<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Corrección de Tareas</p></div>
+<div><input value='Listado Catedras' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","1")' /></div>
+</div>
+<div class='divSolicitudesAcademicas2'>
+<div><img src='../es/src/img/flecha.png' class='imgsolicitudesacademicas1' /></div>
+<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Verificación de Calificaciones</p></div>
+<div><input value='Listado Catedras' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","2")'  /></div>
+</div>
+<div class='divSolicitudesAcademicas2'>
+<div><img src='../es/src/img/flecha.png' class='imgsolicitudesacademicas1' /></div>
+<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Solicitud de Recuperatoria</p></div>
+<div><input value='Listado Catedras' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","3")'  /></div>
+</div>
+<div class='divSolicitudesAcademicas2'>
+<div><img src='../es/src/img/flecha.png' class='imgsolicitudesacademicas1' /></div>
+<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Solicitud de Titulo</p></div>
+<div><input value='Solicitar Titulo' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","4")'  /></div>
+</div>
+<div class='divSolicitudesAcademicas2' style='display:none' >
+<div><img src='../es/src/img/flecha.png' class='imgsolicitudesacademicas1' /></div>
+<div style='width:99%'><p class='PtituloSolicitudesAcademicas2'>Solicitud de Certificado de Estudio</p></div>
+<div><input value='Solicitar Certificado' type='button' class='btnSolicitudesAcademicas1' onclick='ver_ventana_catedras_solicitudes_academicas("1","5")'  /></div>
+</div>
+</div>
+</div>	
+</div>	
+
+<div class='divForm1' id='divListadoCatedrasSolicitudesAcademicas' style='display:none'>
+<div class='divForm2' style='width:1000px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Seleccionar Catedras</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divListadoCatedrasSolicitudesAcademicas","2")'/> 
+</td>
+</tr>	
+</table>
+<br>
+<p id='pTituloSolicitudesAcademicas' class='PtituloSolicitudesAcademicas3' >CATEDRAS DISPONIBLES</p>
+<div id='divopcionsolicitudacademica1' style='display:'>
+<div class='divSolicitudesAcademicas4' id='divRegistroListadoCatedrasSolicitudesAcademicas'></div>
+<div style='width:100%;text-align:right'>
+<input id='btnSiguienteSolicitudAcademica' type='button' value='Siguiente >>' class='btnSolicitudesAcademicas2' onclick='siguiente_listado_catedras_solicitudes_academicas()' />
+</div>
+</div>
+<div id='divopcionsolicitudacademica2' style='display:none'>
+<div class='divSolicitudesAcademicas5'>
+<p class='PtituloSolicitudesAcademicas6'>Observación de la solicitud</p>
+<textarea class='textaresolicitudesacademica1' id='inpObservacionSolicitudesAcademicas' ></textarea>
+</div>
+<div style='width:100%;text-align:right'>
+<input type='button' value='<< Volver atras ' class='btnSolicitudesAcademicas2' onclick='anterior_listado_catedras_solicitudes_academicas()' />
+<input type='button' value='Enviar Solicitud' class='btnSolicitudesAcademicas3' onclick='enviar_solicitudes_academicos_()' />
+</div>
+</div>
+<br>
+</div>	
+</div>	
+
+<div class='divForm1' id='divSolicitudesCertificadodeEstudio' style='display:none'>
+<div class='divForm2' style='width:600px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1' id='pTituloSolicitudescertificado'></p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSolicitudesCertificadodeEstudio","2")'/> 
+</td>
+</tr>	
+</table>
+<br>
+<div>
+<div class='divSolicitudesAcademicas5'>
+<p class='ptitulopagoonline9'>Oferta Academica:</p>
+<input id='inptArancelSolicitudCertificado' type='text' class='inputTextPagoOnline2' disabled />
+<p class='ptitulopagoonline9'>Certificado:</p>
+<select onchange="obtener_precio_de_certificado_de_estudios();" class="inputSelectForm" id="inptTipoCertificadoSolicitudCertificado" style='width:100%' ></select>
+<p class='ptitulopagoonline9'>Costo del Certificado:</p>
+<input id='inptCostoArancelSolicitudCertificado' type='text' class='inputTextPagoOnline2' disabled />
+</div>
+<p id='p_mensaje_informativa_solicitud_certificado' class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 72hs despues del pago.</p>
+<div style='width:94%;text-align:right'>
+<input id='btn_mensaje_informativa_solicitud_certificado_1'  type="button" value="Enviar Solicitud" class="btnSolicitudesAcademicas3" onclick="enviar_solicitudes_academicos_()">
+<input id='btn_mensaje_informativa_solicitud_certificado_2'  type="button" value="Contactar con un asistente" class="btnSolicitudesAcademicas3" onclick="contactar_con_asistente()" style='display:none;width:170px;'>
+</div>
+</div>	
+</div>
+</div>
+
+<div class='divForm1' id='divSolicitudesTitulos' style='display:none'>
+<div class='divForm2' style='width:600px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1' id='pTituloSolicitudestitulo'></p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSolicitudesTitulos","2")'/> 
+</td>
+</tr>	
+</table>
+<br>
+
+<div>
+<div class='divSolicitudesAcademicas5'>
+<p class='PtituloSolicitudesAcademicas6'>Oferta Academica:</p>
+<input id='inptArancelSolicitudTitulo' type='text' class='inputTextPagoOnline2' disabled />
+<br>
+<br>
+<p class='PtituloSolicitudesAcademicas6'>Info de Solicitud:</p>
+<div id="divlogitemsolicitudtitulo"></div>
+</div>
+<p id='p_mensaje_informativa_solicitud_titulo' class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 72hs.</p>
+<div style='width:95%;text-align:right' id='divbtnenviarsolicitudtitulo1'>
+<input   type="button" value="Enviar Solicitud" class="btnSolicitudesAcademicas3" onclick="enviar_solicitudes_academicos_()"> 
+</div>
+<div style='width:95%;text-align:right' id='divbtnenviarsolicitudtitulo2' style='display:none'>
+<input style="width: 160px;" type="button" value="Contactar con un asistente" class="btnSolicitudesAcademicas3" onclick="contactar_con_asistente()"> 
+</div>
+</div>	
+</div>
+</div>
+
+<div class='divForm1' id='divConsultarLogSolicituTitulo' style='display:none'>
+<div class='divForm2' style='width:600px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Consultar Datos</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divConsultarLogSolicituTitulo","2")'/> 
+</td>
+</tr>	
+</table>
+<br>
+<p class='ptitulologitem3' id="pTituloConsultarLogTitulos">Datos administrativos</p>
+<div class='divobslogitem5' id='divConsultaInfoLog1' style="display: none;"></div>
+<div class='divobslogitem5' id='divConsultaInfoLog2' style="display: none;"></div>
+<div class='divobslogitem5' id='divConsultaInfoLog3' style="display: none;"></div>
+<div class='divobslogitem5' id='divConsultaInfoLog4' style="display: none;"></div>
+</div>	
+</div>	

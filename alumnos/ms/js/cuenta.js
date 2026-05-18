@@ -2129,7 +2129,10 @@ function editar_apariencia_version(fn,datos_return,data_) {
 function cambiar_version_apariencia(){
 	var v=value_("inptAparienciaVersionUser")
 	if(v=="1"){
-	window.location="/alumnos/m/cuenta.html?p="+passuser+"&q="+userid;
+		var isCuenta = window.location.pathname.indexOf("cuenta.html") !== -1;
+		if(!isCuenta) {
+			window.location="cuenta.html?p="+passuser+"&q="+userid;
+		}
 	}
 }
 

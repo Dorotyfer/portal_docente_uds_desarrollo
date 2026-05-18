@@ -120,7 +120,7 @@ function buscar_catedras_homolagadas($curso,$semestre,$idcarrera,$idmatriculacio
 	if($calificacion=="2" || $calificacion=="3" || $calificacion=="4" || $calificacion=="5"){
 	$Pcalificacion="<p class='PtituloCalificaciones4'  style='background-color: #ffc107;'   >Aprobado (".$calificacion.")</p>";
 	$pagina.="<div class='divCalificaciones2'>
-	<div><img src='../es/src/flecha.png' class='imgcalificaciones1' /></div>
+	<div><img src='../es/src/img/flecha.png' class='imgcalificaciones1' /></div>
 	<div style='width:99%'><p class='PtituloCalificaciones2'>".ucfirst(strtolower($catedra))."</p></div>
 	<div><p class='PtituloCalificaciones3'   >--</p></div>
 	<div>".$Pcalificacion."</div>
@@ -157,7 +157,7 @@ function buscar_catedras_convalidaciones($curso,$semestre,$idcarrera,$idmatricul
 	if($calificacion=="2" || $calificacion=="3" || $calificacion=="4" || $calificacion=="5"){
 	$Pcalificacion="<p class='PtituloCalificaciones4'  style='background-color: #ffc107;'   >Aprobado (".$calificacion.")</p>";
 	$pagina.="<div class='divCalificaciones2'>
-	<div><img src='../es/src/flecha.png' class='imgcalificaciones1' /></div>
+	<div><img src='../es/src/img/flecha.png' class='imgcalificaciones1' /></div>
 	<div style='width:99%'><p class='PtituloCalificaciones2'>".ucfirst(strtolower($catedra))."</p></div>
 	<div><p class='PtituloCalificaciones3'   >--</p></div>
 	<div>".$Pcalificacion."</div>
@@ -295,7 +295,7 @@ function buscar_catedras_con_calificaciones($idofertaacademica,$idmatriculacion)
 	$PtotalPuntos="<p class='PtituloCalificaciones3'   >".$totalpuntos." ".$porcentaje1."</p>";	
 	if($calificacion!=""){
 	$pagina.="<div class='divCalificaciones2'>
-	<div><img src='../es/src/flecha.png' class='imgcalificaciones1' /></div>
+	<div><img src='../es/src/img/flecha.png' class='imgcalificaciones1' /></div>
 	<div style='width:99%'><p class='PtituloCalificaciones2'>".ucfirst(strtolower($catedra))."</p></div>
 	<div>".$PtotalPuntos."</div>
 	<div>".$Pcalificacion."</div>

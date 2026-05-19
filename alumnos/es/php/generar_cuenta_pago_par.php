@@ -71,7 +71,7 @@ function verificar($operacion)
 }
 
 function generar_cuenta_pago_par($monto,$descuento,$total,$porcentaje,$idmatricula,$idarancel,$descripcion,$metodopago,$idFormaPago,$idsolicitudevaluacion,$tipodescuento,$idlistadocatedra){
-	
+	$iddescuentoasignado="";
 		
 	$data_=obtener_datos_del_alumno($idmatricula);
 		
@@ -99,6 +99,7 @@ function generar_cuenta_pago_par($monto,$descuento,$total,$porcentaje,$idmatricu
 	$fecha = date('Y-m-d', time()); 
 	$fechavencimiento = date('Y-m-d 00:00:00', time()); 
 	$comision=$total-$monto;
+  
 	$sql_insert_update="Insert into orden_pedido_pago_par (fecha, estado_registro, estado_pedido, monto, comisionpor, comision, total, descripcion , idmatriculacionfk, idarancelesfk, fechainser , fechavencimiento, metodopago,estado_pago,iddescuentofk,descuentoaplicado,idsolicitudevaluacion,tipodescuento,idlistadocatedraepa)
 	values('$fecha', 'En curso', 'En curso', '$monto', '$porcentaje', '$comision', '$total', '$descripcion', '$idmatricula', '$idarancel', '$fecha_inser_edit' , '$fechavencimiento','$metodopago','Pendiente','$iddescuentoasignado','$descuento','$idsolicitudevaluacion','$tipodescuento','$idlistadocatedra')";
 	query_insert_update_delete("",$sql_insert_update,"Null");

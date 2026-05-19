@@ -168,14 +168,14 @@ function buscar_aranceles_disponibles($tipo_arancel,$codcarrera,$idalumnos)
 {
 	$pagina='';
 	
-	$sql_select= "Select  mtr.idmatriculacion,oftr.semestre_anho, mtr.iddatos_alumnos_fk, mtr.idofertas_disponibles_fk,lto.descripcion as ofertaacademicaname, dta.telef, dta.whatsapp, dta.correo, dta.direccion, dta.ciudad, dta.documento, concat(dta.nombre,' ',dta.apellido) as nombreapellido, oftr.curso, oftr.semestre, oftr.turno, oftr.seccion, oftr.anho, mtr.estado,mtr.anhomalla, ltc.nombre as convocatoria, sc.nombre as sucursal, lcp.nombre as captadorname, mtr.estadoacademico, oftr.idconvocatoriafk, oftr.categoria, oftr.ofertas_academica_fk, oftr.cod_arancel_fk
+	$sql_select= "Select  oftr.idconvocatoria_administrativa_fk, mtr.idmatriculacion,oftr.semestre_anho, mtr.iddatos_alumnos_fk, mtr.idofertas_disponibles_fk,lto.descripcion as ofertaacademicaname, dta.telef, dta.whatsapp, dta.correo, dta.direccion, dta.ciudad, dta.documento, concat(dta.nombre,' ',dta.apellido) as nombreapellido, oftr.curso, oftr.semestre, oftr.turno, oftr.seccion, oftr.anho, mtr.estado,mtr.anhomalla, ltc.nombre as convocatoria, sc.nombre as sucursal, lcp.nombre as captadorname, mtr.estadoacademico, oftr.idconvocatoriafk, oftr.categoria, oftr.ofertas_academica_fk, oftr.cod_arancel_fk
 	from matriculacion mtr inner join datos_alumnos dta  on dta.iddatos_alumnos=mtr.iddatos_alumnos_fk
 	inner join ofertas_academicas_disponibles oftr on oftr.idofertas_disponibles=mtr.idofertas_disponibles_fk
 	inner join listado_ofertas_academica lto on lto.idlistado_ofertas_academica=oftr.ofertas_academica_fk
 	inner join listado_convocatoria ltc on ltc.idlistado_convocatoria=oftr.idconvocatoriafk
 	inner join listado_de_sucursales sc on sc.idlistado_de_sucursales=mtr.idsucursalesfk
 	inner join listado_captador lcp on lcp.idlistado_captador=mtr.idcaptadorfk
-	where mtr.estadoacademico in ('Matriculado','Pre-Inscripto') and mtr.origenmatriculacion in ('Recursante','Regular','Convalidado','Homologado') and  mtr.estado='Activo' and mtr.iddatos_alumnos_fk='".$idalumnos."' and lto.idlistado_ofertas_academica='".$codcarrera."' and oftr.anho>=2024  order by oftr.anho desc  ";
+	where mtr.estadoacademico in ('Matriculado','Pre-Inscripto') and mtr.origenmatriculacion in ('Recursante','Regular','Convalidado') and  mtr.estado='Activo' and mtr.iddatos_alumnos_fk='".$idalumnos."' and lto.idlistado_ofertas_academica='".$codcarrera."' and oftr.anho>=2024  order by oftr.anho desc  ";
 	$result=query_select_($sql_select);
     $valor= mysqli_num_rows($result);
     $totalresultado= $valor;
@@ -212,6 +212,7 @@ function buscar_aranceles_disponibles($tipo_arancel,$codcarrera,$idalumnos)
 	$direccion=utf8_encode($valor['direccion']);
 	$ciudad=utf8_encode($valor['ciudad']);	
 	$ofertas_academica_fk=utf8_encode($valor['ofertas_academica_fk']);	
+	$idconvocatoria_administrativa_fk=utf8_encode($valor['idconvocatoria_administrativa_fk']);	
 	$cod_arancel_fk=utf8_encode($valor['cod_arancel_fk']);	
 	$ptituloanho="";
 	$p_="";
@@ -220,22 +221,22 @@ function buscar_aranceles_disponibles($tipo_arancel,$codcarrera,$idalumnos)
 	$controlanho=$anho;
 	}
 	if($tipo_arancel=="Matricula"){
-	$p_=obtener_datos_del_arancel("1","Especifico",$ofertas_academica_fk,$anho,$anhomalla,$curso,$semestre,$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk);	
+	$p_=obtener_datos_del_arancel("1","Especifico",$ofertas_academica_fk,$anho,$anhomalla,$curso,$semestre,$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk,$idconvocatoria_administrativa_fk);	
 	}
 	
 	if($tipo_arancel=="Cuota"){
-	$p_=obtener_datos_del_arancel("2","Especifico",$ofertas_academica_fk,$anho,$anhomalla,$curso,$semestre,$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk);
+	$p_=obtener_datos_del_arancel("2","Especifico",$ofertas_academica_fk,$anho,$anhomalla,$curso,$semestre,$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk,$idconvocatoria_administrativa_fk);
 	}
 
 	if($tipo_arancel=="Epa"){
-	$p_=obtener_datos_del_arancel("62","Especifico",$ofertas_academica_fk,$anho,$anhomalla,$curso,$semestre,$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk);
+	$p_=obtener_datos_del_arancel("62","Especifico",$ofertas_academica_fk,$anho,$anhomalla,$curso,$semestre,$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk,$idconvocatoria_administrativa_fk);
 	}
 	
 	if($tipo_arancel=="Otros"){
 		
-	$p_.=obtener_datos_del_arancel("33,51,50,39,46,45,44,40,17,38,36,41,35,16,6,53,56,66,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,73,96","Especifico",$ofertas_academica_fk,$anho,$anhomalla,$curso,$semestre,$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk);
+	$p_.=obtener_datos_del_arancel("33,51,50,39,46,45,44,40,17,38,36,41,35,16,6,53,56,66,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,73,96","Especifico",$ofertas_academica_fk,$anho,$anhomalla,$curso,$semestre,$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk,$idconvocatoria_administrativa_fk);
 	
-	$p_.=obtener_datos_del_arancel("42,43,20,23","Generales",$ofertas_academica_fk,$anho,"",$curso,"",$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk);
+	$p_.=obtener_datos_del_arancel("42,43,20,23","Generales",$ofertas_academica_fk,$anho,"",$curso,"",$idmatriculacion,$idconvocatoriafk,$categoria,$cod_arancel_fk,$idconvocatoria_administrativa_fk);
 	
 	$p_.=obtener_datos_arancel_evaluacion("31,32,101",$idmatriculacion,$anho,$curso);
 		
@@ -399,7 +400,7 @@ function obtener_datos_arancel_solicitudes_certifiado($listadoarancel,$iddatos_a
 	return $pagina;
 
 }
-function obtener_datos_del_arancel($idarancel,$tipo,$ofertas_academica_fk,$anho,$anhomalla,$cursofiltro,$semestre,$idmatriculacion_fk,$idConvocatoria,$categoria,$cod_arancel_fk){
+function obtener_datos_del_arancel($idarancel,$tipo,$ofertas_academica_fk,$anho,$anhomalla,$cursofiltro,$semestre,$idmatriculacion_fk,$idConvocatoria,$categoria,$cod_arancel_fk,$idconvocatoria_administrativa_fk){
 
 	$pagina='';
 	$condiciontipo="";
@@ -437,16 +438,19 @@ function obtener_datos_del_arancel($idarancel,$tipo,$ofertas_academica_fk,$anho,
 	$condicionidarancel=" and ar.idlistado_aranceles_fk in (".$idarancel.") ";
 	}
 	
+
+	
 	if($tipo=="Generales"){
 	$condicioncurso="";
 	$condicionsemestre="";
 	}
 		
 	$sql_select= "Select ar.idaranceles, ar.curso, ar.semestre, ar.monto, ar.cantidad, ar.tipo, ar.anho, ar.total, ar.estado, ar.categoria, ar.idlistado_aranceles_fk, ar.ofertas_academica_fk, lsa.descripcion as ofertaacademica_name,ls.descripcion as arancel_name,lsa.tipo as tipocarrera,  ls.codigo as codigoarancel
-	from aranceles ar inner join listado_aranceles ls on ls.idlistado_aranceles=ar.idlistado_aranceles_fk
+	from aranceles ar 
+ inner join listado_aranceles ls on ls.idlistado_aranceles=ar.idlistado_aranceles_fk
 	inner join listado_ofertas_academica lsa on lsa.idlistado_ofertas_academica=ar.ofertas_academica_fk
 	inner join listado_codigo_arancel lc on lc.idcodigo_arancel=ar.idcodigo_arancel_fk
-	where ar.estado='Activo' and ar.arancelvisible='si' ".$condicioncodarancel.$condiciontipo.$condicionofertaacademica.$condicionanho.$condicioncurso.$condicionsemestre.$condicioncategoria.$condicionidarancel." order by  ar.idaranceles asc ";
+	where ar.estado='Activo' and ar.arancelvisible='si' and ar.convocatoriafk='".$idconvocatoria_administrativa_fk."' ".$condicioncodarancel.$condiciontipo.$condicionofertaacademica.$condicionanho.$condicioncurso.$condicionsemestre.$condicioncategoria.$condicionidarancel." order by  ar.idaranceles asc ";
 
 	
 	$result=query_select_($sql_select);
@@ -787,7 +791,7 @@ function buscar_nro_catedras_config_epa($curso,$semestre,$oferta_academica){
 	return $valor;
 }
 function obtener_datos_deuda_anterior($idCarrera,$idmatriculacion){
-	
+	$totalsaldo=0;
 	$data_=obtener_datos_del_matriculado($idmatriculacion);
 	$idAlumno=$data_["iddatos_alumnos_fk"];
 	$curso=$data_["curso"];
@@ -802,6 +806,8 @@ function obtener_datos_deuda_anterior($idCarrera,$idmatriculacion){
 	inner join ofertas_academicas_disponibles oft on oft.idofertas_disponibles=mt.idofertas_disponibles_fk
 	where cr.estado='Activo' and dt.estado='Activo' and  mt.iddatos_alumnos_fk='$idAlumno' and oft.ofertas_academica_fk='$idCarrera' and dt.idaranceles_fk='-6' ";
 	$total_pagado_ = query_select_atributo_return_($query_, "pagado");
+ $totalarancel = floatval($totalarancel ?? 0);
+$total_pagado_ = floatval($total_pagado_ ?? 0);
 	$totalsaldo=$totalarancel-$total_pagado_;
 	$descuentoaplido=0;
 	$idaranceles="-6";
@@ -844,7 +850,7 @@ function obtener_datos_deuda_anterior($idCarrera,$idmatriculacion){
 }
 
 function obtener_datos_convalidacion($idCarrera,$idmatriculacion){
-	
+	$totalsaldo=0;
 	$data_=obtener_datos_del_matriculado($idmatriculacion);
 	$idAlumno=$data_["iddatos_alumnos_fk"];	
 	$curso=$data_["curso"];	
@@ -859,6 +865,8 @@ function obtener_datos_convalidacion($idCarrera,$idmatriculacion){
 	inner join ofertas_academicas_disponibles oft on oft.idofertas_disponibles=mt.idofertas_disponibles_fk
 	where cr.estado='Activo' and dt.estado='Activo' and  mt.iddatos_alumnos_fk='$idAlumno' and oft.ofertas_academica_fk='$idCarrera' and dt.idaranceles_fk='-5' ";
 	$total_pagado_ = query_select_atributo_return_($query_, "pagado");
+  $totalarancel = floatval($totalarancel ?? 0);
+ $total_pagado_ = floatval($total_pagado_ ?? 0);
 	$totalsaldo=$totalarancel-$total_pagado_;	
 	
 	$descuentoaplido=0;
@@ -1304,9 +1312,12 @@ function buscar_total_pagado_($idmatriculacion_fk,$idaranceles_fk){
 	}
 	}
 	$pagado_facturacion=$pagado_facturacion-$totalnormalizacion;
-	
+	$normalizacion=0;
 	$normalizacion=obtener_normalizacion_pagos( $idmatriculacion_fk, $idaranceles_fk);
-	
+	$pagado_pagopar = floatval($pagado_pagopar ?? 0);
+$pagado_facturacion = floatval($pagado_facturacion ?? 0);
+$normalizacion = floatval($normalizacion ?? 0);
+
 	$pagado=$pagado_pagopar+$pagado_facturacion+$normalizacion;
 	return $pagado;
 }

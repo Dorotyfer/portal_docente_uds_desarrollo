@@ -1,0 +1,225 @@
+<div class='divForm1' id='divHistorialDeCalendarioClases' style='display:none'>
+<div class='divForm2' style='width:1000px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Horario de Clase</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divHistorialDeCalendarioClases","2")'/> 
+</td>
+</tr>	
+</table>
+<br>
+<table style='width:99%'>
+<tr>
+<td style='width:99%'>
+<select class="inputSelectForm" id="inptCarrerasBuscarHistorialCalendarioClase" style='width:100%'  onchange='buscar_mis_calendario_()'></select>
+</td>
+<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_mis_calendario_()' /></td>
+</tr>
+</table>
+<div class="divbtnform" style="width:97%">
+<input id="btnOpcionesTipoCalendarioClase1" type="button" value="Actual" class="btnPagoOnline4" onclick="seleccionar_tipo_calendario_clase(1)">
+<input id="btnOpcionesTipoCalendarioClase2" type="button" value="Historico" class="btnPagoOnline3" onclick="seleccionar_tipo_calendario_clase(2)">
+</div>
+<div id='divhistorialmicalendarioclase'></div>
+<div id='divhistorialmicalendarioclasehistorico' style='display:none'></div>
+</div>	
+</div>	
+<div class='divForm1' id='divInfoCalendarioClases' style='display:none'>
+<div class='divForm2' style='width:1000px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Detalles de Calendario</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divInfoCalendarioClases","2")'/> 
+</td>
+</tr>	
+</table>
+<br>
+<p class='PtituloCalendario4' id='pTituloCatedraCalendarioClase'>[...]</p>
+<div class='divbtnform'>
+<input id='btnDetalleCalendario1' type='button' value='Horario de Clase'  class='btnCalendario2' onclick='opciones_detalle_calendario_clase(1)' />
+<input id='btnDetalleCalendario2' type='button' value='Calend. de Examenes' class='btnCalendario2' onclick='opciones_detalle_calendario_clase(2)' />
+<input id='btnDetalleCalendario3' type='button' value='Calend. de Solicitudes' class='btnCalendario2' onclick='opciones_detalle_calendario_clase(3)' />
+</div>	
+
+<div id='divinfodelcalendario'>
+
+<div class='divDetallesCalendario4'>
+<div class='divDetallesCalendario1'>
+<div class='divDetallesCalendario2' style='width:15%;'>
+<p class='PtituloCalendario5'> Calendario General</p>
+</div>
+<div class='divDetallesCalendario3'  style='width:85%;' >
+<table class='tablForm2'>
+<tr>
+<td class='tdForm1' style='width:50%' >Inicio de Clase</td>
+<td class='tdForm1' style='width:50%'>Fin de Clase</td>
+</tr>
+</table>
+<div id='tbCalendarioGeneral'></div>
+</div>
+</div>
+
+<div class='divDetallesCalendario1'>
+<div class='divDetallesCalendario2' style='width:15%;'>
+<p class='PtituloCalendario5'>Horario de Clase</p>
+</div>
+<div class='divDetallesCalendario3'  style='width:85%;' >
+<table class='tablForm2'>
+<tr>
+<td class='tdForm1' style='width:33%' >Días</td>
+<td class='tdForm1' style='width:33%' >Hora Inicio</td>
+<td class='tdForm1' style='width:33%' >Hora Fin</td>
+</tr>
+</table>
+<div id='tbCalendarioHorarioClase'></div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class='divDetallesCalendario5' id='divinfodelcalendarioexamenes' style='display:none'>
+
+<div class='divDetallesCalendario4'>
+
+<div class='divDetallesCalendario1'>
+<div class='divDetallesCalendario2' style='width:15%;'>
+<p class='PtituloCalendario5'>Etapa 1</p>
+</div>
+<div class='divDetallesCalendario3'  style='width:85%;' >
+<table class='tablForm2'>
+<tr>
+<td class='tdForm1' style='width:33%' >Evaluacion</td>
+<td class='tdForm1' style='width:33%' >Inicio</td>
+<td class='tdForm1' style='width:33%'>Fin</td>
+</tr>
+</table>
+<div id='tbCalendarioExamenEtapa1'></div>
+</div>
+</div>
+
+<div class='divDetallesCalendario1'>
+<div class='divDetallesCalendario2' style='width:15%;'>
+<p class='PtituloCalendario5'>Etapa 2</p>
+</div>
+<div class='divDetallesCalendario3'  style='width:85%;' >
+<table class='tablForm2'>
+<tr>
+<td class='tdForm1' style='width:33%' >Evaluacion</td>
+<td class='tdForm1' style='width:33%' >Inicio</td>
+<td class='tdForm1' style='width:33%'>Fin</td>
+</tr>
+</table>
+<div id='tbCalendarioExamenEtapa2'></div>
+</div>
+</div>
+
+<div class='divDetallesCalendario1'>
+<div class='divDetallesCalendario2' style='width:15%;'>
+<p class='PtituloCalendario5'>Etapa 3</p>
+</div>
+<div class='divDetallesCalendario3'  style='width:85%;' >
+<table class='tablForm2'>
+<tr>
+<td class='tdForm1' style='width:33%' >Evaluacion</td>
+<td class='tdForm1' style='width:33%' >Inicio</td>
+<td class='tdForm1' style='width:33%'>Fin</td>
+</tr>
+</table>
+<div id='tbCalendarioExamenEtapa3'></div>
+</div>
+</div>
+
+<div class='divDetallesCalendario1'>
+<div class='divDetallesCalendario2' style='width:15%;'>
+<p class='PtituloCalendario5'>Etapa 4</p>
+</div>
+<div class='divDetallesCalendario3'  style='width:85%;' >
+<table class='tablForm2'>
+<tr>
+<td class='tdForm1' style='width:33%' >Evaluacion</td>
+<td class='tdForm1' style='width:33%' >Inicio</td>
+<td class='tdForm1' style='width:33%'>Fin</td>
+</tr>
+</table>
+<div id='tbCalendarioExamenEtapa4'></div>
+</div>
+</div>
+
+
+</div>
+
+</div>
+		
+<div id='divinfodelcalendariosolicitudes' style='display:none'>
+
+<div class='divDetallesCalendario4'>
+
+<div class='divDetallesCalendario1'>
+<div class='divDetallesCalendario2' style='width:15%;'>
+<p class='PtituloCalendario5'>Recuperatoria</p>
+</div>
+<div class='divDetallesCalendario3'  style='width:85%;' >
+<table class='tablForm2'>
+<tr>
+<td class='tdForm1' style='width:33%' >Tipo</td>
+<td class='tdForm1' style='width:33%' >Inicio</td>
+<td class='tdForm1' style='width:33%'>Fin</td>
+</tr>
+</table>
+<div id='tbCalendarioSolicitudRecuperatoria'></div>
+</div>
+</div>
+
+<div class='divDetallesCalendario1'>
+<div class='divDetallesCalendario2' style='width:15%;'>
+<p class='PtituloCalendario5'>Sustitutivo</p>
+</div>
+<div class='divDetallesCalendario3'  style='width:85%;' >
+<table class='tablForm2'>
+<tr>
+<td class='tdForm1' style='width:33%' >Tipo</td>
+<td class='tdForm1' style='width:33%' >Inicio</td>
+<td class='tdForm1' style='width:33%'>Fin</td>
+</tr>
+</table>
+<div id='tbCalendarioSolicitudSustitutivo'></div>
+</div>
+</div>
+
+<div class='divDetallesCalendario1'>
+<div class='divDetallesCalendario2' style='width:15%;'>
+<p class='PtituloCalendario5'>Suficiencia</p>
+</div>
+<div class='divDetallesCalendario3'  style='width:85%;' >
+<table class='tablForm2'>
+<tr>
+<td class='tdForm1' style='width:33%' >Tipo</td>
+<td class='tdForm1' style='width:33%' >Inicio</td>
+<td class='tdForm1' style='width:33%'>Fin</td>
+</tr>
+</table>
+<div id='tbCalendarioSolicitudSuficiencia'></div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div id='divDatosDocenteCalendario'>
+<div class="divDetallesCalendario6">
+<div class="divDetallesCalendario7"><p class="pTituloDetalleCalendario3">DOCENTE: MARIA ANGELICA  ARRUA DE QUINTANA</p></div>
+<div class="divDetallesCalendario8" ><p class="pTituloDetalleCalendario3">TUTOR: --</p></div>
+<div class="divDetallesCalendario9"><input id="1393" value="Abrir Moodle" type="button" class="btnDetalleCalendario" onclick="ir_a_moodle_2_(this)"></div>
+</div>
+</div>
+
+</div>	
+</div>

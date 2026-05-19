@@ -1,0 +1,36 @@
+<div class='divForm1' id='divHistorialPagos' style='display:none'>
+<div class='divForm2' style='width:1000px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Historial de Pagos</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divHistorialPagos","2")'/> 
+</td>
+</tr>	
+</table>
+<br>
+<table style='width:99%'>
+<tr>
+<td style='width:99%'>
+<select class="inputSelectForm" id="inptCarrerasHistorialPagos" style='width:100%'   onchange='buscar_historial_de_pagos("peticion","")'></select>
+</td>
+<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_historial_de_pagos("peticion","")' /></td>
+</tr>
+</table>
+<div class='divbtnform'  style='width:97%'>
+<input id='btnOpcionesHistorialArancel1' type='button' value='Facturas Confirmadas'  class='btnhistorialpago2' onclick='seleccionar_tipo_historial_pago(1)' />
+<input id='btnOpcionesHistorialArancel3' type='button' value='Pagos Normalizados' class='btnhistorialpago1' onclick='seleccionar_tipo_historial_pago(3)' />
+<input id='btnOpcionesHistorialArancel2' type='button' value='Pendiente de Facturar ' class='btnhistorialpago1' onclick='seleccionar_tipo_historial_pago(2)' />
+<input id='btnOpcionesHistorialArancel4' type='button' value='Pagos a Confirmar' class='btnhistorialpago1' onclick='seleccionar_tipo_historial_pago(4)' />
+
+</div>	
+<p class='ptitulohistorialpago1'>Informe de Pagos</p>
+<div class='divhistorialpagos1' id='divMiHistorialPagos'></div>
+<div class='divhistorialpagos2'>
+<p class='ptitulohistorialpago2' id='pRegistroHistorialPagos'>--</p>
+<p class='ptitulohistorialpago3' id='pMontosHistorialPagos' >--</p>
+</div>
+</div>	
+</div>	

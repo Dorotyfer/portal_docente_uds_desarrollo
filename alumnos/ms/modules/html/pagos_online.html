@@ -1,0 +1,213 @@
+<div class='divForm1' id='divPagoOnline' style='display:none'>
+<div class='divForm2' style='width:1000px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Pago Online</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divPagoOnline","2")'/> 
+</td>
+</tr>
+</table>
+<br>
+<table style='width:99%'>
+<tr>
+<td style='width:99%'>
+<select class="inputSelectForm" id="inptCarrerasPagoOnline" style='width:100%' onchange='buscar_aranceles_para_pagar("peticion","")'  ></select>
+</td>
+<td style='width:1%'><input type='button' value='Buscar' class='btnForm1' style='width:80px' onclick='buscar_aranceles_para_pagar("peticion","")' />
+</td>
+</tr>
+</table>
+<p class="ptitulopagoonline4"  style='width:96%'  >SELECCIONE EL TIPO DE ARANCEL</p>
+<div class='divbtnform'  style='width:97%'>
+<input id='btnOpcionesArancelesPagoOnline1' type='button' value='Matriculas'  class='btnPagoOnline4' onclick='seleccionar_tipo_arancel_pago_online(1)' />
+<input id='btnOpcionesArancelesPagoOnline2' type='button' value='Cuotas' class='btnPagoOnline3' onclick='seleccionar_tipo_arancel_pago_online(2)' />
+<input id='btnOpcionesArancelesPagoOnline3' type='button' value='EPA' class='btnPagoOnline3' onclick='seleccionar_tipo_arancel_pago_online(3)' />
+<input id='btnOpcionesArancelesPagoOnline4' type='button' value='Otros Aranceles' class='btnPagoOnline3' onclick='seleccionar_tipo_arancel_pago_online(4)' />
+</div>	
+<p class='ptitulopagoonline1'>Aranceles Disponibles</p>
+<div class='divpagoonline1' id='divarancelespagosonline'><div>
+<p></p>
+</div>
+</div>
+<div class='divpagoonline2'>
+<p class='ptitulopagoonline2' id='pRegistroSeleccionadoPagoOnline'>0</p>
+<p class='ptitulopagoonline3' id='pTotalSeleccionadoPagoOnline' >A Pagar: 0</p>
+<input id='btnSiguientePagoOnline1' type='button' value='PagoPar >>' class='btnPagoOnline1' onclick='ver_ventana_confirmar_pago_online1()' />
+<input id='btnSiguientePagoOnline2' type='button' value='Transferencia Directa >>' class='btnPagoOnline1' style="width: 180px;" />
+<input id='btnSiguientePagoOnline2' type='button' value='Transferencia Directa >>' class='btnPagoOnline1' style="width: 180px;display:none" onclick='ver_ventana_confirmar_pago_online2()' />
+</div>
+</div>	
+</div>	
+<div class='divForm1' id='divConfirmarPagoOnline' style='display:none'>
+<div class='divForm2' style='width:400px'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Confirmar Pago Online</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divConfirmarPagoOnline","2")'/> 
+</td>
+</tr>
+</table>
+<p class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 48hs.</p>
+<div class='divpagoonline4'>
+<p class='ptitulopagoonline9'>Arancel Seleccionado:</p>
+<input id='inptArancelPagoOnline' type='text' class='inputTextPagoOnline2' disabled />
+<p class='ptitulopagoonline9'>Saldo:</p>
+<input id='inptSaldoPagoOnline' style='width:120px' type='text' class='inputTextPagoOnline2' disabled />
+<p class='ptitulopagoonline9'>Importe a pagar:</p>
+<input id='inptAPagarPagoOnline' style='width:120px' type='text' class='inputTextPagoOnline1' onkeyup='controlar_importe_boton()' />
+<p class='ptitulopagoonline9'>Metodo de pago:</p>
+<select class="inputTextPagoOnline1" id="inptMetodoPago"   onchange='control_boton_de_pago()' ></select>
+</div>
+<input id='btnGenerarBotonDePago' type='button' value='PROCESAR PAGO' class='btnPagoOnline5' onclick='generarbotonpago_()' />
+
+</div>	
+</div>	
+
+<div class='divForm1' id='divConfirmarPagoOnline2' style='display:none'>
+<div class='divForm2' style='width:400px;height:485px;'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Confirmar Pago Online</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divConfirmarPagoOnline2","2")'/> 
+</td>
+</tr>
+</table>
+<p class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 48hs.</p>
+<div class='divpagoonline4'>
+<p class='ptitulopagoonline9'>Arancel Seleccionado:</p>
+<input id='inptArancelTranferenciaDirecta' type='text' class='inputTextPagoOnline2' disabled />
+<p class='ptitulopagoonline9'>Saldo:</p>
+<input id='inptSaldoTransferenciaDirecta' style='width:120px' type='text' class='inputTextPagoOnline2' disabled />
+<p class='ptitulopagoonline9'>Importe a pagar:</p>
+<input id='inptImporteTransferenciaDirecta' style='width:120px' type='text' class='inputTextPagoOnline1' onkeyup='controlar_importe_transferencias_bancarias()' />
+</div>
+
+<div class="divPagoTransferencia1" >
+<div class="divPagoTransferencia2">
+<img src="../es/src/img/ueno-banco-digital-seeklogo.png" class="imgPagoTransferencia1" onclick="ver_ventana_transferencia_directa(1)"/>
+</div>
+
+<div class="divPagoTransferencia2">
+<img src="../es/src/img/Banco-continental-logo.png" class="imgPagoTransferencia1" onclick="ver_ventana_transferencia_directa(2)"/>
+</div>
+
+<div class="divPagoTransferencia2">
+<img src="../es/src/img/itau-logo.png" class="imgPagoTransferencia1" onclick="ver_ventana_transferencia_directa(3)"/>
+</div>
+</div>
+
+</div>
+</div>	
+<div class='divForm1' id='divTransferenciaDirecta' style='display:none'>
+<div class='divForm2' style='width:480px;height:200px;'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Confirmar Transferencia</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divTransferenciaDirecta","2")'/> 
+</td>
+</tr>
+</table>	
+<div id='divTransferenciaDirectaUeno' style='display:none' class='divInfoDeTransferencia4' >
+<p class="Ptransferencias3">Ueno Bank</p>
+<div class="divInfoDeTransferencia1">
+<div class="divInfoDeTransferencia2" >
+<p class="Ptransferencias1">Cuenta Número:</p>
+<p class="Ptransferencias2">619347546</p>
+<p class="Ptransferencias1">R.U.C:</p>
+<p class="Ptransferencias2">80124586-9</p>
+<p class="Ptransferencias1">A Transferir:</p>
+<p class="Ptransferencias2" id="pTotalUeno">- Gs.</p>
+</div>
+<div class="divInfoDeTransferencia3">
+<img src="../es/src/img/qr.png" class="imgQr">
+</div>
+</div>
+</div>
+<div id='divTransferenciaDirectaContinental' style='display:none' class='divInfoDeTransferencia4'>
+<p class="Ptransferencias3">Continental</p>
+<div class="divInfoDeTransferencia1">
+<div class="divInfoDeTransferencia2" >
+<p class="Ptransferencias1">Cuenta Número:</p>
+<p class="Ptransferencias2">142325866705</p>
+<p class="Ptransferencias1">R.U.C:</p>
+<p class="Ptransferencias2">80124586-9</p>
+<p class="Ptransferencias1">A Transferir:</p>
+<p class="Ptransferencias2" id="pTotalContinental">- Gs.</p>
+</div>
+<div class="divInfoDeTransferencia3">
+<img src="../es/src/img/qr.png" class="imgQr">
+</div>
+</div>
+</div>
+<div id='divTransferenciaDirectaItau' style='display:none' class='divInfoDeTransferencia4'>
+<p class="Ptransferencias3">Banco Itau</p>
+<div class="divInfoDeTransferencia1">
+<div class="divInfoDeTransferencia2" >
+<p class="Ptransferencias1">Cuenta Número:</p>
+<p class="Ptransferencias2">142325866705</p>
+<p class="Ptransferencias1">R.U.C:</p>
+<p class="Ptransferencias2">80124586-9</p>
+<p class="Ptransferencias1">A Transferir:</p>
+<p class="Ptransferencias2" id="pTotalItau">- Gs.</p>
+</div>
+<div class="divInfoDeTransferencia3">
+<img src="../es/src/img/qr.png" class="imgQr">
+</div>
+</div>
+</div>
+<input id='btnGenerarBotonDePago' type='button' value='SUBIR COMPROBANTE' class='btnPagoOnline8' onclick="ver_subir_comprobante_transferencia_directa(1)"/>
+</div>
+</div>	
+<div class='divForm1' id='divSubirComprobanteTransferenciaDirecta' style='display:none'>
+<div class='divForm2' style='width:400px;'>
+<table class='tablForm1'>
+<tr>
+<td style='width:100%'> 
+<p class='pTituloForm1'>Subir Comprobante</p>
+</td>
+<td style='width:1%;background-color: #f44336;'>
+<img src='../es/src/img/cerrar_ventana.png' class='imgForm1' onclick='Ver_Cerrar_Ventana_("divSubirComprobanteTransferenciaDirecta","2")'/> 
+</td>
+</tr>
+</table>
+<p class='ptitulopagoonline10'>El proceso de confirmación puede tardar hasta 48hs.</p>
+<div class='divpagoonline4'>
+<p class='ptitulopagoonline9'>Seleccionar el Comprobante:</p>
+<div class='divComprobante1'>
+<div id='divArchivoComprobante' class='divComprobante2'></div>
+<input onclick='ExplorarArchivosTransferenciaDirecta()' type='button' value='Explorar...'  class='btnComprobante1'/>
+<input type="file" id="FileArchivoComprobante1" style="display:none;" onchange="readFileComprobante1(this)" />
+</div>
+<p class='ptitulopagoonline9'>Observación:</p>
+<textarea class='textaretransferenciabancaria1' id='inpObservacionSolicitudesAcademicas' ></textarea>
+</div>
+<input id='btnGenerarBotonDePago' type='button' value='PROCESAR PAGO' class='btnPagoOnline5' onclick="generar_transferencia_directa('peticion','')"/>
+</div>
+</div>	
+
+
+<div class='divprincipaltipopago'  id='div_info_tipo_pago' style='display:none'   >
+<div class='divCuerpoTipoPago'>
+<img class='imgCabeceraTipoPago' src='../es/src/img/logoaed.jpeg' />
+<p class='PtituloTipoPago1'>Seleccionaste el método de pago: <b id='bTipoPago'></b>, tendrás un recargo de <b id='bRecargo'></b></p>
+<p class='PtituloTipoPago1'>¿Estás seguro que quieres continuar?</p>
+<br>
+<div style='text-align:right'>
+<input value='Si' class='bntTipoPago1' type='button'  style='width:50px' onclick='GenerarBotonPagoPar("peticion","")' />
+<input value='No' class='bntTipoPago1' type='button'  style='width:50px;    width: 50px;background-color: #dbdbdb;border-color: #dbdbdb;color: #afacac;' onclick='ver_cerrar_ventana_informativa_tipo_pago("2")' />
+</div>
+<br>
+</div>		
+</div>

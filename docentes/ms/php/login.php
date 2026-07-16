@@ -19,20 +19,23 @@ function verificar()
 function login($user,$pass,$navegador)
 {
 	$mysqli=conectar_al_servidor();
-	$pagina='';
-	$sql= "Select cr.iddatos_alumnos_fk from credenciales_alumnos cr inner join datos_alumnos dta on dta.iddatos_alumnos=cr.iddatos_alumnos_fk where  cr.usuario='$user' and cr.contrasenha='$pass' and dta.estado='Activo' ";
+	$sql = "SELECT iddatos_docentes FROM datos_docentes WHERE user = ? AND pass = ? AND estado = 'Activo'";
 	$stmt = $mysqli->prepare($sql);
+	if ( ! $stmt) {
+	$message =array("1" => "error");
+	exit_($message);
+	}
+	$stmt->bind_param('ss', $user, $pass);
 	if ( ! $stmt->execute()) {
 	$message =array("1" => "error");
 	exit_($message);
 	}
-	$result = $stmt->get_result();
-	$valor= mysqli_num_rows($result);
-	if ($valor>0)
+	$stmt->store_result();
+	if ($stmt->num_rows > 0)
 	{
-	while ($valor= mysqli_fetch_assoc($result))
+	$stmt->bind_result($iduser);
+	while ($stmt->fetch())
 	{
-	$iduser=$valor['iddatos_alumnos_fk'];
 	cargar_datos_de_seguridad($iduser,$navegador);
 	}
 	}else{

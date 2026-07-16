@@ -13,13 +13,13 @@ function verificar()
 {
 	$user=$_POST['user'];
 	$user = utf8_decode($user);
-	preparar_variables($user);
+	$user = preparar_variables($user);
 	$pass=$_POST['pass'];
 	$pass = str_replace("=","+",$pass);
-	preparar_variables($pass);
+	$pass = preparar_variables($pass);
 	$navegador=$_POST['navegador'];
 	$navegador = utf8_decode($navegador);
-	preparar_variables($navegador);
+	$navegador = preparar_variables($navegador);
 	$resp=verificar_navegador($user,$navegador,$pass);
 	if($resp=="ok"){
 	buscardatos($user);
@@ -31,9 +31,49 @@ function verificar()
 
 }
 
+function buscar_datos_docente($user)
+{
+	$sql_select= "Select iddatos_docentes, documento, upper(nombre) as nombre, upper(apellido) as apellido, correo_recuperacion, ruc_ext, razo_ext, correoruc, direccionruc, tipocontribuyente
+	from datos_docentes where iddatos_docentes='$user' limit 1";
+	$result=query_select_($sql_select);
+    $valor= mysqli_num_rows($result); 
+	if ($valor>0)
+	{
+	while ($valor= mysqli_fetch_assoc($result))
+	{
+	$nombre=ucfirst(utf8_encode($valor['nombre']));
+	$apellido=utf8_encode($valor['apellido']);
+	$documento=utf8_encode($valor['documento']);
+	$correo_recuperacion=utf8_encode($valor['correo_recuperacion']);
+	$ruc_ext=utf8_encode($valor['ruc_ext']);
+	$razo_ext=utf8_encode($valor['razo_ext']);
+	$correoruc=utf8_encode($valor['correoruc']);
+	$direccionruc=utf8_encode($valor['direccionruc']);
+	$tipocontribuyente=utf8_encode($valor['tipocontribuyente']);
+	$sql_select_apariencia="Select url_fondo from apariencia_plataforma_alumno where iddatos_alumnos_fk='$user' limit 1";
+	$url_fondo=obtener_ultima_id($sql_select_apariencia,"url_fondo");
+	$sql_select_apariencia="Select tema from apariencia_plataforma_alumno where iddatos_alumnos_fk='$user' limit 1";
+	$tema=obtener_ultima_id($sql_select_apariencia,"tema");
+	$sql_select_apariencia="Select version from apariencia_plataforma_alumno where iddatos_alumnos_fk='$user' limit 1";
+	$version=obtener_ultima_id($sql_select_apariencia,"version");
+	$sql_select_apariencia="Select ventana_bienvenida from apariencia_plataforma_alumno where iddatos_alumnos_fk='$user' limit 1";
+	$ventana_bienvenida=obtener_ultima_id($sql_select_apariencia,"ventana_bienvenida");
+	$nombre_persona=$nombre." ".$apellido;
+	$message =array("1" =>"exito","2" => $nombre_persona, "documento"=>$documento,"nombre"=>$nombre,"apellido"=>$apellido,"carreras1"=>"","carreras2"=>"","correo"=>$correo_recuperacion,"ruc"=>$ruc_ext,"razon_social"=>$razo_ext,"correo_ruc"=>$correoruc,"direccion"=>$direccionruc,"tipocontribuyente"=>$tipocontribuyente,"url_fondo"=>$url_fondo,"tema"=>$tema,"version"=>$version,"ventana_bienvenida"=>$ventana_bienvenida);
+	return $message;
+	}
+	}
+	return false;
+}
 
 function buscardatos($user)
 {
+	$datos_docente=buscar_datos_docente($user);
+	if ($datos_docente !== false)
+	{
+		exit_($datos_docente);
+	}
+
 	$sql_select= "Select iddatos_alumnos, documento, upper(nombre) as nombre, upper(apellido) as apellido, ruc_ext, razo_ext, correoruc, direccionruc, tipocontribuyente
 	from  datos_alumnos  where iddatos_alumnos='$user' ";
 	$result=query_select_($sql_select);

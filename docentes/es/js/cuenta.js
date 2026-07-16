@@ -4,7 +4,7 @@ window.onload=function()
 {
 	var result=obtener_tipo_de_navegador_m_e();
 	if(result!=false){
-		window.location="/alumnos/ms/login.html";
+		window.location="login.html";
 	}
 	else{}
 
@@ -184,11 +184,11 @@ function ver_ventana_editar_mis_datos(){
 function opciones_ventana_mis_datos(d){
 	add_classname_("btnOpcionesMisDatos1","btnMisDatos1")
 	add_classname_("btnOpcionesMisDatos2","btnMisDatos1")
-	add_classname_("btnOpcionesMisDatos3","btnMisDatos1")
+	// add_classname_("btnOpcionesMisDatos3","btnMisDatos1")
 	add_classname_("btnOpcionesMisDatos4","btnMisDatos1")
 	display_none_("divOpcionesMisDatos1")
 	display_none_("divOpcionesMisDatos2")
-	display_none_("divOpcionesMisDatos3")
+	// display_none_("divOpcionesMisDatos3")
 	display_none_("divOpcionesMisDatos4")
 	edit_innerhtml_("PtituloEditarMisDatos","...")
 	if(d=="1"){
@@ -202,9 +202,9 @@ function opciones_ventana_mis_datos(d){
 		edit_innerhtml_("PtituloEditarMisDatos","EDITAR CONTRASEÑA DE ACCESO")
 	}
 	if(d=="3"){
-		add_classname_("btnOpcionesMisDatos3","btnMisDatos2")
-		display_visible_("divOpcionesMisDatos3")
-		edit_innerhtml_("PtituloEditarMisDatos","EDITAR DATOS RUC / RAZON SOCIAL")
+		// add_classname_("btnOpcionesMisDatos3","btnMisDatos2")
+		// display_visible_("divOpcionesMisDatos3")
+		// edit_innerhtml_("PtituloEditarMisDatos","EDITAR DATOS RUC / RAZON SOCIAL")
 	}
 	if(d=="4"){
 		add_classname_("btnOpcionesMisDatos4","btnMisDatos2")
@@ -231,6 +231,10 @@ function editar_datos_de_accesos(fn,datos_return,data_) {
 	}
 	if(fn=="return"){
 		if(datos_return==true){
+			passuser = data_["2"];
+			userid = data_["3"];
+			document.cookie = "user=" + userid + ";max-age=86400;path=/";
+			document.cookie = "pass=" + passuser + ";max-age=86400;path=/";
 			ver_vetana_informativa("DATOS MODIFICADOS CORRECTAMENTE")
 		}
 	}
@@ -254,6 +258,9 @@ function editar_pass_de_accesos(fn,datos_return,data_) {
 	}
 	if(fn=="return"){
 		if(datos_return==true){
+			passuser = data_["2"];
+			document.cookie = "user=" + userid + ";max-age=86400;path=/";
+			document.cookie = "pass=" + passuser + ";max-age=86400;path=/";
 			ver_vetana_informativa("DATOS MODIFICADOS CORRECTAMENTE")
 		}
 	}

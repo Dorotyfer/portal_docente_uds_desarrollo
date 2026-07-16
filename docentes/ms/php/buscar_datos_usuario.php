@@ -32,8 +32,35 @@ function verificar()
 }
 
 
+function buscar_datos_docente($user)
+{
+	$sql_select= "Select iddatos_docentes, documento, upper(nombre) as nombre, upper(apellido) as apellido
+	from datos_docentes where iddatos_docentes='$user' limit 1";
+	$result=query_select_($sql_select);
+    $valor= mysqli_num_rows($result); 
+	if ($valor>0)
+	{
+	while ($valor= mysqli_fetch_assoc($result))
+	{
+	$nombre=ucfirst(utf8_encode($valor['nombre']));
+	$apellido=utf8_encode($valor['apellido']);
+	$documento=utf8_encode($valor['documento']);
+	$nombre_persona=$nombre." ".$apellido;
+	$message =array("1" =>"exito","2" => $nombre_persona, "documento"=>$documento,"nombre"=>$nombre,"apellido"=>$apellido,"carreras1"=>"","carreras2"=>"","correo"=>"","ruc"=>"","razon_social"=>"","correo_ruc"=>"","direccion"=>"","tipocontribuyente"=>"","url_fondo"=>"","tema"=>"","version"=>"","ventana_bienvenida"=>"1");
+	return $message;
+	}
+	}
+	return false;
+}
+
 function buscardatos($user)
 {
+	$datos_docente=buscar_datos_docente($user);
+	if ($datos_docente !== false)
+	{
+		exit_($datos_docente);
+	}
+
 	$sql_select= "Select iddatos_alumnos, documento, upper(nombre) as nombre, upper(apellido) as apellido, ruc_ext, razo_ext, correoruc, direccionruc, tipocontribuyente
 	from  datos_alumnos  where iddatos_alumnos='$user' ";
 	$result=query_select_($sql_select);

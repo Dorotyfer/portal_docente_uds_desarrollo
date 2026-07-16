@@ -16,57 +16,57 @@ function verificar($operacion)
 	
 	$user=$_POST['useru'];
     $user = utf8_decode($user);
-	preparar_variables($user);
+	$user = preparar_variables($user);
 	$pass=$_POST['passu'];	
 	$pass = str_replace("=","+",$pass);
-	preparar_variables($pass);
+	$pass = preparar_variables($pass);
 	$navegador=$_POST['navegador'];
 	$navegador = utf8_decode($navegador);
-	preparar_variables($navegador);
+	$navegador = preparar_variables($navegador);
 	$resp=verificar_navegador($user,$navegador,$pass);
 	if($resp!="ok"){
 	$informacion =array("1" => "UI");
 	echo json_encode($informacion);	
 	exit;
 	}
-	if($operacion=="modificar_acceso_user")
+	if($operacion=="modificar_user")
 	{
-	$accesoedit=$_POST['accesoedit'];
+	$accesoedit=$_POST['user'];
 	$accesoedit = utf8_decode($accesoedit);
-	preparar_variables($accesoedit);
-	modificar_acceso_user($accesoedit,$user);
+	$accesoedit = preparar_variables($accesoedit);
+	modificar_acceso_user($accesoedit,$navegador,$pass,$user);
 	}
-	if($operacion=="modificar_contrasenha")
+	if($operacion=="modificar_pass")
 	{
-	$passedit=$_POST['passedit'];
+	$passedit=$_POST['pass'];
 	$passedit = utf8_decode($passedit);
-	preparar_variables($passedit);
-	modificar_contrasenha($passedit,$user);
+	$passedit = preparar_variables($passedit);
+	modificar_contrasenha($passedit,$navegador,$pass,$user);
 	}
-	if($operacion=="modificar_correo_de_recuperacion")
+	if($operacion=="modificar_datos_recuperacion")
 	{
 	$correo=$_POST['correo'];
 	$correo = utf8_decode($correo);
-	preparar_variables($correo);
+	$correo = preparar_variables($correo);
 	modificar_correo_de_recuperacion($correo,$user);
 	}
 	if($operacion=="modificar_datos_para_factura")
 	{
 	$tipocontribuyente=$_POST['tipocontribuyente'];
 	$tipocontribuyente = utf8_decode($tipocontribuyente);
-	preparar_variables($tipocontribuyente);
+	$tipocontribuyente = preparar_variables($tipocontribuyente);
 	$ruc=$_POST['ruc'];
 	$ruc = utf8_decode($ruc);
-	preparar_variables($ruc);
-	$razon_social=$_POST['razon_social'];
+	$ruc = preparar_variables($ruc);
+	$razon_social=$_POST['razonsocial'];
 	$razon_social = utf8_decode($razon_social);
-	preparar_variables($razon_social);
+	$razon_social = preparar_variables($razon_social);
 	$direccion=$_POST['direccion'];
 	$direccion = utf8_decode($direccion);
-	preparar_variables($direccion);
+	$direccion = preparar_variables($direccion);
 	$correo=$_POST['correo'];
 	$correo = utf8_decode($correo);
-	preparar_variables($correo);
+	$correo = preparar_variables($correo);
 	modificar_datos_para_factura($tipocontribuyente,$ruc,$razon_social,$direccion,$correo,$user);
 	}
 	if($operacion=="modificar_imagen_fondo")
@@ -93,21 +93,36 @@ function verificar($operacion)
 	}
 }
 
-function modificar_acceso_user($accesoedit,$user){
+function modificar_acceso_user($accesoedit,$navegador,$pass,$user){
 
 
 	if($accesoedit=="" || $user==""){
 	$message =array("1" => "camposvacio");
 	exit_($message);
 	}
-	$sql_select="Select idcredenciales_alumnos from credenciales_alumnos where iddatos_alumnos_fk!='$user' and usuario='$accesoedit' limit 1";
-	$idcredenciales_alumnos=obtener_ultima_id($sql_select,"idcredenciales_alumnos");
-	if($idcredenciales_alumnos!=""){
+	/* Verificar que el usuario no esté siendo usado por otro docente */
+	$sql_select="Select iddatos_docentes from datos_docentes where iddatos_docentes!='$user' and user='$accesoedit' limit 1";
+	$iddatos_docentes=obtener_ultima_id($sql_select,"iddatos_docentes");
+	if($iddatos_docentes!=""){
 	$message =array("1" => "USER_INCORRETO");
 	exit_($message);
 	}else{
-	$sql_insert_update="Update credenciales_alumnos set usuario='$accesoedit' where  iddatos_alumnos_fk='$user'";
-	query_insert_update_delete("",$sql_insert_update,"exito");
+	$sql_insert_update="Update datos_docentes set user='$accesoedit' where iddatos_docentes='$user'";
+	query_insert_update_delete("",$sql_insert_update,"Null");
+	/* Actualizar segurida_alumno con el nuevo navegador/pass */
+	$mysqli=conectar_al_servidor();
+	$consulta="DELETE FROM segurida_alumno where id_usuario='$user'";
+	$stmt = $mysqli->prepare($consulta);
+	$stmt->execute();
+	$stmt->close();
+	$id_na = bin2hex(random_bytes(16));
+	$consulta="INSERT INTO segurida_alumno (id_usuario,navegador,pass) VALUES('$user','$navegador','$id_na')";
+	$stmt = $mysqli->prepare($consulta);
+	$stmt->execute();
+	$stmt->close();
+	$mysqli->close();
+	$message =array("1" => "exito", "2" => $id_na, "3" => $user);
+	exit_($message);
 	}
 }
 
@@ -175,21 +190,35 @@ function modificar_version($version,$user){
 	query_insert_update_delete("",$sql_insert_update,"exito");
 }
 
-function modificar_contrasenha($passedit,$user){
+function modificar_contrasenha($passedit,$navegador,$pass,$user){
 
 
 	if($passedit=="" || $user==""){
 	$message =array("1" => "camposvacio");
 	exit_($message);
 	}
-	$sql_select="Select idcredenciales_alumnos from credenciales_alumnos where iddatos_alumnos_fk!='$user' and contrasenha='$passedit' limit 1";
-	$idcredenciales_alumnos=obtener_ultima_id($sql_select,"idcredenciales_alumnos");
-	if($idcredenciales_alumnos!=""){
+	$sql_select="Select iddatos_docentes from datos_docentes where iddatos_docentes!='$user' and pass='$passedit' limit 1";
+	$iddatos_docentes=obtener_ultima_id($sql_select,"iddatos_docentes");
+	if($iddatos_docentes!=""){
 	$message =array("1" => "PASS_INCORRETO");
 	exit_($message);
 	}else{
-	$sql_insert_update="Update credenciales_alumnos set contrasenha='$passedit' where  iddatos_alumnos_fk='$user'";
-	query_insert_update_delete("",$sql_insert_update,"exito");
+	$sql_insert_update="Update datos_docentes set pass='$passedit' where iddatos_docentes='$user'";
+	query_insert_update_delete("",$sql_insert_update,"Null");
+	/* Actualizar segurida_alumno con el nuevo navegador/pass */
+	$mysqli=conectar_al_servidor();
+	$consulta="DELETE FROM segurida_alumno where id_usuario='$user'";
+	$stmt = $mysqli->prepare($consulta);
+	$stmt->execute();
+	$stmt->close();
+	$id_na = bin2hex(random_bytes(16));
+	$consulta="INSERT INTO segurida_alumno (id_usuario,navegador,pass) VALUES('$user','$navegador','$id_na')";
+	$stmt = $mysqli->prepare($consulta);
+	$stmt->execute();
+	$stmt->close();
+	$mysqli->close();
+	$message =array("1" => "exito", "2" => $id_na, "3" => $user);
+	exit_($message);
 	}
 }
 
@@ -199,7 +228,7 @@ function modificar_correo_de_recuperacion($correo,$user){
 	$message =array("1" => "camposvacio");
 	exit_($message);
 	}
-	$sql_insert_update="Update credenciales_alumnos set correo_recuperacion='$correo' where  iddatos_alumnos_fk='$user'";
+	$sql_insert_update="Update datos_docentes set correo_recuperacion='$correo' where iddatos_docentes='$user'";
 	query_insert_update_delete("",$sql_insert_update,"exito");	
 }
 
@@ -208,7 +237,7 @@ function modificar_datos_para_factura($tipocontribuyente,$ruc_ext,$razo_ext,$dir
 	$message =array("1" => "camposvacio");
 	exit_($message);
 	}
-	$sql_insert_update="Update datos_alumnos set tipocontribuyente='$tipocontribuyente',ruc_ext='$ruc_ext' ,razo_ext='$razo_ext', direccionruc='$direccionruc', correoruc='$correoruc' where iddatos_alumnos='$user'";
+	$sql_insert_update="Update datos_docentes set tipocontribuyente='$tipocontribuyente',ruc_ext='$ruc_ext' ,razo_ext='$razo_ext', direccionruc='$direccionruc', correoruc='$correoruc' where iddatos_docentes='$user'";
 	query_insert_update_delete("",$sql_insert_update,"exito");
 }
 

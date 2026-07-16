@@ -4,7 +4,7 @@
 	var result=obtener_tipo_de_navegador_m_e();
 
 	if(result==false){
-	window.location="/alumnos/es/login.html"	
+	window.location="./login.html"
 	}
 	var tema=localStorage.getItem("tema");
 	if (typeof history.pushState === "function") {

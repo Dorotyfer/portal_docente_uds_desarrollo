@@ -3,7 +3,7 @@
 	{
 	var result=obtener_tipo_de_navegador_m_e();
 	if(result==true){
-	window.location="/alumnos/ms/login.html";
+	window.location="./login.html";
 	}
 	var tema=localStorage.getItem("tema");
 	if (typeof history.pushState === "function") {
@@ -91,8 +91,8 @@ function entrar_al_sistema(datos1,datos2){
 	},
 	success: function(responseText)
 	{
-	var Respuesta=responseText;	
-	var datos = $.parseJSON(Respuesta);
+	var Respuesta=responseText;
+	var datos = (typeof Respuesta === 'object') ? Respuesta : $.parseJSON(Respuesta);
 	if (datos["1"]=="UI"){
 	ver_cerrar_ventana_cargando(2);
 	ver_vetana_informativa("USUARIO O CONTRASEÑA INCORRECTA...","#")
@@ -103,7 +103,7 @@ function entrar_al_sistema(datos1,datos2){
 	ver_vetana_informativa("LO SENTIMOS A OCURRIDO UN ERROR","#")
 	return false;
 	}
-	if (datos["1"]="exito")
+	if (datos["1"]=="exito")
 	{
 	var p=datos["2"];  
 	var u=datos["3"]; 
@@ -145,7 +145,7 @@ function buscar_correo_(){
 	},
 	success: function(responseText)
 	{
-	Respuesta=responseText;	
+	Respuesta=responseText;
 	ver_cerrar_ventana_cargando(2);
 	if (Respuesta=="DATOS_NO_ENCONTRADO"){
 	ver_vetana_informativa("DATOS NO ENCONTRADO","#")
@@ -154,7 +154,7 @@ function buscar_correo_(){
 	}
 	if (Respuesta!="ERROR")
 	{
-	var datos = $.parseJSON(Respuesta); 
+	var datos = (typeof Respuesta === 'object') ? Respuesta : $.parseJSON(Respuesta);
 	var correo=datos["correo"];  
 	edit_value_('inptCodigoDeVerifacionRecuperacionCuenta', correo)
 	ver_opciones_de_ventana_de_recuperacion("2")

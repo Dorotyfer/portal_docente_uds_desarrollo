@@ -26,8 +26,8 @@
 	} 
 	
 	.divVentanaLogin {
-	width: 400px;
-	height: 500px;
+	width: 90%;
+	height: 421px;
 	background-color: #ffffffc4;
 	box-shadow: 0 0 16px 5px #000000a6;
 	/* position: absolute; */
@@ -72,17 +72,17 @@
 }
 	
 	.PtituloLogin1{
-    font-size: 20px;
+    font-size: 17px;
     color: #262626;
     margin:0px;
     text-align: center;
     font-weight: 600;
     font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    margin-top: 21px;
-    margin-bottom: 20px;
+    margin-top: 13px;
+    margin-bottom: 10px;
  }
 	.PtituloLogin2{
-    font-size: 13px;
+    font-size: 12px;
     color: #000000;
     margin:0px;
     margin-bottom:5px;
@@ -114,32 +114,32 @@
 	
 	.inputlogin1:focus {
 	background-color: #e9f5ff;
-	border: solid 2px #2682ff;
+	border: solid 2px #4caf50;
 	}
 	
 	.btnlogin1 {
       width: 150px;
       border: none;
       color: #ffffff;
-      background-color: #117dd2;
+      background-color: #4caf50;
       cursor: pointer;
       border-radius: 4px;
       outline: none;
-      margin-top: 31px;
+      margin-top: 20px;
       font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       height: 40px;
       font-size: 12px;
       font-weight: 500;
-      border: solid 1px #147acb;
+      border: solid 1px #3d8c40;
  }
 	.btnlogin1:focus
 	{
-	background-color: #024274;
+	background-color: #3d8c40;
 	color: #fff;
 	}
 	.btnlogin1:hover
 	{
-	background-color: #024274;
+	background-color: #3d8c40;
 	color: #fff;
 	}
 	.divseparadorlogin1{
@@ -168,9 +168,9 @@
 	color: #000;
 	}
 	.imglogin1{
-	width: 150px;
+	width: 115px;
 	border-radius: 10px;
-	margin-top: 30px;
+	margin-top: 18px;
 	/* border: solid 1px #e4e4e4; */
 	padding: 7px;
 	/* background-color: #fff; */
@@ -189,10 +189,13 @@
 	background-color: #ffffff59;
 	backdrop-filter: blur(5px);
 	z-index: 2;
+	padding: 12px;
+	box-sizing: border-box;
 	}
 	.divprincipalalert{
-	width: 450px;
-	height: 200px;
+	width: min(450px, 90vw);
+	height: auto;
+	min-height: 150px;
 	background-color: #ffffff;
 	box-shadow: 0 0 16px #000000;
 	border-radius: 10px;
@@ -201,16 +204,18 @@
 	justify-content: center;
 	align-items: center;
 	text-align: center;
-	border-top: solid 5px #0123da;
-	border-bottom: solid 5px #fffd07;
+	border-top: solid 5px #4caf50;
+	border-bottom: solid 5px #e8f5e9;
+	padding: 20px;
+	box-sizing: border-box;
 	}
 	.PtituloAlert1{
    font-size: 15px;
-   color: #ffff00;
+   color: #ffffff;
    margin: 0px;
    font-weight: 700;
    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-   background-color: #012dd5;
+   background-color: #4caf50;
    height: 40px;
    padding-left: 10px;
    display: flex;
@@ -221,7 +226,7 @@
  .divseparadoralert1{
 	 width: 166px;
 	 height: 4px;
-	 background-color: #0f6cb7;
+	 background-color: #4caf50;
 	 margin-left: 15px;
 	}
  .PtituloAlert2{
@@ -287,11 +292,11 @@
     padding-left: 5px;
  }
  .pTituloVentana2{
-    font-size: 13px;
+    font-size: 12px;
     color: #000000;
     margin:0px;
     text-align: left;
-    font-weight: 600;
+    font-weight: 400;
     font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     margin-bottom: 5px;
  }
